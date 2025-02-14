@@ -21,7 +21,7 @@ En esta Wiki encontrarás todas las prácticas que he desarrollado a lo largo de
 * [Enlaces](#Enlaces)
 * [Licencia](#Licencia)
 
-# CV
+## CV
 Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de imagen y sonido dentro de la ingeniería de telecomunicaciones.
 
 ### Intereses 
@@ -69,7 +69,7 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 [<img src="https://img.shields.io/badge/instagram-%2312100E.svg?&style=for-the-badge&logo=instagram&logoColor=white&color=pink" />](https://instagram.com/davidsntcz)
 </p>
 
-# Equipo
+## Equipo
 
 ### Hardware
 
@@ -90,14 +90,14 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 ### Periféricos
 Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG_ como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
 
-# Enlaces
+## Enlaces
 [![](https://img.shields.io/badge/GitHub-ffffff?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021)
 [![](https://img.shields.io/badge/GitLab-6a6a6a?style=for-the-badge&logo=gitlab&logoColor=orange)](https://gitlab.eif.urjc.es/d.santa.2021)
 * [Wiki de la asignatura](https://github.com/myTeachingURJC/2024-2025-LTAW/wiki)
 * [Wiki LTAW-Prácticas](https://github.com/dsanta2021/LTAW-Practicas/wiki)
 * [Congreso Estatal de Estudiantes de Telecomunicación (CEET)](https://ceet.org.es)
 
-# Licencia
+## Licencia
 [![](https://raw.githubusercontent.com/dsanta2021/LTAW-Practicas/c350bc1d51084cee6a1cf4d64beeffb8600e0e4b/P0/P0-2/Logo-cc-by-sa.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.en)
 
 
