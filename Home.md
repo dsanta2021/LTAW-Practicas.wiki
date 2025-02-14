@@ -4,8 +4,8 @@ Por hacer:
 - [x] Índice de contenido: Enlaces a las diferentes secciones de la página principal
 - [x] Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
 - [x] Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
-- [ ] Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
-- [ ] Enlaces: Recopilación de enlaces externos que consideres importantes, relacionados con la información contenida en esta página principal
+- [x] Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
+- [x] Enlaces: Recopilación de enlaces externos que consideres importantes, relacionados con la información contenida en esta página principal
 - [ ] Licencia: Para indicar las condiciones de uso del material incluido en la documentación. (Ej. yo en mis documentaciones utilizo la licencia libre CC-By-SA)
 
 # ¡Bienvenido a mi Wiki!
@@ -21,6 +21,7 @@ En esta Wiki encontrarás todas las prácticas que he desarrollado a lo largo de
   * [Formación](#Formación)
   * [Experiencia](#Experiencia)
   * [Algunos proyectos](#Algunos-proyectos)
+  * [Contacto](#Contacto)
 
 * [Equipo](#Equipo)
   * [Hardware](#Hardware)
@@ -71,7 +72,12 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 | [![](https://img.shields.io/badge/CÓDIGO-ff9?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021/GyV3D/tree/master/PF) | [![](https://img.shields.io/badge/C%C3%93DIGO-80ffaa?style=for-the-badge&logo=gitlab&logoColor=black)](https://gitlab.eif.urjc.es/ptavi1/p11-final)  |
 |              A web application that includes an interactive 3D chart designed with Three.js. With the same rules of the original Pac-Man, you can play this amazing game.              | This project aims to create a distributed audio and video streaming service using WebRTC. It consists of a streaming service where several servers provide videos accessible from browsers. A "central" server will handle signaling to allow the servers to offer their videos and make it easier for clients to consult the available content.  |
 
+### Contacto
+<p align = "center">
 
+[<img src="https://img.shields.io/badge/linkedin-%2312100E.svg?&style=for-the-badge&logo=linkedin&logoColor=white&color=blue" />](https://www.linkedin.com/in/david-santa-cruz-del-moral)
+[<img src="https://img.shields.io/badge/instagram-%2312100E.svg?&style=for-the-badge&logo=instagram&logoColor=white&color=pink" />](https://instagram.com/davidsntcz)
+</p>
 
 # Equipo
 
@@ -95,6 +101,11 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG_ como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
 
 # Enlaces
+[![](https://img.shields.io/badge/GitHub-ffffff?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021)
+[![](https://img.shields.io/badge/GitLab-6a6a6a?style=for-the-badge&logo=gitlab&logoColor=orange)](https://gitlab.eif.urjc.es/d.santa.2021)
+* [Wiki de la asignatura](https://github.com/myTeachingURJC/2024-2025-LTAW/wiki)
+* [Wiki LTAW-Prácticas](https://github.com/dsanta2021/LTAW-Practicas/wiki)
+* [Congreso Estatal de Estudiantes de Telecomunicación (CEET)](https://ceet.org.es)
 
 # Licencia
 
