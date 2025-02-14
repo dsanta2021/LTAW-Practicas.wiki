@@ -1,13 +1,3 @@
-Por hacer:
-
-- [x] Portada o cabecera general (para saber en qué lugar de la wiki estamos).
-- [x] Índice de contenido: Enlaces a las diferentes secciones de la página principal
-- [x] Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
-- [x] Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
-- [x] Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
-- [x] Enlaces: Recopilación de enlaces externos que consideres importantes, relacionados con la información contenida en esta página principal
-- [ ] Licencia: Para indicar las condiciones de uso del material incluido en la documentación. (Ej. yo en mis documentaciones utilizo la licencia libre CC-By-SA)
-
 # ¡Bienvenido a mi Wiki!
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/P0-2/portadaWiki.png)
@@ -108,6 +98,6 @@ Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG_ co
 * [Congreso Estatal de Estudiantes de Telecomunicación (CEET)](https://ceet.org.es)
 
 # Licencia
-
+[![](https://raw.githubusercontent.com/dsanta2021/LTAW-Practicas/c350bc1d51084cee6a1cf4d64beeffb8600e0e4b/P0/P0-2/Logo-cc-by-sa.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.en)
 
 
