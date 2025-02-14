@@ -1,4 +1,3 @@
-> [!NOTE]  
 > [Página principal](https://github.com/dsanta2021/LTAW-Practicas/wiki)
 
 
