@@ -16,13 +16,17 @@ En esta Wiki encontrarás todas las prácticas que he desarrollado a lo largo de
 
 # Contenido
 * [CV](#CV)
-  * [Intereses](###Intereses)
-  * [Tecnologías](###Tecnologías)
-  * [Formación](###Formación)
-  * [Experiencia](###Experiencia)
-  * [Algunos proyectos](###Algunosproyectos)
+  * [Intereses](#Intereses)
+  * [Tecnologías](#Tecnologías)
+  * [Formación](#Formación)
+  * [Experiencia](#Experiencia)
+  * [Algunos proyectos](#Algunos-proyectos)
 
 * [Equipo](#Equipo)
+  * [Hardware](#Hardware)
+  * [Software](#Software)
+  * [Periféricos](#Periféricos)
+
 * [Enlaces](#Enlaces)
 * [Licencia](#Licencia)
 
@@ -85,7 +89,7 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 * Windows 11
 
 > [!NOTE]  
-> Uso de _Ubuntu _desde **VNCweb**.
+> Uso de _Ubuntu_ desde **VNCweb**.
 
 ### Periféricos
 Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG _como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
