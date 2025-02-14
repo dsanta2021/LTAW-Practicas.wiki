@@ -79,6 +79,7 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 
 ---
 ## Equipo
+> Computador portátil: [MSI Pulse 16 AI CIV](https://es.msi.com/Laptop/Pulse-16-AI-C1VX)
 
 ### Hardware
 
