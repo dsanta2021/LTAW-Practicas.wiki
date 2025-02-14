@@ -92,7 +92,7 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 > Uso de _Ubuntu_ desde **VNCweb**.
 
 ### Periféricos
-Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG _como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
+Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG_ como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
 
 # Enlaces
 
