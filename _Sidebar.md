@@ -1,4 +1,6 @@
-[Página principal](https://github.com/dsanta2021/LTAW-Practicas/wiki)
+> [!NOTE]  
+> [Página principal](https://github.com/dsanta2021/LTAW-Practicas/wiki)
+
 
 ## Documentación
 * Práctica 1
