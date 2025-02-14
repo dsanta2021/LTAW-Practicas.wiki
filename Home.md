@@ -2,7 +2,7 @@ Por hacer:
 
 - [x] Portada o cabecera general (para saber en qué lugar de la wiki estamos).
 - [x] Índice de contenido: Enlaces a las diferentes secciones de la página principal
-- [ ] Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
+- [x] Breve CV sobre ti (no pongas datos personales), pero sí puedes poner enlaces a tus redes sociales u otras páginas personales
 - [ ] Descripción técnica del equipo que estás usando para la realización de las prácticas: Hardware, S.O, periféricos...
 - [ ] Panel lateral índice, desde el que se irán poniendo los enlaces a las documentaciones de las prácticas
 - [ ] Enlaces: Recopilación de enlaces externos que consideres importantes, relacionados con la información contenida en esta página principal
@@ -54,6 +54,13 @@ Mi nombre es David Santa Cruz y soy estudiante de 4º en la especialidad de imag
 * Delegado de Titulación.
 
 ### Algunos proyectos
+
+|  Pac-Man 3D  | Distributed audio and video streaming service |
+|-----------|--------|
+| ![](https://github.com/dsanta2021/dsanta2021/blob/main/pacman.png?raw=true) | ![](https://github.com/dsanta2021/dsanta2021/blob/main/ptavi.png?raw=true)  |
+| [![](https://img.shields.io/badge/CÓDIGO-ff9?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021/GyV3D/tree/master/PF) | [![](https://img.shields.io/badge/C%C3%93DIGO-80ffaa?style=for-the-badge&logo=gitlab&logoColor=black)](https://gitlab.eif.urjc.es/ptavi1/p11-final)  |
+|              A web application that includes an interactive 3D chart designed with Three.js. With the same rules of the original Pac-Man, you can play this amazing game.              | This project aims to create a distributed audio and video streaming service using WebRTC. It consists of a streaming service where several servers provide videos accessible from browsers. A "central" server will handle signaling to allow the servers to offer their videos and make it easier for clients to consult the available content.  |
+
 
 
 # Equipo
