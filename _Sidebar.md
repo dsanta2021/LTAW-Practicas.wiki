@@ -1,4 +1,4 @@
-Situar aquí el enlace a la página principal.
+[Página principal](https://github.com/dsanta2021/LTAW-Practicas/wiki)
 
 ## Documentación
 * Práctica 1
