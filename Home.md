@@ -58,13 +58,13 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 
 |  **Pac-Man 3D**  | **Distributed audio and video streaming service** |
 |-----------|--------|
-| ![](https://github.com/dsanta2021/dsanta2021/blob/main/pacman.png?raw=true) | ![](https://github.com/dsanta2021/dsanta2021/blob/main/ptavi.png?raw=true)  |
+| [![](https://github.com/dsanta2021/dsanta2021/blob/main/pacman.png?raw=true)](https://github.com/dsanta2021/GyV3D/tree/master/PF) | [![](https://github.com/dsanta2021/dsanta2021/blob/main/ptavi.png?raw=true)](https://gitlab.eif.urjc.es/ptavi1/p11-final)  |
 | [![](https://img.shields.io/badge/CÓDIGO-ff9?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021/GyV3D/tree/master/PF) | [![](https://img.shields.io/badge/C%C3%93DIGO-80ffaa?style=for-the-badge&logo=gitlab&logoColor=black)](https://gitlab.eif.urjc.es/ptavi1/p11-final)  |
 |              Una aplicación web que incluye un panel interactivo 3D diseñado con _Three.js_. Tiene las mismas reglas que el Pac-Man original, aqunue tiene algunas funciones nuevas que puedes comprobar.      | Este proyecto busca crear un servicio distribuido de transmisión de audio y video utilizando WebRTC. Consiste en un servicio de streaming donde varios servidores proporcionan videos accesibles desde navegadores. Un servidor "central" se encargará de la señalización para permitir a los servidores ofrecer sus videos y facilitar a los clientes la consulta de los contenidos disponibles.  |
 
 |  **Aplicaciones Web**  | **Tratamiento y Procesamiento de la Imagen** |
 |-----------|--------|
-| [![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/P0-2/csaii.png?raw=true)](https://dsanta2021.github.io/2023-2024-CSAAI-Practicas/#practica5) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/P0-2/tdi.png?raw=true)  |
+| [![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/P0-2/csaii.png?raw=true)](https://dsanta2021.github.io/2023-2024-CSAAI-Practicas/#practica5) | [![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/P0-2/tdi.png?raw=true)](https://github.com/dsanta2021/Tratamiento-Digital-de-la-Imagen)  |
 | [![](https://img.shields.io/badge/WEB-5dade2?style=for-the-badge&logo=github&logoColor=black)](https://dsanta2021.github.io/2023-2024-CSAAI-Practicas/#practica5) | [![](https://img.shields.io/badge/Proyectos-9b59b6?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021/Tratamiento-Digital-de-la-Imagen)  |
 |              Varios proyectos de diseño web realizados en la asignatura CSAII, que incluyen: los juegos BOOM, Memory y Tiro a Canasta, así como, un simulador de redes. Te animo a que los pruebes todos 😊      |  Varios proyectos de MATLAB para llevar a cabo diferentes procesos de tratamiento de imagen. Procesos como filtrado, análisis espectral, segmentación u operaciones morfológicas. |
 
