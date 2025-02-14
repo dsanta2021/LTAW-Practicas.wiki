@@ -82,9 +82,13 @@ Mi nombre es **David Santa Cruz** y soy estudiante de 4º en la especialidad de 
 |  NPU    |   Intel(R) AI Boost   |
 
 ### Software
+* Windows 11
 
+> [!NOTE]  
+> Uso de _Ubuntu _desde **VNCweb**.
 
-### Periféricos 
+### Periféricos
+Para mejorar la experiencia tanto académica como gaming, uso un monitor _LG _como segunda pantalla. Además, dispongo de un teclado mecánico y un ratón que se conecta mediante **Bluetooth**.
 
 # Enlaces
 
