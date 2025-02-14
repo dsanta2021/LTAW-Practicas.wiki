@@ -15,7 +15,13 @@ Por hacer:
 En esta wiki encontrarás todas las prácticas que he desarrollado a lo largo de la asignatura _Laboratorio de Tecnologías Audiovisuales en la Web_, más conocida como **LTAW**.
 
 # Contenido
-* [CV](#CV) 
+* [CV](#CV)
+  * [Intereses](###Intereses)
+  * [Tecnologías](###Tecnologías)
+  * [Formación](###Formación)
+  * [Experiencia](###Experiencia)
+  * [Algunos proyectos](###Algunosproyectos)
+
 * [Equipo](#Equipo)
 * [Enlaces](#Enlaces)
 * [Licencia](#Licencia)
@@ -23,7 +29,7 @@ En esta wiki encontrarás todas las prácticas que he desarrollado a lo largo de
 # CV
 Mi nombre es David Santa Cruz y soy estudiante de 4º en la especialidad de imagen y sonido dentro de la ingeniería de telecomunicaciones.
 
-### Interés
+### Intereses 
 * Desarrollo Front-End 
 * Machine Learning
 * TCP/IP
@@ -55,7 +61,7 @@ Mi nombre es David Santa Cruz y soy estudiante de 4º en la especialidad de imag
 
 ### Algunos proyectos
 
-|  Pac-Man 3D  | Distributed audio and video streaming service |
+|  **Pac-Man 3D**  | **Distributed audio and video streaming service** |
 |-----------|--------|
 | ![](https://github.com/dsanta2021/dsanta2021/blob/main/pacman.png?raw=true) | ![](https://github.com/dsanta2021/dsanta2021/blob/main/ptavi.png?raw=true)  |
 | [![](https://img.shields.io/badge/CÓDIGO-ff9?style=for-the-badge&logo=github&logoColor=black)](https://github.com/dsanta2021/GyV3D/tree/master/PF) | [![](https://img.shields.io/badge/C%C3%93DIGO-80ffaa?style=for-the-badge&logo=gitlab&logoColor=black)](https://gitlab.eif.urjc.es/ptavi1/p11-final)  |
