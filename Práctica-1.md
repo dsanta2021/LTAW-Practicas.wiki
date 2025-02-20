@@ -46,6 +46,7 @@ Una mejora que se propone es la siguiente:
 
 ---
 ## Mejoras
+- [x] Organización del proyecto en carpetas.
 - [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
 - [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
 - [x] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML.
@@ -54,6 +55,7 @@ Una mejora que se propone es la siguiente:
 - [ ] Menú desplegable: Implementaremos el típico menú hamburguesa.
 - [ ] Ofertas: Filtrará los productos en oferta.
 - [ ] Últimas novedades: Mostrará solo los productos marcados como nuevos.
+- [x] 9 productos.
 
 ---
 ## Licencia
