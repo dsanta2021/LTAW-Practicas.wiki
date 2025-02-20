@@ -1,6 +1,6 @@
 # ¡Bienvenido a mi Wiki!
 
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/wiki/portadaWiki.png?raw=true)
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/wiki/LTAW.jpg?raw=true)
 
 En esta Wiki encontrarás todas las prácticas que he desarrollado a lo largo de la asignatura [_Laboratorio de Tecnologías Audiovisuales en la Web_](https://github.com/myTeachingURJC/2024-2025-LTAW/wiki), más conocida como **LTAW**.
 
