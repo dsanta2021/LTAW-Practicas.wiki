@@ -1,7 +1,5 @@
 # Práctica 1
 
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P0/wiki/portadaWiki.png?raw=true)
-
 
 # Índice
 * [Especificaciones](#Especificaciones)
@@ -35,12 +33,16 @@ Puedes incluir las **mejoras** que quieras, tanto a nivel de **front-end** como 
 Una mejora que se propone es la siguiente:
 
 * Añadir el recurso /ls, que es una **puerta trasera**. Al solicitarse este recurso se generará una **página html al vuelo** (dinámica) con un listado de todos los ficheros que están en la misma carpeta que nuestra página principal.
+---
+## Manual de Usuario
+
 
 ---
-## Servidor Web
+## Documentación Técnica
+### Servidor Web
 
----
-## Front-end
+
+### Front-end
 
 ---
 ## Mejoras
