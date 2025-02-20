@@ -4,7 +4,7 @@
 # Índice
 * [Especificaciones](#Especificaciones)
 
-* [Manual de Usuario](#Manueal-de-Usuario)
+* [Manual de Usuario](#Manual-de-Usuario)
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Servidor Web](#Servidor-Web)
