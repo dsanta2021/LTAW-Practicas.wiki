@@ -48,15 +48,16 @@ Una mejora que se propone es la siguiente:
 ## Mejoras
 - [x] Organización del proyecto en carpetas.
 - [x] Logo y favicon.
+- [x] 9 productos.
 - [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
 - [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
-- [x] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML.
+- [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML.
 - [ ] Contacto: Se enlazará a una página de contacto.
-- [ ] Carrito: Crearemos una página base del carrito.
-- [ ] Menú desplegable: Implementaremos el típico menú hamburguesa.
+- [ ] Carrito: Crear una página base del carrito.
+- [ ] Menú desplegable
 - [ ] Ofertas: Filtrará los productos en oferta.
 - [ ] Últimas novedades: Mostrará solo los productos marcados como nuevos.
-- [x] 9 productos.
+
 
 ---
 ## Licencia
