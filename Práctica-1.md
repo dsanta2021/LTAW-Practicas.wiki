@@ -88,9 +88,9 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 
 ### Cierre del servidor
 Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visual Studio Code**, se debe hacer de la siguiente forma:
-* Terminal: presionar ```Ctrl + C```
+* **Terminal**: presionar ```Ctrl + C```
 
-* Visual Studio Code: pinchar sobre el icono de stop:
+* **Visual Studio Code**: pinchar sobre el icono de **stop**:
 
    ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/cierre_desde_vsc.png?raw=true)
 
@@ -107,8 +107,10 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 - [x] Logo y favicon.
 - [x] 9 productos.
 - [X] CSS mejorado.
+- [x] Páginas de error personalizada. Una para error-404 y otra para producto no encontrado.
 - [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
 - [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
+- [x] El servidor web puede servir archivos .gif, .ico.
 - [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML (Será para la próxima práctica).
 - [ ] Contacto: Se enlazará a una página de contacto.
 - [ ] Carrito: Crear una página base del carrito.
