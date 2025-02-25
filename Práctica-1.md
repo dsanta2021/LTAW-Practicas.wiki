@@ -5,6 +5,8 @@
 * [Especificaciones](#Especificaciones)
 
 * [Manual de Usuario](#Manual-de-Usuario)
+  * [Requerimientos](#Requerimientos)
+  * [Arranque/ejecución del proyecto](#¿Cómo-hacer-funcionar-el-proyecto?)
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Servidor Web](#Servidor-Web)
@@ -35,7 +37,49 @@ Una mejora que se propone es la siguiente:
 * Añadir el recurso /ls, que es una **puerta trasera**. Al solicitarse este recurso se generará una **página html al vuelo** (dinámica) con un listado de todos los ficheros que están en la misma carpeta que nuestra página principal.
 ---
 ## Manual de Usuario
+### Requerimientos
 
+1. Es necesario tener instalado [**node.js**](https://nodejs.org/es/download) y cualquier API, por ejemplo [**Visual Studio Code**](https://code.visualstudio.com/download).
+2. En este proyecto se ha trabajado con la versión v18.19.1. Para ver la versión de **node.js** se ejecuta en la terminal el siguiente comando:
+   ```
+   node -v
+   ```
+3. Una vez instaladas estas dos herramientas, es necesario tener acceso a los ficheros del proyecto. Se pueden obtener de dos formas:
+   1. Descargando la carpeta [_Public_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P1/public) dentro de la carpeta **P1** y, además, el fichero [**tienda.js**](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/tienda.js).
+   2. Clonando este [repositorio](https://github.com/dsanta2021/LTAW-Practicas). Dentro de él se usarían los ficheros dentro de la carpeta **P1** como son **tienda.js** y todos los que hay en la carpeta _Public_.
+
+### ¿Cómo hacer funcionar el proyecto?
+Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda online:
+
+1. Desde la línea de comandos:
+   1. **Abre una terminal** y accede a hasta la **carpeta P1**.
+   2. Ejecuta la siguiente instrucción:
+      ```
+      node tienda.js
+      ```
+      Al ejecutarlo debería de salir lo siguiente:
+
+         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_terminal.png?raw=true)
+
+   3. Ahora, de nuevo, hay dos opciones:
+      1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
+      2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:9090/
+
+   Con estos tres simples pasos, se debería de ver desde el navegador la **página principal de la FrikiShop**:
+
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_principal_tienda.png?raw=true)
+
+2. Desde **Visual Studio Code**:
+   1. **Abre Visual Studio Code** y accede a la **carpeta P1**.
+   2. Abre el fichero **tienda.js** y **ejecútalo** como se ve en la siguiente imagen (botón resaltado en _verde_):
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_vsc.png?raw=true)
+
+      Al darle al botón **_Run and Debug_** se abrirá la terminal de Visual Studio Code:
+         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_vsc_2.png?raw=true)
+
+      Como en la opción anterior, hay dos opciones:
+         1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
+         2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:9090/
 
 ---
 ## Documentación Técnica
