@@ -7,6 +7,7 @@
 * [Manual de Usuario](#Manual-de-Usuario)
   * [Requerimientos](#Requerimientos)
   * [Arranque/ejecución del proyecto](#¿Cómo-hacer-funcionar-el-proyecto?)
+  * [Cierre del servidor](#Cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Servidor Web](#Servidor-Web)
@@ -80,6 +81,18 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
       Como en la opción anterior, hay dos opciones:
          1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
          2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:9090/
+
+      Con estos pasos, se debería de ver desde el navegador la **página principal de la FrikiShop**:
+
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_principal_tienda.png?raw=true)
+
+### Cierre del servidor
+Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visual Studio Code**, se debe hacer de la siguiente forma:
+* Terminal: presionar ```Ctrl + C```
+
+* Visual Studio Code: pinchar sobre el icono de stop:
+
+   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/cierre_desde_vsc.png?raw=true)
 
 ---
 ## Documentación Técnica
