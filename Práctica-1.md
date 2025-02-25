@@ -15,7 +15,7 @@
 
   * [Front-end](#Front-end)
 
-* [Mejoras](#Mejoras)
+* [Mejoras](#mejoras-1)
 * [Licencia](#Licencia)
 
 ---
@@ -109,7 +109,7 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 - [X] CSS mejorado.
 - [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
 - [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
-- [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML.
+- [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML (Será para la próxima práctica).
 - [ ] Contacto: Se enlazará a una página de contacto.
 - [ ] Carrito: Crear una página base del carrito.
 - [ ] Menú desplegable
