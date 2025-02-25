@@ -6,7 +6,7 @@
 
 * [Manual de Usuario](#Manual-de-Usuario)
   * [Requerimientos](#Requerimientos)
-  * [Arranque/ejecución del proyecto](#¿Cómo-hacer-funcionar-el-proyecto?)
+  * [Arranque/ejecución del proyecto](#c%C3%B3mo-hacer-funcionar-el-proyecto)
   * [Cierre del servidor](#Cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
