@@ -64,7 +64,7 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 
    3. Ahora, de nuevo, hay dos opciones:
       1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
-      2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:9090/
+      2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:8001/
 
    Con estos tres simples pasos, se debería de ver desde el navegador la **página principal de la FrikiShop**:
 
@@ -80,7 +80,7 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 
       Como en la opción anterior, hay dos opciones:
          1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
-         2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:9090/
+         2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: https://localhost:8001/
 
       Con estos pasos, se debería de ver desde el navegador la **página principal de la FrikiShop**:
 
