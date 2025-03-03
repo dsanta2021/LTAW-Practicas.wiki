@@ -288,7 +288,7 @@ Más concretamente por:
   - `script.js`: Se reutiliza el script general.
 
 #### Página Principal
-Archivo HTML principal (_index.html_) que contiene:
+Archivo **HTML** principal (_index.html_) que contiene:
 - Una **barra superior** con el _logo_, un _buscador_ y _accesos rápidos_.
 - Una **barra de navegación** con opciones como "_Ofertas_" y "_Novedades_".
 - Una **sección de productos**, donde cada producto se presenta con su _imagen_, `título`, _descripción_ y _enlace_ a su página individual.
@@ -297,12 +297,13 @@ El estilo que define el diseño general de la página está en _styless.css_:
 - **Fuente principal** estilo arcade-neón.
 - **Colores predominantes**: tonos oscuros con neón.
 - **Diseño responsive** con `grid` y `flexbox` para la organización de elementos.
-- **Efectos visuales** como `text-shadow` y `box-shadow` en botones y tarjetas.
+- **Efectos visuales**.
+- **Responsive**. **Compatible** con otros tamaños de **pantallas**.
 
-Además, tiene elementos interactivos gracias a _script.js_. Este se explica con mayor detalle más [adelante](#scrip.js), pero en resumen proporciona:
+Además, tiene **elementos interactivos** gracias a `script.js`. Este se explica con mayor detalle más [adelante](#scriptjs), pero en resumen proporciona:
 - Implementa **funcionalidad del buscador**.
 - Gestiona **eventos de botones**.
-- Permite cambios dinámicos en la interfaz según la interacción del usuario.
+- Permite **cambios dinámicos** en la interfaz según la interacción del usuario.
 
 #### Páginas de Productos
 Cada página de producto (productoX.html) incluye:
@@ -310,11 +311,13 @@ Cada página de producto (productoX.html) incluye:
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
 - **Interactividad** gracias a _script.js_.
+- **Responsive**. **Compatible** con otros **dispositivos**.
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
 - **Mensaje de error** con **imagen** y _opción_ para volver a la _página principal_.
 - **Estilos diferenciados** para destacar el error.
 - **Interactividad** gracias a _script.js_.
+- **Responsive**. **Compatible** con otros tamaños de **pantallas**.
 
 #### script.js
 El archivo `script.js` proporciona **interactividad** a la tienda **_FrikiShop_**, gestionando eventos en la interfaz y mejorando la experiencia del usuario mediante las siguientes **funciones**:
@@ -386,22 +389,46 @@ if (searchTerm) {
 
 ---
 ## Mejoras
-- [x] Organización del proyecto en carpetas.
-- [x] Logo y favicon.
-- [x] 9 productos.
-- [X] CSS mejorado.
-- [X] Galerías de imágenes con CSS.
-- [x] Páginas de error personalizada. Una para error-404 y otra para producto no encontrado.
-- [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
-- [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
-- [x] El servidor web puede servir archivos .gif, .ico.
-- [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML (Será para la próxima práctica).
-- [ ] Contacto: Se enlazará a una página de contacto.
-- [ ] Carrito: Crear una página base del carrito.
-- [ ] Menú desplegable
-- [ ] Ofertas: Filtrará los productos en oferta.
-- [ ] Últimas novedades: Mostrará solo los productos marcados como nuevos.
+### 📂 Organización del proyecto en carpetas  
+Se ha [**estructurado**](#Estructura-del-Proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.  
 
+### 🎨 Logo y favicon  
+Se ha añadido un **logo** en la barra superior y un **favicon** para darle identidad visual a la tienda.  
+
+### 🛍️ 9 productos  
+La tienda cuenta con un **catálogo de 9 productos** con imágenes, descripciones y precios.  
+
+### 💅 CSS mejorado  
+Se ha optimizado el diseño con **estilos** más atractivos, efectos de sombra y animaciones sutiles para mejorar la experiencia del usuario.  
+
+### 🖼️ Galerías de imágenes con CSS  
+Cada producto tiene una **galería de imágenes** interactiva, permitiendo resaltar imágenes al pasar el cursor sobre ellas.  
+
+### 📱 Implementación para otros dispositivos (responsive)  
+Se ha adaptado toda la tienda para que sea completamente **responsive** y se vea bien en distintos tamaños de pantalla, desde ordenadores hasta **móviles**.  
+
+### ⚠️ Páginas de error personalizadas  
+Se han diseñado dos páginas de error:  
+- **Error 404**: Para cuando un usuario intenta acceder a una página inexistente.  
+- **Producto no encontrado**: Para cuando se busca un producto que no está disponible en la tienda.  
+
+### 🔗 Navegación en "Inicio" y logo  
+Al hacer clic en "_Inicio_" o en el `logo`, el usuario será **redirigido** a la página principal de la tienda. [Ver](#scriptjs)
+
+### 🔍 Buscador de productos  
+Se ha implementado un [**buscador**](#scriptjs) que permite filtrar productos en tiempo real según el texto ingresado, mostrando los resultados de manera dinámica.  
+
+### 📂 Servidor web con soporte para archivos .gif y .ico  
+El servidor es capaz de servir archivos estáticos en distintos formatos, incluyendo imágenes GIF y archivos de icono ICO.  
+
+---
+### Ideas para Mejoras futuras:
+  - [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML (Será para la próxima práctica).
+  - [ ] Contacto: Se enlazará a una página de contacto.
+  - [ ] Carrito: Crear una página base del carrito.
+  - [ ] Menú desplegable
+  - [ ] Ofertas: Filtrará los productos en oferta.
+  - [ ] Últimas novedades: Mostrará solo los productos marcados como nuevos.
 
 ---
 ## Licencia
