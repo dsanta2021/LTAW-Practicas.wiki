@@ -10,7 +10,7 @@
   * [Cierre del servidor](#Cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
-  * [Estructura del Proyecto](#Estructura-del-Proyecto)
+  * [Organización del Proyecto](#organización-del-proyecto)
   * [Servidor Web](#Servidor-Web-1)
   * [Front-end](#Front-end-1)
 
@@ -95,7 +95,7 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 
 Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiShop**) utilizando **Node.js**, concretamente su **versión** _v22.14.0_. El **servidor** es capaz de manejar **solicitudes HTTP**, **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** personalizada en caso de que un recurso no esté disponible o un producto no esté disponible.
 
-### Estructura del Proyecto
+### Organización del Proyecto
 ```
 P1/                              # Carpeta de la Práctica 1
 ├── tienda.js                    # Servidor web en Node.js
@@ -118,6 +118,28 @@ P1/                              # Carpeta de la Práctica 1
 │   └── js/                      # Carpeta de scripts JavaScript
 │       └── scripts.js           # Código JavaScript que da funcionalidades a las páginas
 ```
+El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Ya que permite separar de manera eficiente la lógica del servidor, los archivos HTML, los estilos, los scripts y los recursos multimedia.
+
+#### 🖥️ **Raíz del proyecto (`P1/`)**  
+- En ella está**`tienda.js`**, servidor web en **Node.js** que gestiona las solicitudes y sirve los archivos estáticos.  
+
+#### 🌐 **Carpeta `public/`** (Archivos estáticos)  
+Contiene todos los archivos que el servidor debe servir a los clientes.  
+
+##### 📄 **HTML**  
+- **`index.html`**: **Página principal** de la tienda.  
+- **`productoX.html`**: **Páginas** individuales para cada **producto**.  
+
+##### 🎨 **CSS (`public/css/`)**  
+- **`styless.css`**: Estilos generales de la tienda.  
+- **`styless_products.css`**: Estilos específicos para las páginas de productos.  
+- **`styles_error.css`**: Estilos para las páginas de error.  
+
+##### 🖼️ **Imágenes (`public/img/`)**  
+Carpeta donde se almacenan las imágenes de los productos y otros elementos gráficos.  
+
+##### 📝 **JavaScript (`public/js/`)**  
+- **`scripts.js`**: Contiene las funcionalidades dinámicas de la tienda, como el buscador de productos.  
 
 ---
 ### Servidor Web
@@ -258,7 +280,7 @@ const server = http.createServer((req, res) => {
 
 #### Iniciar el Servidor
 
-Finalmente, se inicia el servidor en el **puerto _8001_**.
+Finalmente, se **inicia** el servidor en el **puerto _8001_**.
 ```javascript
 server.listen(PUERTO, () => {
     console.log(`🚀 Servidor en marcha en http://localhost:${PUERTO}`);
@@ -291,7 +313,7 @@ Más concretamente por:
 Archivo **HTML** principal (_index.html_) que contiene:
 - Una **barra superior** con el _logo_, un _buscador_ y _accesos rápidos_.
 - Una **barra de navegación** con opciones como "_Ofertas_" y "_Novedades_".
-- Una **sección de productos**, donde cada producto se presenta con su _imagen_, `título`, _descripción_ y _enlace_ a su página individual.
+- Una **sección de productos**, donde cada producto se presenta con su _imagen_, _título_, _descripción_ y _enlace_ a su página individual.
 
 El estilo que define el diseño general de la página está en _styless.css_:
 - **Fuente principal** estilo arcade-neón.
@@ -310,13 +332,13 @@ Cada página de producto (productoX.html) incluye:
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
-- **Interactividad** gracias a _script.js_.
+- **Interactividad** gracias a `script.js`.
 - **Responsive**. **Compatible** con otros **dispositivos**.
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
 - **Mensaje de error** con **imagen** y _opción_ para volver a la _página principal_.
 - **Estilos diferenciados** para destacar el error.
-- **Interactividad** gracias a _script.js_.
+- **Interactividad** gracias a `script.js`.
 - **Responsive**. **Compatible** con otros tamaños de **pantallas**.
 
 #### script.js
@@ -357,7 +379,7 @@ searchInput.addEventListener("keydown", (event) => {
   - **Clic** en el **botón** de búsqueda.
   - **Presionar** "Enter" en el campo de búsqueda.
 
-Cuando la página carga, si hay un parámetro de búsqueda en la **URL**, se filtran los productos mostrados.  
+Cuando la página carga, si hay un parámetro de búsqueda en la **URL**, se **filtran** los productos mostrados.  
 
 ```js
 const params = new URLSearchParams(window.location.search);
@@ -382,15 +404,15 @@ if (searchTerm) {
     }
 }
 ```
-- Se extrae el parámetro `search` de la URL usando `URLSearchParams`.
-- Se recorren todos los productos (`.producto`) para verificar si el nombre coincide con la búsqueda.
-- Si el producto coincide, se muestra (`display: block`); si no, se oculta (`display: none`).
-- Si no se encuentra ningún producto, el usuario es redirigido a `producto_no_encontrado.html`.
+- Se extrae el **parámetro** `search` de la **URL** usando `URLSearchParams`.
+- Se recorren todos los **productos** (`.producto`) para verificar si el nombre coincide con la búsqueda.
+- Si el producto coincide, se _muestra_ (`display: block`); si no, se _oculta_ (`display: none`).
+- Si **no se encuentra** ningún producto, el usuario es redirigido a `producto_no_encontrado.html`.
 
 ---
 ## Mejoras
 ### 📂 Organización del proyecto en carpetas  
-Se ha [**estructurado**](#Estructura-del-Proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.  
+Se ha [**estructurado**](#organización-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.  
 
 ### 🎨 Logo y favicon  
 Se ha añadido un **logo** en la barra superior y un **favicon** para darle identidad visual a la tienda.  
