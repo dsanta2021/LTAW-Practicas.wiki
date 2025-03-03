@@ -12,9 +12,7 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Estructura del Proyecto](#Estructura-del-Proyecto)
   * [Servidor Web](#Servidor-Web-1)
-    * [X](#X)
-
-  * [Front-end](#Front-end)
+  * [Front-end](#Front-end-1)
 
 * [Mejoras](#mejoras-1)
 * [Licencia](#Licencia)
@@ -120,6 +118,8 @@ P1/                              # Carpeta de la Práctica 1
 │   └── js/                      # Carpeta de scripts JavaScript
 │       └── scripts.js           # Código JavaScript que da funcionalidades a las páginas
 ```
+
+---
 ### Servidor Web
 El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** en caso de que un recurso no esté disponible o un producto no esté disponible. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando los **módulos** `http`, `fs` y  `path`.
 
@@ -266,7 +266,123 @@ server.listen(PUERTO, () => {
 ```
 Acceder a `http://localhost:8001` según como se ha explicado en [Manual de Usuario](#Manual-de-Usuario).
 
+---
 ### Front-end
+El **front-end** de la tienda en línea **_**FrikiShop**_** está compuesto por:
+- **HTML5** para la estructura.
+- **CSS3** con flexbox y grid para el diseño.
+- **JavaScript** para la interactividad.
+
+Más concretamente por:
+- **index.html**: **Página principal** que muestra los productos disponibles.
+- **styles.css**: Archivo _CSS_ principal para los **estilos generales**.
+- **script.js**: Archivo JavaScript que proporciona **interactividad** a la página.
+- **Productos individuales**: Cada producto tiene su propia página con la misma estructura y estilos compartidos.
+  - `productoX.html` (donde X representa un número identificador del producto).
+  - `styles_products.css`: Archivo _CSS_ específico para las **páginas de producto**.
+  - `script.js`: Se reutiliza el mismo script general.
+- **Páginas de error**: Se incluyen **dos** páginas de **error**.
+  - `error.html`: Para rutas inexistentes.
+  - `producto_no_encontrado.html`: Para productos **no disponibles** o no encontrados.
+  - `styles_error.css`: Archivo CSS para los **estilos de errores**.
+  - `script.js`: Se reutiliza el script general.
+
+#### Página Principal
+Archivo HTML principal (_index.html_) que contiene:
+- Una **barra superior** con el _logo_, un _buscador_ y _accesos rápidos_.
+- Una **barra de navegación** con opciones como "_Ofertas_" y "_Novedades_".
+- Una **sección de productos**, donde cada producto se presenta con su _imagen_, `título`, _descripción_ y _enlace_ a su página individual.
+
+El estilo que define el diseño general de la página está en _styless.css_:
+- **Fuente principal** estilo arcade-neón.
+- **Colores predominantes**: tonos oscuros con neón.
+- **Diseño responsive** con `grid` y `flexbox` para la organización de elementos.
+- **Efectos visuales** como `text-shadow` y `box-shadow` en botones y tarjetas.
+
+Además, tiene elementos interactivos gracias a _script.js_. Este se explica con mayor detalle más [adelante](#scrip.js), pero en resumen proporciona:
+- Implementa **funcionalidad del buscador**.
+- Gestiona **eventos de botones**.
+- Permite cambios dinámicos en la interfaz según la interacción del usuario.
+
+#### Páginas de Productos
+Cada página de producto (productoX.html) incluye:
+- **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
+- **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
+- **Estilos específicos** aplicados mediante _styles_products.css_.
+- **Interactividad** gracias a _script.js_.
+
+#### Páginas de error (error.html y producto_no_encontrado.html)
+- **Mensaje de error** con **imagen** y _opción_ para volver a la _página principal_.
+- **Estilos diferenciados** para destacar el error.
+- **Interactividad** gracias a _script.js_.
+
+#### script.js
+El archivo `script.js` proporciona **interactividad** a la tienda **_FrikiShop_**, gestionando eventos en la interfaz y mejorando la experiencia del usuario mediante las siguientes **funciones**:
+
+- Redirección desde el logo y botón de inicio**  
+Cuando el usuario hace clic en el logo o en el botón de inicio, la página se redirige a la página principal (`index.html`).  
+```js
+document.querySelector(".logo").addEventListener("click", () => window.location.href = "/");
+document.querySelector(".acciones a[href='#']").addEventListener("click", () => window.location.href = "/");
+```
+- Se capturan los **clics** en el _logo_, _nombre_ y en el _botón de inicio_.
+- Se usa `window.location.href` para redirigir al usuario a la página principal.
+
+- **Funcionalidad del buscador**:
+El buscador permite a los usuarios ingresar un término de **búsqueda** y ser redirigidos a `index.html` con el término como parámetro en la URL.  
+```js
+const searchInput = document.querySelector(".buscador input");
+const searchButton = document.querySelector(".buscador button");
+
+const realizarBusqueda = () => {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    if (searchTerm) {
+        window.location.href = `index.html?search=${encodeURIComponent(searchTerm)}`;
+    }
+};
+
+searchButton.addEventListener("click", realizarBusqueda);
+searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        realizarBusqueda();
+    }
+});
+```
+- Se **capturan** el _campo_ de entrada del buscador (`input`) y el _botón de búsqueda_.
+- `realizarBusqueda()` obtiene el texto ingresado, lo _convierte a minúsculas_ y _redirige_ a `index.html` con el término como parámetro en la **URL**(`?search=termino`).
+- Se activa con **dos** eventos:
+  - **Clic** en el **botón** de búsqueda.
+  - **Presionar** "Enter" en el campo de búsqueda.
+
+Cuando la página carga, si hay un parámetro de búsqueda en la **URL**, se filtran los productos mostrados.  
+
+```js
+const params = new URLSearchParams(window.location.search);
+const searchTerm = params.get("search");
+
+if (searchTerm) {
+    const productos = document.querySelectorAll(".producto");
+    let found = false;
+
+    productos.forEach(producto => {
+        const nombre = producto.querySelector("h2").textContent.toLowerCase();
+        if (nombre.includes(searchTerm)) {
+            producto.style.display = "block";
+            found = true;
+        } else {
+            producto.style.display = "none";
+        }
+    });
+
+    if (!found) {
+        window.location.href = "producto_no_encontrado.html";
+    }
+}
+```
+- Se extrae el parámetro `search` de la URL usando `URLSearchParams`.
+- Se recorren todos los productos (`.producto`) para verificar si el nombre coincide con la búsqueda.
+- Si el producto coincide, se muestra (`display: block`); si no, se oculta (`display: none`).
+- Si no se encuentra ningún producto, el usuario es redirigido a `producto_no_encontrado.html`.
 
 ---
 ## Mejoras
