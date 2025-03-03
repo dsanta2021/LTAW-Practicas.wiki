@@ -274,6 +274,7 @@ Acceder a `http://localhost:8001` según como se ha explicado en [Manual de Usua
 - [x] Logo y favicon.
 - [x] 9 productos.
 - [X] CSS mejorado.
+- [X] Galerías de imágenes con CSS.
 - [x] Páginas de error personalizada. Una para error-404 y otra para producto no encontrado.
 - [x] Navegación en "Inicio" y logo: Redirigirán a la página principal.
 - [x] Buscador de productos: Filtrará los productos según el texto ingresado y mostrará los resultados.
