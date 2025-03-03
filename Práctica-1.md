@@ -10,6 +10,7 @@
   * [Cierre del servidor](#Cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
+  * [Estructura del Proyecto](#Estructura-del-Proyecto)
   * [Servidor Web](#Servidor-Web)
     * [X](#X)
 
@@ -96,6 +97,28 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 
 Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiShop**) utilizando **Node.js**, concretamente su **versión** _v22.14.0_. El **servidor** es capaz de manejar **solicitudes HTTP**, **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** personalizada en caso de que un recurso no esté disponible o un producto no esté disponible.
 
+### Estructura del Proyecto
+```
+P1/public
+│── tienda.js                # Servidor Node.js
+│── index.html               # Página principal de la tienda
+│── producto1.html           # Página del producto 1
+│── producto2.html           # Página del producto 2
+│── producto3.html           # Página del producto 3
+│── producto4.html           # Página del producto 4
+│── producto5.html           # Página del producto 5
+│── producto6.html           # Página del producto 6
+│── producto7.html           # Página del producto 7
+│── producto8.html           # Página del producto 8
+│── producto9.html           # Página del producto 9
+│── css/                     # Carpeta de hojas de estilo
+    │── styless.css          # CSS de la página principal
+    │── styless_products     # CSS de las páginas de los productos
+    │── styles_error.css     # CSS de las páginas de error
+│── img/                     # Carpeta de imágenes
+│── js/                      # Carpeta de scripts JavaScript
+    │── scripts.js           # Código JavaScript que da funcionalidades a las páginas
+```
 ### Servidor Web
 
 
