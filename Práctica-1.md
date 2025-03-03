@@ -328,7 +328,10 @@ Además, tiene **elementos interactivos** gracias a `script.js`. Este se explica
 - Permite **cambios dinámicos** en la interfaz según la interacción del usuario.
 
 #### Páginas de Productos
-Cada página de producto (productoX.html) incluye:
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_producto.png?raw=true)
+
+Cada página de **producto** (productoX.html) incluye:
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
@@ -336,6 +339,10 @@ Cada página de producto (productoX.html) incluye:
 - **Responsive**. **Compatible** con otros **dispositivos**.
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
+
+| ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_error.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_producto_no_encontrado.png?raw=true) |
+|----------------------------------|----------------------------------|
+
 - **Mensaje de error** con **imagen** y _opción_ para volver a la _página principal_.
 - **Estilos diferenciados** para destacar el error.
 - **Interactividad** gracias a `script.js`.
@@ -408,6 +415,9 @@ if (searchTerm) {
 - Se recorren todos los **productos** (`.producto`) para verificar si el nombre coincide con la búsqueda.
 - Si el producto coincide, se _muestra_ (`display: block`); si no, se _oculta_ (`display: none`).
 - Si **no se encuentra** ningún producto, el usuario es redirigido a `producto_no_encontrado.html`.
+- Un **ejemplo** sería escribir `funko`. De está forma se **mostrarían** los tres productos que son Funko Pop!, como se ve en la siguiente imagen.
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejemplo_busqueda.png?raw=true)
 
 ---
 ## Mejoras
