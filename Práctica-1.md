@@ -254,7 +254,7 @@ const server = http.createServer((req, res) => {
     }
 ```
 
-- Se determina el tipo de archivo y se busca en el directorio adecuado. De esta forma para cada petición se sirve el archivo adecuado.
+- Se determina el tipo de archivo y se busca en el directorio adecuado. De esta forma que para cada petición se sirva el archivo adecuado.
 
 #### Iniciar el Servidor
 
