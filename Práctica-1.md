@@ -41,8 +41,7 @@ Una mejora que se propone es la siguiente:
 ### Requerimientos
 
 1. Es necesario tener instalado [**node.js**](https://nodejs.org/es/download) y cualquier API, por ejemplo [**Visual Studio Code**](https://code.visualstudio.com/download).
-2. En este proyecto se ha trabajado con la versión v18.19.1. Para ver la versión de **node.js** se ejecuta en la terminal el siguiente comando:
-   C
+2. En este proyecto se ha trabajado con la versión v22.14.0. Para ver la versión de **node.js** se ejecuta en la terminal el siguiente comando: ```node -v```
 3. Una vez instaladas estas dos herramientas, es necesario tener acceso a los ficheros del proyecto. Se pueden obtener de dos formas:
    1. Descargando la carpeta [_Public_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P1/public) dentro de la carpeta **P1** y, además, el fichero [**tienda.js**](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/tienda.js).
    2. Clonando este [repositorio](https://github.com/dsanta2021/LTAW-Practicas). Dentro de él se usarían los ficheros dentro de la carpeta **P1** como son **tienda.js** y todos los que hay en la carpeta _Public_.
@@ -94,6 +93,9 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 
 ---
 ## Documentación Técnica
+
+Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiShop**) utilizando **Node.js**, concretamente su **versión** _v22.14.0_. El **servidor** es capaz de manejar **solicitudes HTTP**, **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** personalizada en caso de que un recurso no esté disponible o un producto no esté disponible.
+
 ### Servidor Web
 
 
