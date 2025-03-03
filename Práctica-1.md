@@ -11,7 +11,7 @@
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Estructura del Proyecto](#Estructura-del-Proyecto)
-  * [Servidor Web](#Servidor-Web)
+  * [Servidor Web](#Servidor-Web-1)
     * [X](#X)
 
   * [Front-end](#Front-end)
@@ -99,28 +99,172 @@ Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiS
 
 ### Estructura del Proyecto
 ```
-P1/public
-│── tienda.js                # Servidor Node.js
-│── index.html               # Página principal de la tienda
-│── producto1.html           # Página del producto 1
-│── producto2.html           # Página del producto 2
-│── producto3.html           # Página del producto 3
-│── producto4.html           # Página del producto 4
-│── producto5.html           # Página del producto 5
-│── producto6.html           # Página del producto 6
-│── producto7.html           # Página del producto 7
-│── producto8.html           # Página del producto 8
-│── producto9.html           # Página del producto 9
-│── css/                     # Carpeta de hojas de estilo
-    │── styless.css          # CSS de la página principal
-    │── styless_products     # CSS de las páginas de los productos
-    │── styles_error.css     # CSS de las páginas de error
-│── img/                     # Carpeta de imágenes
-│── js/                      # Carpeta de scripts JavaScript
-    │── scripts.js           # Código JavaScript que da funcionalidades a las páginas
+P1/                              # Carpeta de la Práctica 1
+├── tienda.js                    # Servidor web en Node.js
+├── public/                      # Archivos estáticos
+│   │── index.html               # Página principal de la tienda
+│   │── producto1.html           # Página del producto 1
+│   │── producto2.html           # Página del producto 2
+│   │── producto3.html           # Página del producto 3
+│   │── producto4.html           # Página del producto 4
+│   │── producto5.html           # Página del producto 5
+│   │── producto6.html           # Página del producto 6
+│   │── producto7.html           # Página del producto 7
+│   │── producto8.html           # Página del producto 8
+│   │── producto9.html           # Página del producto 9
+│   │── css/                     # Carpeta de hojas de estilo
+│   │   │── styless.css          # CSS de la página principal
+│   │   │── styless_products     # CSS de las páginas de los productos
+│   │   └── styles_error.css     # CSS de las páginas de error
+│   │── img/                     # Carpeta de imágenes
+│   └── js/                      # Carpeta de scripts JavaScript
+│       └── scripts.js           # Código JavaScript que da funcionalidades a las páginas
 ```
 ### Servidor Web
+El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** en caso de que un recurso no esté disponible o un producto no esté disponible. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando los **módulos** `http`, `fs` y  `path`.
 
+#### Importación de módulos
+```javascript
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const { URL } = require('url');
+```
+Estos **módulos** permiten:
+- `fs`: Leer archivos del sistema.
+- `http`: Crear el servidor.
+- `path`: Manejo de rutas de archivos.
+- `url`: Trabajar con URLs.
+
+#### Definición de constantes
+```javascript
+const PUERTO = 8001;
+const PUBLIC_DIR = path.join(__dirname, 'public');
+const RUTAS = {
+    index: path.join(PUBLIC_DIR, 'index.html'),
+    error: path.join(PUBLIC_DIR, 'error.html'),
+    img: path.join(PUBLIC_DIR, 'img'),
+    css: path.join(PUBLIC_DIR, 'css'),
+    js: path.join(PUBLIC_DIR, 'js')
+};
+```
+Estas **constantes** definen:
+- `PUERTO`: Puerto donde el servidor escuchará las peticiones (Especificaciones).
+- `PUBLIC_DIR`: Directorio donde se almacenan los archivos públicos.
+- `RUTAS`: Rutas predefinidas para archivos estáticos.
+
+#### Mapeo de Tipos MIME
+
+Para asegurar que el contenido se sirva con el tipo correcto, se define un **mapeo** de extensiones de archivo a **tipos _MIME_**.
+```javascript
+const mimeTypes = {
+    '.html': 'text/html',
+    '.css': 'text/css',
+    '.js': 'application/javascript',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.png': 'image/png',
+    '.gif': 'image/gif',
+    '.ico': 'image/x-icon'
+};
+```
+Esto permite que el navegador **renderice** correctamente cada tipo de archivo.
+
+#### Servir Archivos Estáticos
+
+Se define una función que maneja la **lectura** y **envío** de archivos.
+```javascript
+function servirArchivo(res, rutaArchivo) {
+    const ext = path.extname(rutaArchivo).toLowerCase();
+    const contentType = mimeTypes[ext];
+
+    fs.readFile(rutaArchivo, (err, data) => {
+        if (err) {
+            console.error(`Error al leer el archivo: ${rutaArchivo}`);
+            fs.readFile(RUTAS.error, (err, data) => {
+                if (err) {
+                    res.writeHead(404, { 'Content-Type': 'text/html' });
+                    res.end('<h1>Error 404 - Not Found</h1>');
+                } else {
+                    res.writeHead(404, { 'Content-Type': 'text/html' });
+                    res.end(data);
+                }
+            });
+        } else {
+            res.writeHead(200, { 'Content-Type': contentType });
+            res.end(data);
+        }
+    });
+}
+```
+- Si el archivo **existe**, se envía con el `Content-Type` adecuado.
+- Si **no existe**, se devuelve la página de error.
+
+#### Creación del Servidor
+
+Se define el **servidor _HTTP_** y se maneja cada petición.
+```javascript
+const server = http.createServer((req, res) => {
+    const url = new URL(req.url, `http://${req.headers.host}`);
+    const extension = path.extname(url.pathname);
+    let filePath = path.join(PUBLIC_DIR, url.pathname);
+
+    switch (url.pathname) {
+        case '/':
+            console.log("Petición: Página principal");
+            filePath = RUTAS.index;
+            break;
+
+        case '/error.html':
+            console.log("Petición: Página de error");
+            filePath = RUTAS.error;
+            break;
+    }
+```
+
+- Si la petición es `/`, se sirve `index.html`.
+- Si la petición es `/error.html`, se sirve `error.html`.
+
+```javascript
+    switch (extension) {
+        case '.html':
+            path.join(PUBLIC_DIR, path.basename(url.pathname));
+            break;
+
+        case '.css':
+            filePath = path.join(RUTAS.css, path.basename(url.pathname));
+            break;
+
+        case '.js':
+            filePath = path.join(RUTAS.js, path.basename(url.pathname));
+            break;
+
+        case '.jpg':
+        case '.jpeg':
+        case '.png':
+        case '.gif':
+        case '.ico':
+            filePath = path.join(RUTAS.img, path.basename(url.pathname));
+            break;
+
+        default:
+            console.log("Petición: Página de error");
+            filePath = RUTAS.error;
+            break;
+    }
+```
+
+- Se determina el tipo de archivo y se busca en el directorio adecuado. De esta forma para cada petición se sirve el archivo adecuado.
+
+#### Iniciar el Servidor
+
+Finalmente, se inicia el servidor en el **puerto _8001_**.
+```javascript
+server.listen(PUERTO, () => {
+    console.log(`🚀 Servidor en marcha en http://localhost:${PUERTO}`);
+});
+```
+Acceder a `http://localhost:8001` según como se ha explicado en [Manual de Usuario](#Manual-de-Usuario).
 
 ### Front-end
 
