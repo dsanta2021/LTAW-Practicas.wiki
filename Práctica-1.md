@@ -101,6 +101,58 @@ P1/                              # Carpeta de la Práctica 1
 │   └── js/                      # Carpeta de scripts JavaScript
 │       └── scripts.js           # Código JavaScript que da funcionalidades a las páginas
 ```
+```mermaid
+graph TD;
+    P1["📂 P1 (Práctica 1)"]
+    P1 -->|📄| tienda.js["tienda.js (Servidor Node.js)"]
+
+    subgraph Public["📂 public (Archivos estáticos)"]
+        index["📄 index.html (Página principal)"]
+        producto1["📄 producto1.html"]
+        producto2["📄 producto2.html"]
+        producto3["📄 producto3.html"]
+        producto4["📄 producto4.html"]
+        producto5["📄 producto5.html"]
+        producto6["📄 producto6.html"]
+        producto7["📄 producto7.html"]
+        producto8["📄 producto8.html"]
+        producto9["📄 producto9.html"]
+        
+        subgraph CSS["📂 css (Hojas de estilo)"]
+            styles_main["📄 styles.css (Página principal)"]
+            styles_products["📄 styles_products.css (Productos)"]
+            styles_error["📄 styles_error.css (Errores)"]
+        end
+        
+        subgraph IMG["📂 img (Imágenes)"]
+        end
+        
+        subgraph JS["📂 js (Scripts)"]
+            scripts["📄 scripts.js (Funciones JavaScript)"]
+        end
+    end
+
+    P1 --> Public
+    Public --> index
+    Public --> producto1
+    Public --> producto2
+    Public --> producto3
+    Public --> producto4
+    Public --> producto5
+    Public --> producto6
+    Public --> producto7
+    Public --> producto8
+    Public --> producto9
+    Public --> CSS
+    Public --> IMG
+    Public --> JS
+    JS --> scripts
+    CSS --> styles_main
+    CSS --> styles_products
+    CSS --> styles_error
+```
+
+
 El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Ya que permite separar de manera eficiente la lógica del servidor, los archivos HTML, los estilos, los scripts y los recursos multimedia.
 
 #### 🖥️ **Raíz del proyecto (`P1/`)**  
