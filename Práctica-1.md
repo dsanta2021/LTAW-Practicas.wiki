@@ -156,7 +156,7 @@ graph TD;
 El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Ya que permite separar de manera eficiente la lógica del servidor, los archivos HTML, los estilos, los scripts y los recursos multimedia.
 
 #### 🖥️ **Raíz del proyecto (`P1/`)**  
-- En ella está**`tienda.js`**, servidor web en **Node.js** que gestiona las solicitudes y sirve los archivos estáticos.  
+En ella está**`tienda.js`**, servidor web en **Node.js** que gestiona las solicitudes y sirve los archivos estáticos.  
 
 #### 🌐 **Carpeta `public/`** (Archivos estáticos)  
 Contiene todos los archivos que el servidor debe servir a los clientes.  
@@ -174,7 +174,7 @@ Contiene todos los archivos que el servidor debe servir a los clientes.
 Carpeta donde se almacenan las imágenes de los productos y otros elementos gráficos.  
 
 ##### 📝 **JavaScript (`public/js/`)**  
-- **`scripts.js`**: Contiene las funcionalidades dinámicas de la tienda, como el buscador de productos.  
+**`scripts.js`**: Contiene las funcionalidades dinámicas de la tienda, como el buscador de productos.  
 
 ---
 ### Servidor Web
