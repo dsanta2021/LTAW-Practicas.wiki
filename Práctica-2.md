@@ -316,7 +316,88 @@ Las **cookies** se utilizan para:
 Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
 
 ##### Usuario normal (no es Administrador)
-```
+```mermaid
+graph TD
+    A[Inicio] --> B[Solicitud HTTP]
+    B --> C{¿Es admin?}
+    C -->|No| D{¿Ruta válida?}
+    C -->|Sí| E[Redirigir a /admin]
+    D -->|No| F[Mostrar error 404]
+    D -->|Sí| G{Ruta específica}
+    
+    %% Páginas principales
+    G -->|Página principal| H[Servir página principal]
+    G -->|Ofertas| I[Servir página de ofertas]
+    G -->|Novedades| J[Servir página de novedades]
+    G -->|Resultados de búsqueda| K[Servir página filtrada]
+    G -->|Página de producto| L[Servir página del producto]
+    G -->|Carrito| M{¿Está logeado?}
+    M -->|No| N[Mostrar login]
+    M -->|Sí| O{¿Carrito vacío?}
+    O -->|Sí| P[Mostrar carrito vacío]
+    O -->|No| Q[Servir página del carrito]
+    G -->|Login| N
+    G -->|Registro| R[Mostrar formulario de registro]
+
+    %% Acciones comunes
+    H --> S[Acciones comunes]
+    I --> S
+    J --> S
+    K --> S
+    L --> S
+    Q --> S
+    N --> S
+    R --> S
+    P --> S
+
+    %% Detalle de acciones comunes
+    S -->|Pinchar en inicio| H
+    S -->|Pinchar en carrito| M
+    S -->|Pinchar en login| N
+    S -->|Pinchar en logout| T[Cerrar sesión y redirigir a inicio]
+    S -->|Pinchar en producto| L
+
+    %% Página de producto
+    L --> U{Acción en producto}
+    U -->|Agregar al carrito| V{¿Está logeado?}
+    V -->|No| N
+    V -->|Sí| W[Añadir producto al carrito]
+    U -->|Volver a inicio| H
+
+    %% Página del carrito vacío
+    P --> X[Acción en carrito vacío]
+    X -->|Ir a inicio| H
+
+    %% Página del carrito lleno
+    Q --> Y{Acción en carrito lleno}
+    Y -->|Modificar cantidad| Z[Actualizar carrito]
+    Y -->|Eliminar producto| AA[Actualizar carrito]
+    Y -->|Finalizar pedido| AB{¿Carrito vacío?}
+    AB -->|Sí| AC[Mostrar error: carrito vacío]
+    AB -->|No| AD[Mostrar formulario de pedido]
+
+    %% Formulario de pedido
+    AD --> AE{Validar datos}
+    AE -->|Datos válidos| AF[Procesar pedido]
+    AE -->|Datos inválidos| AD
+
+    %% Página de éxito
+    AF --> AG[Mostrar página de éxito]
+
+    %% Login y registro
+    N --> AH{Acción en login}
+    AH -->|Iniciar sesión| AI{¿Credenciales válidas?}
+    AI -->|No| N[Mostrar error en login]
+    AI -->|Sí| AJ{¿Es root?}
+    AJ -->|No| H[Redirigir a página principal]
+    AJ -->|Sí| E[Redirigir a /admin]
+    AH -->|Ir a registro| R
+
+    R --> AK{Acción en registro}
+    AK -->|Registrarse| AL{¿Datos válidos?}
+    AL -->|No| R[Mostrar error en registro]
+    AL -->|Sí| N[Redirigir a login]
+    AK -->|Ir a login| N
 ```
 
 ##### Usuario Administrador
