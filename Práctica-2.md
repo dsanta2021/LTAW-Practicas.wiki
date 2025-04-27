@@ -54,10 +54,10 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 2. Desde **Visual Studio Code**:
    1. **Abre Visual Studio Code** y accede a la **carpeta P1**.
    2. Abre el fichero **tienda.js** y **ejecútalo** como se ve en la siguiente imagen (botón resaltado en _verde_):
-      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_vsc.png?raw=true)
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/boton_ejecucion_vs.png?raw=true)
 
       Al darle al botón **_Run and Debug_** se abrirá la terminal de Visual Studio Code:
-         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_vsc_2.png?raw=true)
+         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/enlace_vs.png?raw=true)
 
       Como en la opción anterior, hay dos opciones:
          1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
