@@ -174,7 +174,7 @@ Carpeta destinada a almacenar las **imágenes** de los productos y otros **recur
 📝 JavaScript (public/js/)
 Contiene los scripts **JavaScript** que proporcionan interactividad y funcionalidades dinámicas:
 
-- **`script.js`**: Archivo que gestiona **funciones específicas** de las distintas páginas de la tienda.
+- **`script.js`**: Archivo que gestiona **funciones específicas** de las distintas páginas de la tienda. Implementa la lógica del **buscador** utilizando **peticiones AJAX** para interactuar con el **servidor**. Esto permite que las búsquedas sean _dinámicas_ y rápidas.
 
 📦 Base de datos (public/json/)
 Almacena los datos de los productos de la tienda en formato **JSON**:
@@ -522,10 +522,59 @@ graph TD
    - Incluye opciones para volver a la página principal o iniciar sesión.
 - `productoNoEncontrado`:
    - Genera una página de error personalizada cuando no se encuentra un producto específico.
-   - Envía una página HTML con un mensaje indicando que no se encontraron productos que coincidan con la búsqueda cuando un producto solicitado por ID no existe en la base de datos.
+   - Envía una página HTML con un mensaje indicando que no se encontraron productos que coincidan con la búsqueda cuando un producto solicitado por ID no 
+     existe en la base de datos.
 - `verificarRoot`:
    - Verifica si el usuario autenticado es el _Administrador_ (root).
    - Devuelve true si el usuario es root, de lo contrario, devuelve false.
+
+#### Funciones externas (`script.js`)
+Como se ha mencionado, implementa la lógica del **buscador** utilizando **peticiones AJAX** para interactuar con el servidor. Las funcióones encargada son:
+
+`buscarProductos`: Antes de realizar una _nueva búsqueda_, la función **limpia las sugerencias previas** para evitar duplicados. A continuación, **valida** el _término de búsqueda_: si este tiene **menos de tres caracteres**, **no se realiza la búsqueda** y se ocultan las sugerencias para mantener una interfaz limpia. Si el **término es válido**, se realiza una **petición AJAX** utilizando `fetch`, enviando una solicitud `GET` al _endpoint_ `/buscar-autocompletado` con el término como parámetro. Al procesar la respuesta, si esta es exitosa (`response.ok`), se convierte a formato **_JSON_** y se verifica si existen productos. En caso de haber resultados, se **generan** dinámicamente elementos `<div>` para cada producto y se añaden al contenedor de sugerencias; si no hay productos disponibles, se ocultan las sugerencias.
+
+```javascript
+const buscarProductos = async (termino) => {
+    sugerencias.innerHTML = ""; // Limpiar sugerencias previas
+
+    if (termino.length < 3) {
+        sugerencias.style.display = "none"; // Ocultar si el término es menor a 3 caracteres
+        return;
+    }
+
+    try {
+        const response = await fetch(`/buscar-autocompletado?termino=${encodeURIComponent(termino)}`);
+        if (response.ok) {
+            const productos = await response.json();
+            if (productos.length > 0) {
+                productos.forEach(producto => {
+                    const div = document.createElement("div");
+                    div.textContent = producto.nombre;
+                    div.onclick = () => window.location.href = `/producto/${producto.id}`;
+                    sugerencias.appendChild(div);
+                });
+                sugerencias.style.display = "block"; // Mostrar sugerencias
+            } else {
+                sugerencias.style.display = "none"; // Ocultar si no hay resultados
+            }
+        } else {
+            console.error("Error al buscar productos");
+        }
+    } catch (error) {
+        console.error("Error:", error);
+    }
+};
+```
+
+`realizarBusqueda`: Realiza una **búsqueda** en tiempo real (_autocompletado_) desde que se introduce un **tercer carácter** (_especificaciones_) mientras el usuario escribe en el campo de búsqueda. El **flujo de ejecución** de la función de búsqueda comienza obteniendo el _valor_ introducido en el _campo de entrada_, **eliminando **cualquier _espacio en blanco_ tanto al inicio como al final del texto. A continuación, **se valida** el término de búsqueda: si el término tiene **menos de tres caracteres**, no se procede a realizar la búsqueda para garantizar resultados relevantes y evitar consultas innecesarias (_especificaciones_). En caso de que el **término sea válido**, el usuario es redirigido al _endpoint_ `/buscar`, pasando el término de búsqueda como **parámetro en la URL**.
+
+**Relación con las funciones del servidor**
+`buscarProductos`(_servidor_):
+   - _Endpoint_: `/buscar-autocompletado`.
+   - Recibe el **término de búsqueda** y devuelve una **lista de productos** que coinciden con el término.
+`generarPaginaResultados`:
+   - _Endpoint_: /buscar.
+   - Genera una **página HTML con los resultados de búsqueda** completos.
 
 #### Iniciar el Servidor
 
