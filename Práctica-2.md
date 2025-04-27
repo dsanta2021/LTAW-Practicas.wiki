@@ -183,7 +183,7 @@ Almacena los datos de los productos de la tienda en formato **JSON**:
 
 ---
 ### Servidor Web
-El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_), generar una **página de error** en caso de que un recurso no esté disponible, un producto no esté disponible, etc. y da _funcionalidad_ a las diferentes partes de la tienda, como: el **carrito**, el _Login_ o el _modo Administrador_. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando diferentes **módulos**.
+El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_), generar una **página de error** en caso de que un recurso no esté disponible, un producto no esté disponible, etc. y da _funcionalidad_ a las diferentes partes de la tienda, como: el **carrito**, el _Login_ o el _modo Administrador_. El **servidor**, por **especificaciones**, escuchará en el **puerto** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando diferentes **módulos**.
 
 #### Importación de módulos
 ```javascript
