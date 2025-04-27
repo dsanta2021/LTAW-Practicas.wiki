@@ -80,78 +80,71 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 
 Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiShop**) utilizando **Node.js**, concretamente su **versión** _v22.14.0_. El **servidor** es capaz de manejar **solicitudes HTTP**, **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** personalizada en caso de que un recurso no esté disponible o un producto no esté disponible.
 
+
+En esta práctica se ha desarrollado una **tienda online** friki (**FrikiShop**) funcional utilizando **tecnologías web**. El proyecto incluye tanto el desarrollo del **servidor**, basado en Node.js, como la creación del **frontend**, formado por páginas _HTML_ "_creadas al vuelo_", hojas de estilo _CSS_ y _JavaScript_. Además, la tienda permite la **navegación** entre productos, la gestión del **carrito de compra**, el proceso de **registro e inicio de sesión** de usuarios y funcionalidades de **administración**, como la gestión de pedidos y productos. La **información** de los _productos_ está almacenada en una** base de datos** en formato **JSON**.
+
 ### Organización del Proyecto
 ```
-P1/                              # Carpeta de la Práctica 1
-├── tienda.js                    # Servidor web en Node.js
-├── public/                      # Archivos estáticos
-│   │── index.html               # Página principal de la tienda
-│   │── producto1.html           # Página del producto 1
-│   │── producto2.html           # Página del producto 2
-│   │── producto3.html           # Página del producto 3
-│   │── producto4.html           # Página del producto 4
-│   │── producto5.html           # Página del producto 5
-│   │── producto6.html           # Página del producto 6
-│   │── producto7.html           # Página del producto 7
-│   │── producto8.html           # Página del producto 8
-│   │── producto9.html           # Página del producto 9
-│   │── css/                     # Carpeta de hojas de estilo
-│   │   │── styless.css          # CSS de la página principal
-│   │   │── styless_products     # CSS de las páginas de los productos
-│   │   └── styles_error.css     # CSS de las páginas de error
-│   │── img/                     # Carpeta de imágenes
-│   └── js/                      # Carpeta de scripts JavaScript
-│       └── scripts.js           # Código JavaScript que da funcionalidades a las páginas
+P2/                                          # Carpeta principal del proyecto
+├── tienda.js                                # Servidor web en Node.js
+├── public/                                  # Archivos estáticos
+│   ├── css/                                 # Hojas de estilo CSS
+│   │   │── styless.css                      # CSS de la página principal de la tienda
+│   │   │── styless_products.css             # CSS de las páginas de los productos
+│   │   │── styles_error.css                 # CSS de las páginas de error
+│   │   │── styles_login_register.css        # CSS de las páginas de Log-In y Registro
+│   │   │── styles_carrito.css               # CSS de la página del carrito
+│   │   │── styles_finalizar_pedido.css      # CSS de la página de compra
+│   │   │── styless_pedido_confirmado.css    # CSS de la página de compra finalizada con éxito
+│   │   │── styles_root.css                  # CSS de la página principal del Administrador
+│   │   │── styles_lista_pedidos.css         # CSS de la página del Administrador para ver los pedidos
+│   │   │── styles_new_product.css           # CSS de la página del Administrador para añadir un producto
+│   │   │── styles_modificar_productos.css   # CSS de la página del Administrador para ver los productos y puede acceder a su modificación
+│   │   └── styles_editar_producto.css       # CSS de la página del Administrador para modificar un producto
+│   ├── img/                                 # Imágenes de la tienda
+│   ├── js/                                  # Scripts JavaScript 
+│   │   └── script.js                        # Funciones específicas de las páginas
+│   └── json/                                # Base de datos en formato JSON
+│       └── tienda.json                      # Datos de los productos de la tienda
 ```
 ```mermaid
 graph TD;
-    P1["📂 P1 (Práctica 1)"]
-    P1 -->|📄| tienda.js["tienda.js (Servidor Node.js)"]
+    P2["📂 P2 (Proyecto de Tienda Online)"]
+    P2 -->|📄| tienda.js["tienda.js (Servidor Node.js)"]
 
     subgraph Public["📂 public (Archivos estáticos)"]
-        index["📄 index.html (Página principal)"]
-        producto1["📄 producto1.html"]
-        producto2["📄 producto2.html"]
-        producto3["📄 producto3.html"]
-        producto4["📄 producto4.html"]
-        producto5["📄 producto5.html"]
-        producto6["📄 producto6.html"]
-        producto7["📄 producto7.html"]
-        producto8["📄 producto8.html"]
-        producto9["📄 producto9.html"]
-        
         subgraph CSS["📂 css (Hojas de estilo)"]
-            styles_main["📄 styles.css (Página principal)"]
-            styles_products["📄 styles_products.css (Productos)"]
+            styles_main["📄 styless.css (Página principal)"]
+            styles_products["📄 styless_products.css (Productos)"]
             styles_error["📄 styles_error.css (Errores)"]
+            styles_login_register["📄 styles_login_register.css (Login y Registro)"]
+            styles_carrito["📄 styles_carrito.css (Carrito)"]
+            styles_finalizar["📄 styles_finalizar_pedido.css (Finalizar compra)"]
+            styles_pedido_confirmado["📄 styless_pedido_confirmado.css (Compra confirmada)"]
+            styles_root["📄 styles_root.css (Inicio Administrador)"]
+            styles_lista_pedidos["📄 styles_lista_pedidos.css (Ver pedidos)"]
+            styles_new_product["📄 styles_new_product.css (Añadir producto)"]
+            styles_modificar_productos["📄 styles_modificar_productos.css (Lista de productos)"]
+            styles_editar_producto["📄 styles_editar_producto.css (Editar producto)"]
         end
         
         subgraph IMG["📂 img (Imágenes)"]
         end
         
-        subgraph JS["📂 js (Scripts)"]
-            scripts["📄 scripts.js (Funciones JavaScript)"]
+        subgraph JS["📂 js (Scripts JavaScript)"]
+            script["📄 script.js (Funciones de las páginas)"]
+        end
+        
+        subgraph JSON["📂 json (Base de datos)"]
+            tienda_json["📄 tienda.json (Datos de productos)"]
         end
     end
 
-    P1 --> Public
-    Public --> index
-    Public --> producto1
-    Public --> producto2
-    Public --> producto3
-    Public --> producto4
-    Public --> producto5
-    Public --> producto6
-    Public --> producto7
-    Public --> producto8
-    Public --> producto9
+    P2 --> Public
     Public --> CSS
     Public --> IMG
     Public --> JS
-    JS --> scripts
-    CSS --> styles_main
-    CSS --> styles_products
-    CSS --> styles_error
+    Public --> JSON
 ```
 
 
