@@ -241,24 +241,16 @@ Esto permite que el navegador **renderice** correctamente cada tipo de archivo.
 
 #### Servir Archivos Estáticos
 
-Se define una función que maneja la **lectura** y **envío** de archivos.
+Se define una función que maneja la **lectura** y **envío** de _archivos estáticos_.
 ```javascript
-function servirArchivo(res, rutaArchivo) {
-    const ext = path.extname(rutaArchivo).toLowerCase();
-    const contentType = mimeTypes[ext];
+function servirArchivoEstatico(req, res, cookie = {}) {
+    let filePath = path.join(PUBLIC_DIR, req.url);
+    let ext = path.extname(filePath);
+    let contentType = mimeTypes[ext] || 'application/octet-stream';
 
-    fs.readFile(rutaArchivo, (err, data) => {
+    fs.readFile(filePath, (err, data) => {
         if (err) {
-            console.error(`Error al leer el archivo: ${rutaArchivo}`);
-            fs.readFile(RUTAS.error, (err, data) => {
-                if (err) {
-                    res.writeHead(404, { 'Content-Type': 'text/html' });
-                    res.end('<h1>Error 404 - Not Found</h1>');
-                } else {
-                    res.writeHead(404, { 'Content-Type': 'text/html' });
-                    res.end(data);
-                }
-            });
+            error(res, 'Error 404 - Página no encontrada', cookie); // Usar la función dinámica para el error
         } else {
             res.writeHead(200, { 'Content-Type': contentType });
             res.end(data);
@@ -266,8 +258,8 @@ function servirArchivo(res, rutaArchivo) {
     });
 }
 ```
-- Si el archivo **existe**, se envía con el `Content-Type` adecuado.
-- Si **no existe**, se devuelve la página de error.
+- Si el archivo **existe**, **se envía** con el `Content-Type` adecuado.
+- Si **no existe**, se devuelve una **página de error** personalizada con el mensaje _`Error 404 - Página no encontrada`_.
 
 #### Creación del Servidor
 
