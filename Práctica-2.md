@@ -317,68 +317,34 @@ Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se 
 
 ##### Usuario normal (no es Administrador)
 ```
-Inicio
-  |
-  v
-Solicitud HTTP
-  |
-  +-------------------------------+
-  | ¿Es admin?                    |
-  +-------------------------------+
-      | No                        | Sí
-      v                           v
-¿Ruta válida?              Redirigir a /admin
-  |
-  +-------------------------------+
-  | Sí                            | No
-  v                                v
-Esperar acción                   Mostrar error 404
-  |
-  +-------------------------------+    +-------------------------------+
-  | Acción: Pinchar en producto   |----| Acción: Agregar al Carrito    |----|
-  +-------------------------------+    +-------------------------------+
-  | Acción: Pinchar en Inicio     |----|
-  +-------------------------------+    +-------------------------------+
-  | Acción: Pinchar en carrito    |----|
-  +-------------------------------+    +-------------------------------+
-  | Acción: pinchar en Login      |----|
-  +-------------------------------+    +-------------------------------+
-      | No                      | Sí
-      v                         v
-Mostrar login            Añadir producto al carrito
 ```
 
 ##### Usuario Administrador
-```
-Inicio
-  |
-  v
-Solicitud HTTP
-  |
-  +-------------------------------+
-  | ¿Es admin?                    |
-  +-------------------------------+
-      | Sí
-      v
-¿Ruta válida?
-  |
-  +-------------------------------+
-  | Sí                            | No
-  v                               v
-Esperar acción               Mostrar error
-  |
-  +-------------------------------+
-  | Acción: Ver pedidos           |----> Mostrar lista de pedidos
-  +-------------------------------+
-  | 
-  +-------------------------------+                                                    +-------------------------------
-  | Acción: Añadir producto       |----> Mostrar formulario para añadir producto ----> | Acción     |
-  +-------------------------------+                                                    +-------------------------------
-  | Mostrar formulario            |
-  +-------------------------------+
-  | Acción: Editar producto       |
-  +-------------------------------+
-  | Mostrar formulario de edición |
+```mermaid
+graph TD
+    A[Inicio] --> B[Solicitud HTTP]
+    B --> C{¿Es admin?}
+    C -->|No| D[Redirigir a página principal]
+    C -->|Sí| E{¿Ruta válida?}
+    E -->|No| F[Mostrar error 404]
+    E -->|Sí| G{Ruta específica}
+
+    G -->|Panel de administración| H[Servir página de administración]
+    H --> I{Acción}
+    I -->|Ver pedidos| J[Servir lista de pedidos]
+    I -->|Añadir producto| K[Mostrar formulario de nuevo producto]
+    K --> L[Procesar nuevo producto]
+    I -->|Modificar productos| M[Servir lista de productos]
+    M --> N{Acción en producto}
+    N -->|Editar producto| O[Mostrar formulario de edición]
+    O --> P[Guardar cambios en producto]
+    N -->|Eliminar producto| Q[Eliminar producto]
+
+    G -->|Pedidos pendientes| J
+    G -->|Nuevo producto| K
+    G -->|Modificar productos| M
+    G -->|Editar producto| O
+    G -->|Eliminar producto| Q
 ```
 
 
