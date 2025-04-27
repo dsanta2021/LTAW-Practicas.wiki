@@ -178,7 +178,7 @@ Carpeta donde se almacenan las imágenes de los productos y otros elementos grá
 
 ---
 ### Servidor Web
-El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** en caso de que un recurso no esté disponible o un producto no esté disponible. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando los **módulos** `http`, `fs` y  `path`.
+El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** en caso de que un recurso no esté disponible o un producto no esté disponible. El **servidor**, por **especificaciones**, escuchará en el **puerto** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando los **módulos** `http`, `fs` y  `path`.
 
 #### Importación de módulos
 ```javascript
