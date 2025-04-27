@@ -12,7 +12,7 @@
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
-  * [Servidor Web](#Servidor-Web-1)
+  * [Servidor Web](#servidor-web)
   * [Front-end](#Front-end-1)
 
 * [Mejoras](#mejoras-1)
@@ -263,59 +263,68 @@ function servirArchivoEstatico(req, res, cookie = {}) {
 
 #### Creación del Servidor
 
-Se define el **servidor _HTTP_** y se maneja cada petición.
-```javascript
-const server = http.createServer((req, res) => {
-    const url = new URL(req.url, `http://${req.headers.host}`);
-    const extension = path.extname(url.pathname);
-    let filePath = path.join(PUBLIC_DIR, url.pathname);
+El **servidor HTTP** está implementado utilizando el **módulo** `http` de **Node.js**. Este _servidor_ escucha en el **puerto 8001** y **maneja** las **solicitudes entrantes** en función de la **URL** y el **método HTTP** (GET, POST, etc.).
 
-    switch (url.pathname) {
-        case '/':
-            console.log("Petición: Página principal");
-            filePath = RUTAS.index;
-            break;
+- Manejo de solicitudes:
 
-        case '/error.html':
-            console.log("Petición: Página de error");
-            filePath = RUTAS.error;
-            break;
-    }
-```
+Las solicitudes se enrutan utilizando un switch que evalúa la URL y el método HTTP.
+Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la ruta.
 
-- Si la petición es `/`, se sirve `index.html`.
-- Si la petición es `/error.html`, se sirve `error.html`.
+1. Rutas públicas (usuarios no autenticados o clientes):
 
-```javascript
-    switch (extension) {
-        case '.html':
-            path.join(PUBLIC_DIR, path.basename(url.pathname));
-            break;
+   - `/` o `/index.html` (`GET`): Sirve la **página principal** de la tienda con una lista de productos disponibles. 
+   - `/producto/:id` (`GET`): Muestra la **página de detalles de un producto** específico identificado por su **`id`**.
+   - `/ofertas` (`GET`): Muestra una página con los **productos** que tienen están en **"Oferta"**.
+   - `/novedades` (`GET`): Muestra una página con los **productos** que tienen la etiqueta **"Novedad"**.
+   - `/login`:
+      - `GET`: **Muestra el formulario** de _inicio de sesión_.
+      - `POST`: **Procesa el inicio de sesión** del usuario.
+   - `/register`:
+      - GET:** Muestra el formulario** de _registro_.
+      - POST: **Procesa el registro** de un nuevo usuario.
+   - `/logout` (`GET`): **Cierra la sesión** del usuario.
+   - `/carrito` (`GET`): Muestra la **página del carrito** de compras del usuario.
+   - `/modificar-carrito/:idProducto/:accion` (`POST`): **Modifica el carrito** del usuario **según la acción** (_aumentar_, _disminuir_, _eliminar_) 
+      para el producto con el **`idProducto`**.
+   - `/agregar/:idProducto` (`POST`): **Añade un producto al carrito** del usuario.
+   - `/finalizar-pedido`:
+      - `GET`: Muestra el **formulario para finalizar el pedido**.
+      - `POST`: **Procesa el pedido** del usuario.
+   - `/buscar-autocompletado` (`GET`): Devuelve una **lista de productos** que coinciden con el **término de búsqueda** para autocompletado.
+   - `/buscar` (`GET`): Muestra una **página con los resultados de búsqueda** de productos que _coinciden con el término ingresado_.
 
-        case '.css':
-            filePath = path.join(RUTAS.css, path.basename(url.pathname));
-            break;
+#### Cookies
+Las **cookies** se utilizan para:
 
-        case '.js':
-            filePath = path.join(RUTAS.js, path.basename(url.pathname));
-            break;
+- **Autenticación**: Identificar si el usuario es un administrador (root) o un cliente normal.
+- **Carrito de compras**: Almacenar los productos seleccionados por el usuario.
 
-        case '.jpg':
-        case '.jpeg':
-        case '.png':
-        case '.gif':
-        case '.ico':
-            filePath = path.join(RUTAS.img, path.basename(url.pathname));
-            break;
+**Parseo de cookies**: La función `parseCookies` extrae las **cookies** de la **cabecera de la solicitud** y las convierte en un **objeto clave-valor**.
 
-        default:
-            console.log("Petición: Página de error");
-            filePath = RUTAS.error;
-            break;
-    }
-```
+#### Flujo del servidor
 
-- Se determina el tipo de archivo y se busca en el directorio adecuado. De esta forma que para cada petición se sirva el archivo adecuado.
+
+#### Funciones
+1. Funciones de administración:
+- `mostrarPaginaRoot`: Muestra el panel de administración.
+- `mostrarFormularioNuevoProducto`: Muestra el formulario para añadir un nuevo producto.
+- `procesarNuevoProducto`: Procesa el formulario para añadir un nuevo producto.
+- `mostrarPaginaModificarProductos`: Muestra la lista de productos para modificar.
+- `mostrarFormularioEditarProducto`: Muestra el formulario para editar un producto.
+- `guardarCambiosProducto`: Guarda los cambios realizados en un producto.
+- `eliminarProducto`: Elimina un producto de la base de datos.
+
+2. Funciones de usuario:
+- `generarPaginaPrincipal`: Genera la página principal de la tienda.
+- `generarPaginaProducto`: Genera la página de detalles de un producto.
+- `generarPaginaCarrito`: Genera la página del carrito de compras.
+- `modificarCarrito`: Modifica el contenido del carrito (añadir, eliminar, etc.).
+- `procesarPedido`: Procesa el pedido realizado por el usuario.
+
+3. Funciones auxiliares:
+- `parseCookies`: Extrae las cookies de la solicitud.
+- `servirArchivoEstatico`: Sirve archivos estáticos como CSS o imágenes.
+- `error`: Muestra una página de error personalizada.
 
 #### Iniciar el Servidor
 
