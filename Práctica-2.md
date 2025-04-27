@@ -49,7 +49,7 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 
    Con estos tres simples pasos, se debería de ver desde el navegador la **página principal de la FrikiShop**:
 
-      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_principal_tienda.png?raw=true)
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_principal_tienda.png?raw=true)
 
 2. Desde **Visual Studio Code**:
    1. **Abre Visual Studio Code** y accede a la **carpeta P1**.
