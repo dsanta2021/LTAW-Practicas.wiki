@@ -270,8 +270,7 @@ El **servidor HTTP** está implementado utilizando el **módulo** `http` de **No
 Las solicitudes se enrutan utilizando un switch que evalúa la URL y el método HTTP.
 Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la ruta.
 
-1. Rutas públicas (usuarios no autenticados o clientes):
-
+1. **Rutas públicas** (usuarios no autenticados o clientes):
    - `/` o `/index.html` (`GET`): Sirve la **página principal** de la tienda con una lista de productos disponibles. 
    - `/producto/:id` (`GET`): Muestra la **página de detalles de un producto** específico identificado por su **`id`**.
    - `/ofertas` (`GET`): Muestra una página con los **productos** que tienen están en **"Oferta"**.
@@ -293,6 +292,18 @@ Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCamb
    - `/buscar-autocompletado` (`GET`): Devuelve una **lista de productos** que coinciden con el **término de búsqueda** para autocompletado.
    - `/buscar` (`GET`): Muestra una **página con los resultados de búsqueda** de productos que _coinciden con el término ingresado_.
 
+2. **Rutas de administración** (solo para el usuario root)
+   - `/admin` (`GET`): Muestra el **panel de administración** con opciones para _gestionar_ productos y pedidos.
+   - `/admin/pedidos` (`GET`): Muestra una **lista de pedidos pendientes**.
+   - `/admin/nuevo-producto`:
+      - `GET`: **Muestra el formulario** para _añadir un nuevo producto_.
+      - `POST`: **Procesa el formulario** para _añadir un nuevo producto_.
+   - `/admin/modificar-productos` (`GET`): Muestra una **lista de productos** con opciones para **editarlos** o **eliminarlos**.
+   - `/admin/eliminar-producto/:id` (`POST`): **Elimina un producto** identificado por su `id`.
+   - `/admin/editar-producto/:id`:
+      - `GET`: **Muestra el formulario** para _editar un producto_ específico.
+      - `POST`: **Procesa los cambios realizados** en el producto.
+
 #### Cookies
 Las **cookies** se utilizan para:
 
@@ -302,29 +313,173 @@ Las **cookies** se utilizan para:
 **Parseo de cookies**: La función `parseCookies` extrae las **cookies** de la **cabecera de la solicitud** y las convierte en un **objeto clave-valor**.
 
 #### Flujo del servidor
+Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
+
+##### Usuario normal (no es Administrador)
+```
+Inicio
+  |
+  v
+Solicitud HTTP
+  |
+  +-------------------------------+
+  | ¿Es admin?                    |
+  +-------------------------------+
+      | No                        | Sí
+      v                           v
+¿Ruta válida?              Redirigir a /admin
+  |
+  +-------------------------------+
+  | Sí                            | No
+  v                                v
+Esperar acción                   Mostrar error 404
+  |
+  +-------------------------------+    +-------------------------------+
+  | Acción: Pinchar en producto   |----| Acción: Agregar al Carrito    |----|
+  +-------------------------------+    +-------------------------------+
+  | Acción: Pinchar en Inicio     |----|
+  +-------------------------------+    +-------------------------------+
+  | Acción: Pinchar en carrito    |----|
+  +-------------------------------+    +-------------------------------+
+  | Acción: pinchar en Login      |----|
+  +-------------------------------+    +-------------------------------+
+      | No                      | Sí
+      v                         v
+Mostrar login            Añadir producto al carrito
+```
+
+##### Usuario Administrador
+```
+Inicio
+  |
+  v
+Solicitud HTTP
+  |
+  +-------------------------------+
+  | ¿Es admin?                    |
+  +-------------------------------+
+      | Sí
+      v
+¿Ruta válida?
+  |
+  +-------------------------------+
+  | Sí                            | No
+  v                               v
+Esperar acción               Mostrar error
+  |
+  +-------------------------------+
+  | Acción: Ver pedidos           |----> Mostrar lista de pedidos
+  +-------------------------------+
+  | 
+  +-------------------------------+                                                    +-------------------------------
+  | Acción: Añadir producto       |----> Mostrar formulario para añadir producto ----> | Acción     |
+  +-------------------------------+                                                    +-------------------------------
+  | Mostrar formulario            |
+  +-------------------------------+
+  | Acción: Editar producto       |
+  +-------------------------------+
+  | Mostrar formulario de edición |
+```
 
 
 #### Funciones
-1. Funciones de administración:
-- `mostrarPaginaRoot`: Muestra el panel de administración.
-- `mostrarFormularioNuevoProducto`: Muestra el formulario para añadir un nuevo producto.
-- `procesarNuevoProducto`: Procesa el formulario para añadir un nuevo producto.
-- `mostrarPaginaModificarProductos`: Muestra la lista de productos para modificar.
-- `mostrarFormularioEditarProducto`: Muestra el formulario para editar un producto.
-- `guardarCambiosProducto`: Guarda los cambios realizados en un producto.
-- `eliminarProducto`: Elimina un producto de la base de datos.
+**1. Funciones de administración:**
+- `mostrarPaginaRoot`: 
+   - Genera y renderiza la _página principal_ del **panel de administración**.
+   - Incluye _botones_ para acceder a la _lista de pedidos_, _añadir productos_ y _modificar productos_.
+   - Tiene un botón para _cerrar sesión_ como **Administrador**.
+- `mostrarPedidosPendientes`:
+   - Genera y envía una _tabla con los pedidos pendientes_.
+   - Cada pedido incluye información como el _nombre del cliente, dirección, productos, total_ y _fecha_.
+- `mostrarFormularioNuevoProducto`: 
+   - Genera y envía un _formulario para añadir un nuevo producto_.
+   - Incluye diversos _campos_ como nombre, descripción, precio, stock e imágenes.
+- `procesarNuevoProducto`: 
+   - Procesa los datos enviados desde el formulario de nuevo producto.
+   - Incluye un _control de errores_, para que sea _obligatorio_ introducir todos los campos excepto el de _Tamaño_.
+   - Guarda el producto en la _base de datos JSON_ y redirige al _panel de administración_.
+- `mostrarPaginaModificarProductos`: 
+   - Genera y envía una _tabla con todos los productos_.
+   - Incluye botones para _editar o eliminar_ cada uno de los productos.
+- `mostrarFormularioEditarProducto`:
+   - Genera y envía un _formulario para editar un producto_ específico.
+   - Precarga los datos actuales del producto en los campos del formulario.
+- `guardarCambiosProducto`: 
+   - Procesa los datos enviados desde el _formulario de edición_ de producto.
+   - Actualiza el producto en la _base de datos JSON_ y redirige a la página de modificación de productos.
+- `eliminarProducto`: 
+   - _Elimina un producto_ identificado por su `id` de la _base de datos JSON_.
+   - Devuelve una _respuesta_ indicando el éxito o el fallo de la operación.
 
 2. Funciones de usuario:
-- `generarPaginaPrincipal`: Genera la página principal de la tienda.
-- `generarPaginaProducto`: Genera la página de detalles de un producto.
-- `generarPaginaCarrito`: Genera la página del carrito de compras.
-- `modificarCarrito`: Modifica el contenido del carrito (añadir, eliminar, etc.).
-- `procesarPedido`: Procesa el pedido realizado por el usuario.
+- `generarPaginaPrincipal`: 
+   - Genera y envía la _página principal_ de la _tienda_.
+   - Incluye una _lista de productos_ con opciones para ver más detalles, al igual que las opciones de _Login_ o _Carrito_.
+- `generarPaginaProducto`: 
+   - Genera y envía la _página_ de detalles de un _producto_ específico.
+   - Incluye información como imágenes, descripción, precio y stock.
+- `generarPaginaFiltrada`:
+   - Genera una página que muestra _productos filtrados_ según un criterio específico (por ejemplo, _"Oferta"_ o _"Novedad"_) y un valor asociado (por ejemplo, "Sí").
+   - Filtra los productos de la _base de datos JSON_ que coinciden con el criterio y valor proporcionados.
+- `mostrarLogin`:
+   - Genera y envía el _formulario de inicio de sesión_, que permite al usuario ingresar su nombre de usuario y contraseña.
+- `handleLogin`:
+   - Maneja el _inicio de sesión_ de un usuario.
+   - Procesa los datos enviados desde el formulario de inicio de sesión.
+   - Verifica si el usuario _existe_ en la _base de datos_ y si las credenciales son correctas. Si el usuario `es válido`, guarda una `cookie` con los 
+     datos del usuario y redirige a la página correspondiente (panel de administración si es _root_, página principal si es _cliente_). Si las 
+     credenciales son _incorrectas_, muestra un mensaje de _error_.
+   - Si el usuario es un _cliente_, accede a la _base de datos_ para _recuperar el carrito_, en el caso de que lo haya.
+- `mostrarRegistro`:
+   - Genera y envía el _formulario de registro_, que permite al usuario ingresar su nombre real, nombre de usuario, correo electrónico y contraseña para 
+     registrarse.
+- `handleRegister`:
+   - Maneja el _registro_ de un _nuevo usuario_.
+   - Procesa los datos enviados desde el formulario de registro.
+   - Verifica si el nombre de usuario ya existe en la base de datos. Si el nombre de usuario _es único_, _guarda los datos_ del nuevo usuario en la base 
+     de datos y redirige al formulario de inicio de sesión. Si el _nombre de usuario ya existe_, muestra un mensaje de _error_.
+- `handleLogout`:
+   - Maneja el _cierre de sesión_ de un usuario.
+   - _Elimina la cookie_ del usuario.
+   - Si el usuario tiene un carrito, _guarda el contenido_ del carrito en la _base de datos_.
+   - Redirige al usuario a la página principal.
+- `generarPaginaCarrito`: 
+   - Genera y envía la _página del carrito_ de compras del usuario.
+   - Muestra los productos en el carrito, su cantidad y el total.
+- `agregarAlCarrito`:
+   - _Añade un producto al carrito_ del usuario.
+   - Verifica si el usuario está _autenticado_. 
+   - Si el producto _no está_ en el carrito, _lo añade_ con una cantidad inicial de 1.
+   - Si el producto ya _está_ en el carrito, _incrementa su cantidad_.
+   - Actualiza la _cookie_ del usuario con el contenido del carrito.
+   - Responde con un _mensaje_ según si se ha añadido bien el producto o no.
+- `modificarCarrito`:
+   - _Modifica el carrito_ del usuario según la acción (_aumentar_, _disminuir_, _eliminar_).
+   - _Actualiza la cookie_ del carrito.
+- `mostrarFormularioPedido`:
+   - Genera y envía el _formulario para finalizar un pedido_.
+   - Verifica si el _usuario está autenticado_ y si el _carrito no está vacío_.
+   - Calcula el _total del pedido_ y muestra los productos en el carrito.
+   - Incluye _campos_ para ingresar la _dirección de envío_, _número de tarjeta_, _CVV_ y _fecha de expiración_.
+   - Incluye _control de errores_, si hay errores en los datos ingresados, los muestra junto a los campos correspondientes.
+- `procesarPedido`: 
+   - _Procesa el pedido_ del usuario.
+   - _Valida los datos_ de envío y pago, _actualiza el stock de los productos_ y _guarda el pedido en la base de datos_.
+- `buscarProductos`:
+   - Devuelve una _lista de productos_ en formato JSON que coinciden con el _término de búsqueda_.
+- `generarPaginaResultados`:
+   - Genera y envía una _página con los resultados de búsqueda_ de productos.
 
 3. Funciones auxiliares:
-- `parseCookies`: Extrae las cookies de la solicitud.
-- `servirArchivoEstatico`: Sirve archivos estáticos como CSS o imágenes.
-- `error`: Muestra una página de error personalizada.
+- `error`: 
+   - Genera y envía una página de error con un mensaje personalizado.
+   - Incluye opciones para volver a la página principal o iniciar sesión.
+- `productoNoEncontrado`:
+   - Genera una página de error personalizada cuando no se encuentra un producto específico.
+   - Envía una página HTML con un mensaje indicando que no se encontraron productos que coincidan con la búsqueda cuando un producto solicitado por ID no existe en la base de datos.
+- `verificarRoot`:
+   - Verifica si el usuario autenticado es el _Administrador_ (root).
+   - Devuelve true si el usuario es root, de lo contrario, devuelve false.
 
 #### Iniciar el Servidor
 
@@ -512,4 +667,4 @@ El servidor es capaz de servir archivos estáticos en distintos formatos, incluy
 
 ---
 ## Licencia
-[![](https://raw.githubusercontent.com/dsanta2021/LTAW-Practicas/c350bc1d51084cee6a1cf4d64beeffb8600e0e4b/P0/P0-2/Logo-cc-by-sa.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.en)
+[![](https://raw.githubusercontent.com/dsanta2021/LTAW-Practicas/c350bc1d51084cee6a1cf4d64beeffb8600e0e4b/P0/P0-2/Logo-cc-by-sa.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.en)/admin (GET):
