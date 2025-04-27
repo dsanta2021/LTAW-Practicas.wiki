@@ -568,6 +568,15 @@ const buscarProductos = async (termino) => {
 
 `realizarBusqueda`: Realiza una **búsqueda** en tiempo real (_autocompletado_) desde que se introduce un **tercer carácter** (_especificaciones_) mientras el usuario escribe en el campo de búsqueda. El **flujo de ejecución** de la función de búsqueda comienza obteniendo el _valor_ introducido en el _campo de entrada_, **eliminando **cualquier _espacio en blanco_ tanto al inicio como al final del texto. A continuación, **se valida** el término de búsqueda: si el término tiene **menos de tres caracteres**, no se procede a realizar la búsqueda para garantizar resultados relevantes y evitar consultas innecesarias (_especificaciones_). En caso de que el **término sea válido**, el usuario es redirigido al _endpoint_ `/buscar`, pasando el término de búsqueda como **parámetro en la URL**.
 
+```javascript
+const realizarBusqueda = () => {
+    const termino = searchInput.value.trim();
+    if (termino.length >= 3) {
+        window.location.href = `/buscar?termino=${encodeURIComponent(termino)}`;
+    }
+};
+```
+
 **Relación con las funciones del servidor**
 `buscarProductos`(_servidor_):
    - _Endpoint_: `/buscar-autocompletado`.
