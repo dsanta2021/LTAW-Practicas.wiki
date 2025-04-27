@@ -582,6 +582,7 @@ const realizarBusqueda = () => {
 `buscarProductos`(_servidor_):
    - _Endpoint_: `/buscar-autocompletado`.
    - Recibe el **término de búsqueda** y devuelve una **lista de productos** que coinciden con el término.
+
 `generarPaginaResultados`:
    - _Endpoint_: /buscar.
    - Genera una **página HTML con los resultados de búsqueda** completos.
