@@ -41,6 +41,8 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
 
          ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_terminal.png?raw=true)
 
+         Poner Imagen de la P2
+
    3. Ahora, de nuevo, hay dos opciones:
       1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
       2. **Abre el navegador** de tu preferencia y **escribe** lo siguiente: ```https://localhost:8001/```
