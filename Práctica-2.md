@@ -183,7 +183,7 @@ Almacena los datos de los productos de la tienda en formato **JSON**:
 
 ---
 ### Servidor Web
-El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** en caso de que un recurso no esté disponible o un producto no esté disponible. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando los **módulos** `http`, `fs` y  `path`.
+El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_), generar una **página de error** en caso de que un recurso no esté disponible, un producto no esté disponible, etc. y da _funcionalidad_ a las diferentes partes de la tienda, como: el **carrito**, el _Login_ o el _modo Administrador_. El **servidor**, por **especificaciones**, escuchará en el **puerto ** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando diferentes **módulos**.
 
 #### Importación de módulos
 ```javascript
@@ -191,12 +191,19 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const { URL } = require('url');
+const querystring = require('querystring');
+const validator = require('validator');
+const formidable = require('formidable');
 ```
 Estos **módulos** permiten:
-- `fs`: Leer archivos del sistema.
-- `http`: Crear el servidor.
-- `path`: Manejo de rutas de archivos.
-- `url`: Trabajar con URLs.
+- `fs`: Permite **leer y escribir archivos**, como _CSS_, _imágenes_ y la **base de datos** `tienda.json`.
+- `http`:  **Crea y gestiona el servidor HTTP** para manejar solicitudes y respuestas.
+- `path`: Ayuda a **gestionar rutas** de archivos de manera segura y multiplataforma.
+- `url`: **Analiza y maneja las URLs** de las solicitudes entrantes.
+- `querystring`: **Convierte cadenas de texto** codificadas en **parámetros de consulta en objetos JavaScript**.
+- `validator`: **Valida y limpia los datos del usuario**, como correos electrónicos o contraseñas.
+- `formidable`: **Gestiona formularios**, especialmente _los que incluyen archivos adjuntos_, como imágenes.
+
 
 #### Definición de constantes
 ```javascript
