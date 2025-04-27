@@ -78,10 +78,7 @@ Para cerrar el servidor, según si se ha abierto en el **terminal** o en **Visua
 ---
 ## Documentación Técnica
 
-Este proyecto consiste en el desarrollo de una **tienda online** friki (**FrikiShop**) utilizando **Node.js**, concretamente su **versión** _v22.14.0_. El **servidor** es capaz de manejar **solicitudes HTTP**, **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_) y generar una **página de error** personalizada en caso de que un recurso no esté disponible o un producto no esté disponible.
-
-
-En esta práctica se ha desarrollado una **tienda online** friki (**FrikiShop**) funcional utilizando **tecnologías web**. El proyecto incluye tanto el desarrollo del **servidor**, basado en Node.js, como la creación del **frontend**, formado por páginas _HTML_ "_creadas al vuelo_", hojas de estilo _CSS_ y _JavaScript_. Además, la tienda permite la **navegación** entre productos, la gestión del **carrito de compra**, el proceso de **registro e inicio de sesión** de usuarios y funcionalidades de **administración**, como la gestión de pedidos y productos. La **información** de los _productos_ está almacenada en una** base de datos** en formato **JSON**.
+En esta práctica se ha desarrollado una **tienda online** friki (**FrikiShop**) funcional utilizando **tecnologías web**. El proyecto incluye tanto el desarrollo del **servidor**, basado en **Node.js**, como la creación del **frontend**, formado por páginas _HTML_ "_creadas al vuelo_", hojas de estilo _CSS_ y _JavaScript_. Además, la tienda permite la **navegación** entre productos, la gestión del **carrito de compra**, el proceso de **registro e inicio de sesión** de usuarios y funcionalidades de **administración**, como la gestión de pedidos y productos. La **información** de los _productos_ está almacenada en una** base de datos** en formato **JSON**.
 
 ### Organización del Proyecto
 ```
@@ -147,29 +144,42 @@ graph TD;
     Public --> JSON
 ```
 
+El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Esta organización permite separar de manera eficiente la lógica del servidor, los archivos de estilo, los scripts, los recursos multimedia y la base de datos.
 
-El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Ya que permite separar de manera eficiente la lógica del servidor, los archivos HTML, los estilos, los scripts y los recursos multimedia.
+#### 🖥️ **Raíz del proyecto** (`**P2/**`)
+ - Contiene el archivo **tienda.js**, que actúa como **servidor** web en **Node.js**. Este servidor gestiona las solicitudes **HTTP**, sirve los **archivos estáticos** y maneja la lógica principal de la **tienda online**.
 
-#### 🖥️ **Raíz del proyecto (`P1/`)**  
-- En ella está**`tienda.js`**, servidor web en **Node.js** que gestiona las solicitudes y sirve los archivos estáticos.  
+#### 🌐 **Carpeta `public/`** (Archivos estáticos)
+Contiene todos los **archivos** que el servidor debe **servir** a los **clientes**, organizados en varias **subcarpetas** según su tipo.
 
-#### 🌐 **Carpeta `public/`** (Archivos estáticos)  
-Contiene todos los archivos que el servidor debe servir a los clientes.  
+##### 🎨 **CSS (`public/css/`)**
+Contiene las hojas de estilo que definen la apariencia visual de las diferentes páginas de la tienda:
 
-##### 📄 **HTML**  
-- **`index.html`**: **Página principal** de la tienda.  
-- **`productoX.html`**: **Páginas** individuales para cada **producto**.  
+- **`styless.css`**: Estilos generales de la _página principal_ de la tienda.
+- **`styless_products.css`**: Estilos específicos para las _páginas de productos_.
+- **`styles_error.css`**: Estilos para las _páginas de error_.
+- **`styles_login_register.css`**: Estilos para las _páginas de inicio de sesión y registro_ de usuario.
+- **`styles_carrito.css`**: Estilos para la _página del carrito_ de compras.
+- **`styles_finalizar_pedido.css`**: Estilos para la _página de finalización de pedido_.
+- **`styless_pedido_confirmado.css`**: Estilos para la _página de confirmación de compra exitosa_.
+- **`styles_root.css`**: Estilos para la _página principal del panel de administración_.
+- **`styles_lista_pedidos.css`**: Estilos para la página del _administrador_ donde se _visualizan los pedidos_.
+- **`styles_new_product.css`**: Estilos para la página de _administración_ para _añadir nuevos productos_.
+- **`styles_modificar_productos.css`**: Estilos para la página de _administrador_ donde se _listan los productos disponibles para modificar_.
+- **`styles_editar_producto.css`**: Estilos para la página de _administrador_ de _edición de un producto_ específico.
 
-##### 🎨 **CSS (`public/css/`)**  
-- **`styless.css`**: Estilos generales de la tienda.  
-- **`styless_products.css`**: Estilos específicos para las páginas de productos.  
-- **`styles_error.css`**: Estilos para las páginas de error.  
+🖼️ Imágenes (public/img/)
+Carpeta destinada a almacenar las **imágenes** de los productos y otros **recursos gráficos** utilizados en la tienda.
 
-##### 🖼️ **Imágenes (`public/img/`)**  
-Carpeta donde se almacenan las imágenes de los productos y otros elementos gráficos.  
+📝 JavaScript (public/js/)
+Contiene los scripts **JavaScript** que proporcionan interactividad y funcionalidades dinámicas:
 
-##### 📝 **JavaScript (`public/js/`)**  
-- **`scripts.js`**: Contiene las funcionalidades dinámicas de la tienda, como el buscador de productos.  
+- **`script.js`**: Archivo que gestiona **funciones específicas** de las distintas páginas de la tienda.
+
+📦 Base de datos (public/json/)
+Almacena los datos de los productos de la tienda en formato **JSON**:
+
+- **`tienda.json`**: **Base de datos** que contiene toda la información de los _productos disponibles_ para la venta, los _usuarios registrados_ y los _pedidos realizados_.
 
 ---
 ### Servidor Web
