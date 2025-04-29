@@ -25,14 +25,14 @@
 1. Es necesario tener instalado [**node.js**](https://nodejs.org/es/download) y cualquier API, por ejemplo [**Visual Studio Code**](https://code.visualstudio.com/download).
 2. En este proyecto se ha trabajado con la versión v22.14.0. Para ver la versión de **node.js** se ejecuta en la terminal el siguiente comando: ```node -v```
 3. Una vez instaladas estas dos herramientas, es necesario tener acceso a los ficheros del proyecto. Se pueden obtener de dos formas:
-   1. Descargando la carpeta [_Public_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P1/public) dentro de la carpeta **P2** y, además, el fichero [**tienda.js**](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/tienda.js).
+   1. Descargando la carpeta [_Public_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P2/public) dentro de la carpeta **P2** y, además, el fichero [**tienda.js**](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/tienda.js).
    2. Clonando este [repositorio](https://github.com/dsanta2021/LTAW-Practicas). Dentro de él se usarían los ficheros dentro de la carpeta **P2** como son **tienda.js** y todos los que hay en la carpeta _Public_.
 
 ### ¿Cómo hacer funcionar el proyecto?
 Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda online:
 
 1. Desde la línea de comandos:
-   1. **Abre una terminal** y accede a hasta la **carpeta P1**.
+   1. **Abre una terminal** y accede a hasta la **carpeta P2**.
    2. Ejecuta la siguiente instrucción:
       ```
       node tienda.js
@@ -52,7 +52,7 @@ Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda 
       ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_principal_tienda.png?raw=true)
 
 2. Desde **Visual Studio Code**:
-   1. **Abre Visual Studio Code** y accede a la **carpeta P1**.
+   1. **Abre Visual Studio Code** y accede a la **carpeta P2**.
    2. Abre el fichero **tienda.js** y **ejecútalo** como se ve en la siguiente imagen (botón resaltado en _verde_):
       ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/boton_ejecucion_vs.png?raw=true)
 
