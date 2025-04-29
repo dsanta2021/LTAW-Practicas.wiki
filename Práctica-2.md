@@ -856,46 +856,41 @@ graph TD
 
 ---
 ## Mejoras
-### 📂 Organización del proyecto en carpetas  
+### 📂 _**Organización**_ del proyecto en carpetas  
 Se ha [**estructurado**](#organización-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.  
 
-### 🎨 Logo y favicon  
-Se ha añadido un **logo** en la barra superior y un **favicon** para darle identidad visual a la tienda.  
-
-### 🛍️ 9 productos  
-La tienda cuenta con un **catálogo de 9 productos** con imágenes, descripciones y precios.  
-
-### 💅 CSS mejorado  
-Se ha optimizado el diseño con **estilos** más atractivos, efectos de sombra y animaciones sutiles para mejorar la experiencia del usuario.  
-
-### 🖼️ Galerías de imágenes con CSS  
-Cada producto tiene una **galería de imágenes** interactiva, permitiendo resaltar imágenes al pasar el cursor sobre ellas.  
-
-### 📱 Implementación para otros dispositivos (responsive)  
+### 📱 Implementación para otros dispositivos (_responsive_)  
 Se ha adaptado toda la tienda para que sea completamente **responsive** y se vea bien en distintos tamaños de pantalla, desde ordenadores hasta **móviles**.  
 
-### ⚠️ Páginas de error personalizadas  
-Se han diseñado dos páginas de error:  
-- **Error 404**: Para cuando un usuario intenta acceder a una página inexistente.  
-- **Producto no encontrado**: Para cuando se busca un producto que no está disponible en la tienda.  
+### ✨ Filtro de productos por _Oferta_ y _Últimas Novedades_
+Se ha incorporado la opción de marcar productos como `Oferta` o `Últimas Novedades`. Además, se han añadido botones que permiten **filtrar** los productos mostrados según estas **categorías**, facilitando a los usuarios encontrar rápidamente las _promociones_ o las _últimas incorporaciones_.
 
-### 🔗 Navegación en "Inicio" y logo  
-Al hacer clic en "_Inicio_" o en el `logo`, el usuario será **redirigido** a la página principal de la tienda. [Ver](#scriptjs)
+### 🔒 _Autenticación_ con usuario y contraseña
+Se ha implementado un sistema de **inicio de sesión** para que los usuarios puedan acceder a su cuenta mediante nombre de **usuario** y **contraseña**.
 
-### 🔍 Buscador de productos  
-Se ha implementado un [**buscador**](#scriptjs) que permite filtrar productos en tiempo real según el texto ingresado, mostrando los resultados de manera dinámica.  
+### 📝 _Registro_ de nuevos usuarios
+Se ha habilitado una opción para que los usuarios puedan **crear una nueva cuenta** mediante un _formulario_ de registro.
 
-### 📂 Servidor web con soporte para archivos .gif y .ico  
-El servidor es capaz de servir archivos estáticos en distintos formatos, incluyendo imágenes GIF y archivos de icono ICO.  
+### 📦 _Control de stock_ en tiempo real
+Cuando se **realiza exitosamente un pedido**, se **actualiza el _stock_** en la **base de datos**, _decrementándolo_. Además, si el _stock_ de un producto llega a **0**, el botón de `Añadir al carrito` queda **deshabilitado** automáticamente.
 
----
-### Ideas para Mejoras futuras:
-  - [ ] Selector de idioma: Permitirá cambiar entre español e inglés cambiando el archivo HTML (Será para la próxima práctica).
-  - [ ] Contacto: Se enlazará a una página de contacto.
-  - [ ] Carrito: Crear una página base del carrito.
-  - [ ] Menú desplegable
-  - [ ] Ofertas: Filtrará los productos en oferta.
-  - [ ] Últimas novedades: Mostrará solo los productos marcados como nuevos.
+### 🛒 _Modificación del carrito_
+Los usuarios pueden **aumentar** o **disminuir** la **cantidad** de productos en su carrito o **eliminar** productos directamente desde él.
+
+### 🚪 Logout (_cerrar sesión_)
+Se ha añadido la funcionalidad para que los usuarios puedan cerrar su sesión de forma segura.
+
+### ⚠️ Páginas de error personalizadas
+Se ha mejorado el manejo de errores, mostrando **páginas personalizadas** basadas en el tipo de error o mensaje recibido.
+
+### 📝 Validación de formularios
+Se **valida** que todos los **campos** de los **formularios** (_inicio de sesión_, _registro_, _realizar pedido_, etc.) estén correctamente rellenados antes de procesarlos, garantizando la integridad de los datos.
+
+### 👑 Páginas especiales de _Administrador_
+El usuario con privilegios de administrador (_root_) tiene acceso a **páginas exclusivas** donde podrá:
+- 📋 Ver el **listado de pedidos pendientes** realizados por los usuarios.
+- ➕ **Añadir nuevos productos** a la tienda.
+- 📝 **Editar** o **eliminar** productos existentes.
 
 ---
 ## Licencia
