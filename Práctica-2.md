@@ -256,9 +256,7 @@ function servirArchivoEstatico(req, res, cookie = {}) {
 
 El **servidor HTTP** está implementado utilizando el **módulo** `http` de **Node.js**. Este _servidor_ escucha en el **puerto 8001** y **maneja** las **solicitudes entrantes** en función de la **URL** y el **método HTTP** (GET, POST, etc.).
 
-- Manejo de solicitudes:
-
-Las solicitudes se enrutan utilizando un `switch` que evalúa la **_URL_** y el método _**HTTP**_.
+Las **solicitudes** se enrutan utilizando un `switch` que evalúa la **_URL_** y el método _**HTTP**_.
 Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la _ruta_.
 
 #### 1. **Rutas públicas** (usuarios no autenticados o clientes):
