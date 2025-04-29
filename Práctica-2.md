@@ -204,24 +204,6 @@ Estos **módulos** permiten:
 - `validator`: **Valida y limpia los datos del usuario**, como correos electrónicos o contraseñas.
 - `formidable`: **Gestiona formularios**, especialmente _los que incluyen archivos adjuntos_, como imágenes.
 
-
-#### Definición de constantes
-```javascript
-const PUERTO = 8001;
-const PUBLIC_DIR = path.join(__dirname, 'public');
-const RUTAS = {
-    index: path.join(PUBLIC_DIR, 'index.html'),
-    error: path.join(PUBLIC_DIR, 'error.html'),
-    img: path.join(PUBLIC_DIR, 'img'),
-    css: path.join(PUBLIC_DIR, 'css'),
-    js: path.join(PUBLIC_DIR, 'js')
-};
-```
-Estas **constantes** definen:
-- `PUERTO`: Puerto donde el servidor escuchará las peticiones (Especificaciones).
-- `PUBLIC_DIR`: Directorio donde se almacenan los archivos públicos.
-- `RUTAS`: Rutas predefinidas para archivos estáticos.
-
 #### Mapeo de Tipos MIME
 
 Para asegurar que el contenido se sirva con el tipo correcto, se define un **mapeo** de extensiones de archivo a **tipos _MIME_**.
