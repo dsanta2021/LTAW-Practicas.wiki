@@ -554,9 +554,7 @@ Desde la **página principal**, los usuarios pueden realizar diferentes **accion
 
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
-2. **Ver detalles de un producto**:
-
-Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la [_página de detalles_](#páginas-de-productos) del producto.
+2. **Ver detalles de un producto**: Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la [_página de detalles_](#páginas-de-productos) del producto.
 
 El **estilo** que define el diseño general de la página está en `styless.css`:
 
@@ -574,16 +572,13 @@ La **página de un producto** se genera **dinámicamente** en el **servidor** ut
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
-- **Interactividad** gracias a `script.js`.
 - **Responsive**. **Compatible** con otros **dispositivos**.
 
 Además, al igual que en la [**página principal**](#página-principal), desde la **página de un producto** se pueden realizar diversas **acciones**:
 
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
-2. Agregar al carrito:
-
-Si el producto tiene **stock disponible**, el usuario puede hacer clic en el botón [`Agregar al carrito`](#agregaralcarrito) para añadirlo al **carrito**. En caso contrario, **sin stock**, el **botón** estará **deshabilitado**.
+2. Agregar al carrito: Si el producto tiene **stock disponible**, el usuario puede hacer clic en el botón [`Agregar al carrito`](#agregaralcarrito) para añadirlo al **carrito**. En caso contrario, **sin stock**, el **botón** estará **deshabilitado**.
 
 #### Páginas de Ofertas y Novedades
 
@@ -615,13 +610,11 @@ Las **páginas de Login y Registro** se generan **dinámicamente** en el **servi
 
 1.  _Encabezado_:
 
-   - _Logo_: Un enlace al inicio con el logo de la tienda.
-   - _Navegación_: **Enlaces** a la página principal y a la **página de registro** (si se está en la página de _Login_) o la de **inicio de sesión** (si 
-     se está en la página de _Registro_).
+   - _Logo_: Un enlace al _inicio_ con el logo de la tienda.
+   - _Navegación_: **Enlaces** a la [**página principal**](#página-principal) y a la **página de registro** (si se está en la página de _Login_) o la de 
+     **inicio de sesión** (si se está en la página de _Registro_).
 
-2. _Formulario_:
-
-Según la página se tiene unos **campos** u otros:
+2. _Formulario_: Según la página se tiene unos **campos** u otros:
 
    - **Login**:
       - Nombre de usuario.
@@ -639,7 +632,7 @@ Según la página se tiene unos **campos** u otros:
 
 Las acciones que se pueden realizar desde estas páginas son:
 
-1. Volver a la **página de inicio**.
+1. Volver a la [**página de inicio**](#página-principal).
 
 2. **Iniciar sesión** manejado por la función [`handleLogin`](#handlelogin) o **crear una cuenta** según la función [`handleRegister`](#handleregister).
 
@@ -653,11 +646,11 @@ La **página del carrito** se genera **dinámicamente** en el **servidor** utili
 
 2. Sección principal (_3 variantes_):
 
-- _Carrito sin estar autenticado_: Si se accede al carrito _sin haber iniciado sesión_, se muestra en _mensaje_ de `Acceso denegado` debido a que es necesario estar autenticado para tener y ver el carrito.
+   - _Carrito sin estar autenticado_: Si se accede al carrito _sin haber iniciado sesión_, se muestra en _mensaje_ de `Acceso denegado` debido a que es necesario estar autenticado para tener y ver el carrito.
 
-- _Carrito vacío_: Si el carrito está _vacío_, se muestra un _mensaje_ indicando que _no hay productos_ en el carrito y un botón para volver a la tienda.
+   - _Carrito vacío_: Si el carrito está _vacío_, se muestra un _mensaje_ indicando que _no hay productos_ en el carrito y un botón para volver a la tienda.
 
-- _Carrito con productos_: Si el carrito _tiene_ productos dentro, se muestra una _lista de productos_ añadidos al carrito, con detalles como: imagen del producto, nombre del producto, cantidad, precio unitario, subtotal (cantidad × precio), botones para modificar la cantidad o eliminar productos, precio total y un botón para proceder al pedido, [`Realizar Pedido`](#mostrarformulariopedido).
+   - _Carrito con productos_: Si el carrito _tiene_ productos dentro, se muestra una _lista de productos_ añadidos al carrito, con detalles como: imagen del producto, nombre del producto, cantidad, precio unitario, subtotal (cantidad × precio), botones para modificar la cantidad o eliminar productos, precio total y un botón para proceder al pedido, [`Realizar Pedido`](#mostrarformulariopedido).
 
 Desde la página del carrito, los usuarios pueden realizar las siguientes acciones:
 
