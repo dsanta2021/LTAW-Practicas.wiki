@@ -15,7 +15,7 @@
   * [Servidor Web](#servidor-web)
   * [Front-end](#front-end)
 
-* [Mejoras](#mejoras-1)
+* [Mejoras](#mejoras)
 * [Licencia](#Licencia)
 
 ---
@@ -857,10 +857,7 @@ graph TD
 ---
 ## Mejoras
 ### 📂 _**Organización**_ del proyecto en carpetas  
-Se ha [**estructurado**](#organización-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.  
-
-### 📱 Implementación para otros dispositivos (_responsive_)  
-Se ha adaptado toda la tienda para que sea completamente **responsive** y se vea bien en distintos tamaños de pantalla, desde ordenadores hasta **móviles**.  
+Se ha [**estructurado**](#organización-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos.   
 
 ### ✨ Filtro de productos por _Oferta_ y _Últimas Novedades_
 Se ha incorporado la opción de marcar productos como `Oferta` o `Últimas Novedades`. Además, se han añadido botones que permiten **filtrar** los productos mostrados según estas **categorías**, facilitando a los usuarios encontrar rápidamente las _promociones_ o las _últimas incorporaciones_.
