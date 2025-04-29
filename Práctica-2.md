@@ -43,16 +43,14 @@
 Hay dos formas de _ejecutar_ el **servidor web** para poder acceder a la tienda online:
 
 1. Desde la línea de comandos:
-   1. **Abre una terminal** y accede a hasta la **carpeta P2**.
+   1. **Abre una terminal** y accede hasta la **carpeta P2**.
    2. Ejecuta la siguiente instrucción:
       ```
       node tienda.js
       ```
       Al ejecutarlo debería de salir lo siguiente:
 
-         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejecucion_terminal.png?raw=true)
-
-         Poner Imagen de la P2
+         ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/ejecucion_terminal.png?raw=true)
 
    3. Ahora, de nuevo, hay dos opciones:
       1. **Pinchar sobre la _URL_** que ha aparecido en la terminal.
