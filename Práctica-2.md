@@ -669,71 +669,10 @@ Una vez que el pedido se **procesa correctamente**, se muestra una **página de 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_pedido_realizado.png?raw=true)
 
-### Páginas de Administrador
-Las **páginas del administrador** permiten **gestionar** la tienda, incluyendo la visualización de **pedidos pendientes**, la **adición** de nuevos **productos**, la **modificación** de productos existentes y la **eliminación** de productos. Estas páginas están **restringidas** únicamente al usuario con privilegios de **Administrador**.
 
-Para **acceder** a ellas, es necesario **iniciar sesión** con las **credenciales** del **Administrador**. Estas credenciales son:
-- **Usuario**: _root_
-- **Contraseña**: _admin123_
+### Posibles Flujos según las Acciones Elegidas como Usuario
+Una vez entendidas todas las páginas y las acciones que se pueden realizar en cada una de ellas, se puede ver un diagrama de los caminos que se pueden tomar desde cada una de estas páginas.
 
-Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** para volver a la **página de inicio** de la tienda.
-
-#### Página Panel de Administración
-
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_panel_administracion.png?raw=true)
-
-Es la página principal de administración. Desde ella se puede navegar a las diferentes opciones que tiene el _root_ mediante los botones:
-- **Pedidos pendientes** --> `/admin/pedidos`.
-- **Añadir nuevo producto** --> `/admin/nuevo-producto`.
-- **Modificar productos** --> `/admin/modificar-productos`.
-
-#### Página Pedidos Pendientes 
-
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_pedidos_pendientes.png?raw=true)
-
-Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos pendientes se crea extrayendo de la **base de datos** los _campos_ que correspondes con las siguientes columnas:
-- Nombre del cliente.
-- Dirección de envío.
-- Productos (nombre y cantidad).
-- Total del pedido.
-- Fecha del pedido.
-
-#### Página para Añadir un Nuevo Producto
-
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_a%C3%B1adir_producto.png?raw=true)
-
-Esta página está formada por un **formulario** que, al completar con los **campos** correctos y enviarlo se introducen en la **base de datos**, creando un **nuevo producto** que se mostrará en la **página principal** de la **_FrikiShop_**. Los campos requeridos son:
-- Nombre.
-- Mini descripción.
-- Oferta (_Sí/No_).
-- Novedad (_Sí/No_).
-- Descripción.
-- Tamaño (_opcional_).
-- Precio.
-- Stock.
-- Imágenes (_pueden subirse múltiples_).
-
-#### Página para Modificar Productos
-
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_modificar_productos.png?raw=true)
-
-Desde esta página se pueden **observar** todos los **productos** que hay en la **base de datos**, **modificar** cualquiera de los productos existentes o **eliminar** algún producto. 
-
-- Para su **eliminación** solo es necesario **pulsar** en el _icono_ ❌ y **confirmar** que se quiere eliminar el producto en cuestión.
-
-- Para **editar** cualquier producto, hay que **hacer clic** en el _icono_ ✏️. De esta forma se redirigirá a la página donde está el formulario para [editar un producto](#página-para-editar-un-producto) (`/admin/editar-producto/:id`).
-
-
-#### Página para Editar un Producto
-
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_editar_producto.png?raw=true)
-
-
-
-### Posibles Flujos según las Acciones Elegidas
-Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
-
-##### Usuario normal (no es Administrador)
 ```mermaid
 graph TD
     A[Inicio] --> B[Solicitud HTTP]
@@ -817,6 +756,75 @@ graph TD
     AL -->|Sí| N[Redirigir a login]
     AK -->|Ir a login| N
 ```
+
+
+### Páginas de Administrador
+Las **páginas del administrador** permiten **gestionar** la tienda, incluyendo la visualización de **pedidos pendientes**, la **adición** de nuevos **productos**, la **modificación** de productos existentes y la **eliminación** de productos. Estas páginas están **restringidas** únicamente al usuario con privilegios de **Administrador**.
+
+Para **acceder** a ellas, es necesario **iniciar sesión** con las **credenciales** del **Administrador**. Estas credenciales son:
+- **Usuario**: _root_
+- **Contraseña**: _admin123_
+
+Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** para volver a la **página de inicio** de la tienda.
+
+#### Página Panel de Administración
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_panel_administracion.png?raw=true)
+
+Es la página principal de administración. Desde ella se puede navegar a las diferentes opciones que tiene el _root_ mediante los botones:
+- **Pedidos pendientes** --> `/admin/pedidos`.
+- **Añadir nuevo producto** --> `/admin/nuevo-producto`.
+- **Modificar productos** --> `/admin/modificar-productos`.
+
+#### Página Pedidos Pendientes 
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_pedidos_pendientes.png?raw=true)
+
+Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos pendientes se crea extrayendo de la **base de datos** los _campos_ que correspondes con las siguientes columnas:
+- Nombre del cliente.
+- Dirección de envío.
+- Productos (nombre y cantidad).
+- Total del pedido.
+- Fecha del pedido.
+
+#### Página para Añadir un Nuevo Producto
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_a%C3%B1adir_producto.png?raw=true)
+
+Esta página está formada por un **formulario** que, al completar con los **campos** correctos y enviarlo se introducen en la **base de datos**, creando un **nuevo producto** que se mostrará en la **página principal** de la **_FrikiShop_**. Los campos requeridos son:
+- Nombre.
+- Mini descripción.
+- Oferta (_Sí/No_).
+- Novedad (_Sí/No_).
+- Descripción.
+- Tamaño (_opcional_).
+- Precio.
+- Stock.
+- Imágenes (_pueden subirse múltiples_).
+
+#### Página para Modificar Productos
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_modificar_productos.png?raw=true)
+
+Desde esta página se pueden **observar** todos los **productos** que hay en la **base de datos**, **modificar** cualquiera de los productos existentes o **eliminar** algún producto. 
+
+- Para su **eliminación** solo es necesario **pulsar** en el _icono_ ❌ y **confirmar** que se quiere eliminar el producto en cuestión.
+
+- Para **editar** cualquier producto, hay que **hacer clic** en el _icono_ ✏️. De esta forma se redirigirá a la página donde está el formulario para [editar un producto](#página-para-editar-un-producto) (`/admin/editar-producto/:id`).
+
+
+#### Página para Editar un Producto
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_editar_producto.png?raw=true)
+
+Esta página muestra un **formulario** con los datos actuales del producto que se quiere **modificar**. Dicho formulario sirve para **editar** cualquiera de los **campos** de un producto, como el _precio_, el _nombre_ o el _stock_. A parte del formulario, hay dos **botones**:
+- **Guardar cambios**: Actualiza los datos del producto en la base de datos.
+- **Cancelar**: Redirige a la página de modificación de productos sin guardar cambios.
+
+Tras pulsar cualquiera de los dos botones en **necesario confirmar** que se quiere realizar dicha **acción**.
+
+### Posibles Flujos según las Acciones Elegidas como Administrador
+El redireccionamiento entre páginas según las acciones realizadas, se puede observar en el siguiente diagrama:
 
 ##### Usuario Administrador
 ```mermaid
