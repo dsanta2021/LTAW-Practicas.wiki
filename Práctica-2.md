@@ -13,7 +13,7 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
 
-  * [Base de Datos](#)
+  * [Base de Datos](#base-de-datos)
 
   * [Servidor Web](#servidor-web)
       * [Módulos](#importación-de-módulos)
@@ -194,8 +194,6 @@ Almacena los datos de los productos de la tienda en formato **JSON**:
 
 ---
 ### Base de Datos
-
-## 🗂️ Implementación de base de datos en JSON
 
 Se ha desarrollado e integrado una **base de datos** mediante un archivo JSON (`tienda.json`). Este fichero almacena **tres grandes bloques** de información:
 
