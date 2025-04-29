@@ -329,12 +329,12 @@ Las **cookies** se utilizan para:
    - Genera y envía la _página principal_ de la _tienda_, iterando sobre los productos para generar un bloque **HTML** para cada uno.
    - Incluye una _lista de productos_ con opciones para ver más detalles, al igual que las opciones de _Login_ o _Carrito_ con una la barra superior 
      según el estado de autenticación del usuario.
-   
 - `generarPaginaProducto`: 
    - Genera y envía la _página_ de detalles de un _producto_ específico.
    - Incluye información como imágenes, descripción, precio y stock.
 - `generarPaginaFiltrada`:
-   - Genera una página que muestra _productos filtrados_ según un criterio específico (por ejemplo, _"Oferta"_ o _"Novedad"_) y un valor asociado (por ejemplo, "Sí").
+   - Genera una página que muestra _productos filtrados_ según un criterio específico (por ejemplo, _"Oferta"_ o _"Novedad"_) y un valor asociado (por 
+     ejemplo, "Sí").
    - Filtra los productos de la _base de datos JSON_ que coinciden con el criterio y valor proporcionados.
 - `mostrarLogin`:
    - Genera y envía el _formulario de inicio de sesión_, que permite al usuario ingresar su nombre de usuario y contraseña.
@@ -534,7 +534,7 @@ El **estilo** que define el diseño general de la página está en `styless.css`
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_producto_tienda.png?raw=true)
 
 La **página de un producto** se genera **dinámicamente** en el **servidor** utilizando la función `generarPaginaProducto`. Cada página de **producto** incluye:
-- 
+
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
@@ -543,11 +543,17 @@ La **página de un producto** se genera **dinámicamente** en el **servidor** ut
 
 Además, al igual que en la **página principal**, desde la **página de un producto** se pueden realizar diversas **acciones**:
 
+1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. Agregar al carrito:
+
+Si el producto tiene **stock disponible**, el usuario puede hacer clic en el botón `Agregar al carrito` para añadirlo al **carrito**. En caso contrario, **sin stock**, el **botón** estará **deshabilitado**.
+
 #### Páginas de Ofertas y Novedades
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_ofertas_tienda.png?raw=true)
 
-Las **páginas filtradas**, las que muestran los productos en **Oferta** o **Nuevos**, se generan **dinámicamente** en el servidor utilizando la función
+Las **páginas filtradas**, muestran productos que cumplen con un criterio específico: productos en **Oferta** o productos que son **Nuevos**. Estas páginas permiten a los usuarios explorar categorías destacadas de la tienda de manera rápida y sencilla. Se generan **dinámicamente** en el **servidor** utilizando la función `generarPaginaFiltrada`. Tienen una **estructura** similar a la **página principal**, pero con un **contenido filtrado** según el criterio seleccionado.
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
 
