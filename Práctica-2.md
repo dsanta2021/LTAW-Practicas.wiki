@@ -13,6 +13,8 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
 
+  * [Base de Datos](#)
+
   * [Servidor Web](#servidor-web)
       * [Módulos](#importación-de-módulos)
       * [Tipos MIME](#mapeo-de-tipos-mime)
@@ -110,8 +112,8 @@ P2/                                          # Carpeta principal del proyecto
 │   ├── img/                                 # Imágenes de la tienda
 │   ├── js/                                  # Scripts JavaScript 
 │   │   └── script.js                        # Funciones específicas de las páginas
-│   └── json/                                # Base de datos en formato JSON
-│       └── tienda.json                      # Datos de los productos de la tienda
+│   └── json/                                # Ficheros JSON
+│       └── tienda.json                      # Base de datos de la tienda
 ```
 ```mermaid
 graph TD;
@@ -141,8 +143,8 @@ graph TD;
             script["📄 script.js (Funciones de las páginas)"]
         end
         
-        subgraph JSON["📂 json (Base de datos)"]
-            tienda_json["📄 tienda.json (Datos de productos)"]
+        subgraph JSON["📂 json (Ficheros JSON)"]
+            tienda_json["📄 tienda.json (Base de datos)"]
         end
     end
 
@@ -153,7 +155,7 @@ graph TD;
     Public --> JSON
 ```
 
-El proyecto está **estructurado** en varias **carpetas** y archivos para mantener una **organización clara** y facilitar el mantenimiento. Esta organización permite separar de manera eficiente la lógica del **servidor**, los archivos de _estilo_, los _scripts_, los _recursos multimedia_ y la **base de datos**.
+El proyecto está **estructurado** en varias **carpetas** y archivos para mantener una **organización clara** y facilitar el mantenimiento. Esta organización permite separar de manera eficiente la lógica del **servidor**, los archivos de _estilo_, los _scripts_ adicionales, los _recursos multimedia_ y la **base de datos**.
 
 #### 🖥️ **Raíz del proyecto** (`**P2/**`)
  - Contiene el archivo **tienda.js**, que actúa como **servidor** web en **Node.js**. Este servidor gestiona las solicitudes **HTTP**, sirve los **archivos estáticos** y maneja la lógica principal de la **tienda online**.
@@ -189,6 +191,19 @@ Contiene las hojas de estilo que definen la apariencia visual de las diferentes 
 Almacena los datos de los productos de la tienda en formato **JSON**:
 
 - **`tienda.json`**: **Base de datos** que contiene toda la información de los _productos disponibles_ para la venta, los _usuarios registrados_ y los _pedidos realizados_.
+
+---
+### Base de Datos
+
+## 🗂️ Implementación de base de datos en JSON
+
+Se ha desarrollado e integrado una **base de datos** mediante un archivo JSON (`tienda.json`). Este fichero almacena **tres grandes bloques** de información:
+
+- **Usuarios:** Se guarda la **información** de los **usuarios** registrados, incluyendo _nombre de usuario_, _nombre real_, _correo electrónico_, _contraseña_. El sistema cuenta al menos con **dos usuarios iniciales**: uno con permisos de **administrador** (_root_) y otro **usuario estándar**.
+
+- **Productos:** Cada producto disponible en la tienda incluye los **campos** de identificación requeridos (_nombre_, _descripción_, _precio_ y _stock_), además de **información adicional** para enriquecer la experiencia de compra: _descripción detallada_, _imágenes asociadas_ y dos nuevas propiedades (`Oferta` y `Novedad`) que permiten etiquetar productos destacados. Estas etiquetas se utilizan para [**filtrar**](#páginas-de-ofertas-y-novedades) dinámicamente los productos en la tienda mediante botones específicos.
+
+- **Pedidos:** Se almacenan los **pedidos realizados** por los usuarios, registrando el _nombre_ del comprador, la _dirección de envío_, los _datos de tarjeta_ y el listado de _productos adquiridos_ en cada compra.
 
 ---
 ### Servidor Web
