@@ -473,27 +473,19 @@ El **front-end** de la tienda en línea **_**FrikiShop**_** está compuesto por:
 - **CSS3** con para el estilo.
 - **JavaScript** para la interactividad.
 
-#### Página Principal
-La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función `generarPaginaPrincipal`. Está formada por las siguientes **secciones**:
-
+#### Secciones comunes en la mayoría de las páginas.
+1. **Barra Superior**:
 - _Logo_: Un enlace al inicio con el logo de la tienda.
 - _Buscador_: Un campo de entrada para buscar productos con autocompletado.
 - _Inicio_: Enlace a la página principal.
 - _Login/Logout_: Muestra "Log-In" si el usuario no está autenticado o "Log-Out" con el nombre del usuario si está autenticado.
 - _Carrito_: Enlace al carrito de compras.
-- _Barra de navegación_:
+
+2. **Barra de navegación**:
    - _Ofertas_: Página que muestra productos en oferta.
    - _Novedades_: Página que muestra los productos más recientes.
-- _Lista de productos_ disponibles en la tienda.
 
-El **estilo** que define el diseño general de la página está en _styless.css_:
-- **Fuente principal** estilo arcade-neón.
-- **Colores predominantes**: tonos oscuros con neón.
-- **Diseño responsive** con `grid` y `flexbox` para la organización de elementos.
-- **Efectos visuales**.
-- **Responsive**. **Compatible** con otros tamaños de **pantallas**.
-
-Desde la **página principal**, los usuarios pueden realizar diferentes **acciones**:
+Con estas partes de las páginas se pueden realizar varias **acciones**:
 
 1. **Buscar productos**:
 
@@ -509,20 +501,39 @@ Presionar `Enter` o hacer clic en el _botón de búsqueda_ redirige a la página
       - Si el usuario **está autenticado** se muestra su **nombre** en la barra superior y aparece la opción `Log-Out` en lugar de `Log-In`.
       - Si **no** se está **autenticado**, se muestra la opción `Log-In`.
 
-3. **Ver detalles de un producto**:
+#### Página Principal
+La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función `generarPaginaPrincipal`. Está formada por las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas) y además:
+
+- _Lista de productos_ disponibles en la tienda.
+
+Desde la **página principal**, los usuarios pueden realizar diferentes **acciones**:
+
+1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. **Ver detalles de un producto**:
 
 Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la _página de detalles_ del producto.
+
+El **estilo** que define el diseño general de la página está en `styless.css`:
+
+- Fuente principal estilo _arcade-neón_.
+- Colores predominantes: tonos oscuros con neón.
+- Diseño _responsive_ con `grid` y `flexbox` para la organización de elementos.
+- Efectos visuales.
 
 #### Páginas de Productos
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_producto.png?raw=true)
 
-Cada página de **producto** (productoX.html) incluye:
+La **página de un producto** se genera **dinámicamente** en el **servidor** utilizando la función `generarPaginaProducto`. Cada página de **producto** incluye:
+- 
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
 - **Estilos específicos** aplicados mediante _styles_products.css_.
 - **Interactividad** gracias a `script.js`.
 - **Responsive**. **Compatible** con otros **dispositivos**.
+
+Además, al igual que en la **página principal**, desde la **página de un producto** se pueden realizar diversas **acciones**:
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
 
