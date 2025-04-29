@@ -637,6 +637,35 @@ Desde la página del carrito, los usuarios pueden realizar las siguientes accion
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_finalizar_pedido.png?raw=true)
 
+Las páginas se generan **dinámicamente** en el **servidor** utilizando las _funciones_ `mostrarFormularioPedido` y `procesarPedido`. La **página de finalizar pedido** permite a los usuarios **completar** su **compra** proporcionando _información de envío y pago_. Esta formada por:
+
+1. El **encabezado**, que son las partes de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. **Formulario de pedido**:
+   - _Lista de productos en el carrito_ con detalles como:
+      - Imagen del producto.
+      - Nombre del producto.
+      - Cantidad.
+      - Precio unitario.
+      - Subtotal.
+   - _Campos_ para completar:
+      - Dirección de envío.
+      - Número de tarjeta.
+      - CVV.
+      - Fecha de expiración.
+   - _Botón_ para confirmar el pedido.
+
+3. **Mensajes de error**: Si hay errores en los _datos ingresados_, se muestran _mensajes_ específicos junto a los _campos_ correspondientes.
+
+En esta página se pueden realizar diferentes acciones:
+
+1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. Realizar el pedido (_Completar el formulario de pedido_): Introducir la _dirección de envío_, _número_, _CVV_ y _fecha de expiración_ de la _tarjeta_.
+Una vez rellenos los campos, hacer _clic_ en `Confirmar Pedido` para procesar el pedido.
+
+
+Una vez que el pedido se **procesa correctamente**, se muestra una **página de confirmación** de compra que informa al usuario que su _pedido ha sido realizado con éxito_.
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_pedido_realizado.png?raw=true)
 
