@@ -787,9 +787,9 @@ graph TD
 
 
 ### Páginas de Administrador
-Las **páginas del administrador** permiten **gestionar** la tienda, incluyendo la visualización de **pedidos pendientes**, la **adición** de nuevos **productos**, la **modificación** de productos existentes y la **eliminación** de productos. Estas páginas están **restringidas** únicamente al usuario con privilegios de **Administrador**.
+Las **páginas del administrador** permiten **gestionar** la tienda, incluyendo la visualización de [**pedidos pendientes**](#página-pedidos-pendientes), la [**adición**](#página-para-añadir-un-nuevo-producto) de nuevos **productos** y la [**modificación o eliminación**](#página-para-modificar-productos) de productos existentes. Estas páginas están **restringidas** únicamente al usuario con privilegios de **Administrador**.
 
-Para **acceder** a ellas, es necesario **iniciar sesión** con las **credenciales** del **Administrador**. Estas credenciales son:
+Para **acceder** a ellas, es necesario [**iniciar sesión**](#páginas-de-login-y-registro) con las **credenciales** del **Administrador**. Las cuales son:
 - **Usuario**: _root_
 - **Contraseña**: _admin123_
 
@@ -799,7 +799,7 @@ Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_panel_administracion.png?raw=true)
 
-Es la página principal de administración. Desde ella se puede navegar a las diferentes opciones que tiene el _root_ mediante los botones:
+Página creada mediante la _función_ [`mostrarPaginaRoot`](#mostrarpaginaroot). Es la página principal de administración. Desde ella se puede navegar a las diferentes opciones que tiene el _root_ mediante los botones:
 - **Pedidos pendientes** --> `/admin/pedidos`.
 - **Añadir nuevo producto** --> `/admin/nuevo-producto`.
 - **Modificar productos** --> `/admin/modificar-productos`.
@@ -808,7 +808,7 @@ Es la página principal de administración. Desde ella se puede navegar a las di
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_pedidos_pendientes.png?raw=true)
 
-Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos pendientes se crea extrayendo de la **base de datos** los _campos_ que correspondes con las siguientes columnas:
+Página creada mediante la _función_ [`mostrarPedidosPendientes`](#mostrarpedidospendientes). Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos pendientes se crea extrayendo de la **base de datos** los _campos_ que correspondes con las siguientes columnas:
 - Nombre del cliente.
 - Dirección de envío.
 - Productos (nombre y cantidad).
@@ -819,7 +819,7 @@ Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_a%C3%B1adir_producto.png?raw=true)
 
-Esta página está formada por un **formulario** que, al completar con los **campos** correctos y enviarlo se introducen en la **base de datos**, creando un **nuevo producto** que se mostrará en la **página principal** de la **_FrikiShop_**. Los campos requeridos son:
+Página creada mediante la _función_ [`mostrarFormularioNuevoProducto`](#mostrarformularionuevoproducto) y con funcionalidad gracias a [`procesarNuevoProducto`](#procesarnuevoproducto). Esta página está formada por un **formulario** que, al completar con los **campos** correctos y enviarlo se introducen en la **base de datos**, creando un **nuevo producto** que se mostrará en la [**página principal**](#página-principal) de la **_FrikiShop_**. Los campos requeridos son:
 - Nombre.
 - Mini descripción.
 - Oferta (_Sí/No_).
@@ -834,9 +834,9 @@ Esta página está formada por un **formulario** que, al completar con los **cam
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_modificar_productos.png?raw=true)
 
-Desde esta página se pueden **observar** todos los **productos** que hay en la **base de datos**, **modificar** cualquiera de los productos existentes o **eliminar** algún producto. 
+Página creada mediante la _función_ [`mostrarPaginaModificarProductos`](#mostrarpaginamodificarproductos) y con funcionalidad gracias a [`mostrarFormularioEditarProducto`](#mostrarpaginamodificarproductos) y [`eliminarProducto`](#eliminarproducto). Desde esta página se pueden **observar** todos los **productos** que hay en la **base de datos**, **modificar** cualquiera de los productos existentes o **eliminar** algún producto. 
 
-- Para su **eliminación** solo es necesario **pulsar** en el _icono_ ❌ y **confirmar** que se quiere eliminar el producto en cuestión.
+- Para su [**eliminación**](#eliminarproducto) solo es necesario **pulsar** en el _icono_ ❌ y **confirmar** que se quiere eliminar el producto en cuestión.
 
 - Para **editar** cualquier producto, hay que **hacer clic** en el _icono_ ✏️. De esta forma se redirigirá a la página donde está el formulario para [editar un producto](#página-para-editar-un-producto) (`/admin/editar-producto/:id`).
 
@@ -845,7 +845,7 @@ Desde esta página se pueden **observar** todos los **productos** que hay en la 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_editar_producto.png?raw=true)
 
-Esta página muestra un **formulario** con los datos actuales del producto que se quiere **modificar**. Dicho formulario sirve para **editar** cualquiera de los **campos** de un producto, como el _precio_, el _nombre_ o el _stock_. A parte del formulario, hay dos **botones**:
+Página creada mediante la _función_ [`mostrarFormularioEditarProducto`](#mostrarpaginamodificarproductos) y con funcionalidad mediante la función [`guardarCambiosProducto`](#guardarcambiosproducto). Esta página muestra un **formulario** con los datos actuales del producto que se quiere **modificar**. Dicho formulario sirve para **editar** cualquiera de los **campos** de un producto, como el _precio_, el _nombre_ o el _stock_. A parte del formulario, hay dos **botones**:
 - **Guardar cambios**: Actualiza los datos del producto en la base de datos.
 - **Cancelar**: Redirige a la página de modificación de productos sin guardar cambios.
 
