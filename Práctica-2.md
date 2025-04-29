@@ -691,7 +691,12 @@ Es la página principal de administración. Desde ella se puede navegar a las di
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_pedidos_pendientes.png?raw=true)
 
-
+Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos pendientes se crea extrayendo de la **base de datos** los _campos_ que correspondes con las siguientes columnas:
+- Nombre del cliente.
+- Dirección de envío.
+- Productos (nombre y cantidad).
+- Total del pedido.
+- Fecha del pedido.
 
 #### Página para Añadir un Nuevo Producto
 
