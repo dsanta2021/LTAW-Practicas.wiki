@@ -195,7 +195,7 @@ Almacena los datos de los productos de la tienda en formato **JSON**:
 ---
 ### Base de Datos
 
-Se ha desarrollado e integrado una **base de datos** mediante un archivo JSON (`tienda.json`). Este fichero almacena **tres grandes bloques** de información:
+Se ha desarrollado e integrado una **base de datos** mediante un archivo _**JSON**_ (`tienda.json`). Este fichero almacena **tres grandes bloques** de información:
 
 - **Usuarios:** Se guarda la **información** de los **usuarios** registrados, incluyendo _nombre de usuario_, _nombre real_, _correo electrónico_, _contraseña_. El sistema cuenta al menos con **dos usuarios iniciales**: uno con permisos de **administrador** (_root_) y otro **usuario estándar**.
 
