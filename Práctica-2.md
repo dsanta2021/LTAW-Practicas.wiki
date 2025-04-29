@@ -19,7 +19,7 @@
       * [Servidor HTTP](#creación-del-servidor)
       * [Cookies](#cookies)
       * [Funciones](#funciones)
-      * [script.js](#funciones-externas-scriptjs)
+      * [Búsqueda con autocompletado](#funciones-externas-scriptjs)
       * [Inicio del servidor](#iniciar-el-servidor)
 
   * [Front-end](#front-end)
@@ -409,7 +409,7 @@ Las **cookies** se utilizan para:
    - Devuelve true si el usuario es root, de lo contrario, devuelve false.
 
 #### Funciones externas (`script.js`)
-Como se ha mencionado, implementa la lógica del **buscador** utilizando **peticiones AJAX** para interactuar con el servidor. Las funcióones encargada son:
+Como se ha mencionado, implementa la lógica del **buscador** con _autocompletado_ utilizando **peticiones AJAX** para interactuar con el servidor. Las funcióones encargada son:
 
 `buscarProductos`: Antes de realizar una _nueva búsqueda_, la función **limpia las sugerencias previas** para evitar duplicados. A continuación, **valida** el _término de búsqueda_: si este tiene **menos de tres caracteres**, **no se realiza la búsqueda** y se ocultan las sugerencias para mantener una interfaz limpia. Si el **término es válido**, se realiza una **petición AJAX** utilizando `fetch`, enviando una solicitud `GET` al _endpoint_ `/buscar-autocompletado` con el término como parámetro. Al procesar la respuesta, si esta es exitosa (`response.ok`), se convierte a formato **_JSON_** y se verifica si existen productos. En caso de haber resultados, se **generan** dinámicamente elementos `<div>` para cada producto y se añaden al contenedor de sugerencias; si no hay productos disponibles, se ocultan las sugerencias.
 
