@@ -294,122 +294,6 @@ Las **cookies** se utilizan para:
 
 **Parseo de cookies**: La función `parseCookies` extrae las **cookies** de la **cabecera de la solicitud** y las convierte en un **objeto clave-valor**.
 
-#### Flujo del servidor
-Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
-
-##### Usuario normal (no es Administrador)
-```mermaid
-graph TD
-    A[Inicio] --> B[Solicitud HTTP]
-    B --> C{¿Es admin?}
-    C -->|No| D{¿Ruta válida?}
-    C -->|Sí| E[Redirigir a /admin]
-    D -->|No| F[Mostrar error 404]
-    D -->|Sí| G{Ruta específica}
-    
-    %% Páginas principales
-    G -->|Página principal| H[Servir página principal]
-    G -->|Ofertas| I[Servir página de ofertas]
-    G -->|Novedades| J[Servir página de novedades]
-    G -->|Resultados de búsqueda| K[Servir página filtrada]
-    G -->|Página de producto| L[Servir página del producto]
-    G -->|Carrito| M{¿Está logeado?}
-    M -->|No| N[Mostrar login]
-    M -->|Sí| O{¿Carrito vacío?}
-    O -->|Sí| P[Mostrar carrito vacío]
-    O -->|No| Q[Servir página del carrito]
-    G -->|Login| N
-    G -->|Registro| R[Mostrar formulario de registro]
-
-    %% Acciones comunes
-    H --> S[Acciones comunes]
-    I --> S
-    J --> S
-    K --> S
-    L --> S
-    Q --> S
-    N --> S
-    R --> S
-    P --> S
-
-    %% Detalle de acciones comunes
-    S -->|Pinchar en inicio| H
-    S -->|Pinchar en carrito| M
-    S -->|Pinchar en login| N
-    S -->|Pinchar en logout| T[Cerrar sesión y redirigir a inicio]
-    S -->|Pinchar en producto| L
-
-    %% Página de producto
-    L --> U{Acción en producto}
-    U -->|Agregar al carrito| V{¿Está logeado?}
-    V -->|No| N
-    V -->|Sí| W[Añadir producto al carrito]
-    U -->|Volver a inicio| H
-
-    %% Página del carrito vacío
-    P --> X[Acción en carrito vacío]
-    X -->|Ir a inicio| H
-
-    %% Página del carrito lleno
-    Q --> Y{Acción en carrito lleno}
-    Y -->|Modificar cantidad| Z[Actualizar carrito]
-    Y -->|Eliminar producto| AA[Actualizar carrito]
-    Y -->|Finalizar pedido| AB{¿Carrito vacío?}
-    AB -->|Sí| AC[Mostrar error: carrito vacío]
-    AB -->|No| AD[Mostrar formulario de pedido]
-
-    %% Formulario de pedido
-    AD --> AE{Validar datos}
-    AE -->|Datos válidos| AF[Procesar pedido]
-    AE -->|Datos inválidos| AD
-
-    %% Página de éxito
-    AF --> AG[Mostrar página de éxito]
-
-    %% Login y registro
-    N --> AH{Acción en login}
-    AH -->|Iniciar sesión| AI{¿Credenciales válidas?}
-    AI -->|No| N[Mostrar error en login]
-    AI -->|Sí| AJ{¿Es root?}
-    AJ -->|No| H[Redirigir a página principal]
-    AJ -->|Sí| E[Redirigir a /admin]
-    AH -->|Ir a registro| R
-
-    R --> AK{Acción en registro}
-    AK -->|Registrarse| AL{¿Datos válidos?}
-    AL -->|No| R[Mostrar error en registro]
-    AL -->|Sí| N[Redirigir a login]
-    AK -->|Ir a login| N
-```
-
-##### Usuario Administrador
-```mermaid
-graph TD
-    A[Inicio] --> B[Solicitud HTTP]
-    B --> C{¿Es admin?}
-    C -->|No| D[Redirigir a página principal]
-    C -->|Sí| E{¿Ruta válida?}
-    E -->|No| F[Mostrar error 404]
-    E -->|Sí| G{Ruta específica}
-
-    G -->|Panel de administración| H[Servir página de administración]
-    H --> I{Acción}
-    I -->|Ver pedidos| J[Servir lista de pedidos]
-    I -->|Añadir producto| K[Mostrar formulario de nuevo producto]
-    K --> L[Procesar nuevo producto]
-    I -->|Modificar productos| M[Servir lista de productos]
-    M --> N{Acción en producto}
-    N -->|Editar producto| O[Mostrar formulario de edición]
-    O --> P[Guardar cambios en producto]
-    N -->|Eliminar producto| Q[Eliminar producto]
-
-    G -->|Pedidos pendientes| J
-    G -->|Nuevo producto| K
-    G -->|Modificar productos| M
-    G -->|Editar producto| O
-    G -->|Eliminar producto| Q
-```
-
 #### Funciones
 **1. Funciones de administración:**
 - `mostrarPaginaRoot`: 
@@ -441,8 +325,11 @@ graph TD
 
 2. Funciones de usuario:
 - `generarPaginaPrincipal`: 
-   - Genera y envía la _página principal_ de la _tienda_.
-   - Incluye una _lista de productos_ con opciones para ver más detalles, al igual que las opciones de _Login_ o _Carrito_.
+   - Lee los datos de los productos desde el archivo JSON.
+   - Genera y envía la _página principal_ de la _tienda_, iterando sobre los productos para generar un bloque **HTML** para cada uno.
+   - Incluye una _lista de productos_ con opciones para ver más detalles, al igual que las opciones de _Login_ o _Carrito_ con una la barra superior 
+     según el estado de autenticación del usuario.
+   
 - `generarPaginaProducto`: 
    - Genera y envía la _página_ de detalles de un _producto_ específico.
    - Incluye información como imágenes, descripción, precio y stock.
@@ -583,40 +470,48 @@ Acceder a `http://localhost:8001` según como se ha explicado en [Manual de Usua
 ### Front-end
 El **front-end** de la tienda en línea **_**FrikiShop**_** está compuesto por:
 - **HTML5** para la estructura.
-- **CSS3** con flexbox y grid para el diseño.
+- **CSS3** con para el estilo.
 - **JavaScript** para la interactividad.
 
-Más concretamente por:
-- **index.html**: **Página principal** que muestra los productos disponibles.
-- **styles.css**: Archivo _CSS_ principal para los **estilos generales**.
-- **script.js**: Archivo JavaScript que proporciona **interactividad** a la página.
-- **Productos individuales**: Cada producto tiene su propia página con la misma estructura y estilos compartidos.
-  - `productoX.html` (donde X representa un número identificador del producto).
-  - `styles_products.css`: Archivo _CSS_ específico para las **páginas de producto**.
-  - `script.js`: Se reutiliza el mismo script general.
-- **Páginas de error**: Se incluyen **dos** páginas de **error**.
-  - `error.html`: Para rutas inexistentes.
-  - `producto_no_encontrado.html`: Para productos **no disponibles** o no encontrados.
-  - `styles_error.css`: Archivo CSS para los **estilos de errores**.
-  - `script.js`: Se reutiliza el script general.
-
 #### Página Principal
-Archivo **HTML** principal (_index.html_) que contiene:
-- Una **barra superior** con el _logo_, un _buscador_ y _accesos rápidos_.
-- Una **barra de navegación** con opciones como "_Ofertas_" y "_Novedades_".
-- Una **sección de productos**, donde cada producto se presenta con su _imagen_, _título_, _descripción_ y _enlace_ a su página individual.
+La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función `generarPaginaPrincipal`. Está formada por las siguientes **secciones**:
 
-El estilo que define el diseño general de la página está en _styless.css_:
+- _Logo_: Un enlace al inicio con el logo de la tienda.
+- _Buscador_: Un campo de entrada para buscar productos con autocompletado.
+- _Inicio_: Enlace a la página principal.
+- _Login/Logout_: Muestra "Log-In" si el usuario no está autenticado o "Log-Out" con el nombre del usuario si está autenticado.
+- _Carrito_: Enlace al carrito de compras.
+- _Barra de navegación_:
+   - _Ofertas_: Página que muestra productos en oferta.
+   - _Novedades_: Página que muestra los productos más recientes.
+- _Lista de productos_ disponibles en la tienda.
+
+El **estilo** que define el diseño general de la página está en _styless.css_:
 - **Fuente principal** estilo arcade-neón.
 - **Colores predominantes**: tonos oscuros con neón.
 - **Diseño responsive** con `grid` y `flexbox` para la organización de elementos.
 - **Efectos visuales**.
 - **Responsive**. **Compatible** con otros tamaños de **pantallas**.
 
-Además, tiene **elementos interactivos** gracias a `script.js`. Este se explica con mayor detalle más [adelante](#scriptjs), pero en resumen proporciona:
-- Implementa **funcionalidad del buscador**.
-- Gestiona **eventos de botones**.
-- Permite **cambios dinámicos** en la interfaz según la interacción del usuario.
+Desde la **página principal**, los usuarios pueden realizar diferentes **acciones**:
+
+1. **Buscar productos**:
+
+Escribir en el campo de **búsqueda** activa el _autocompletado_, mostrando sugerencias en _tiempo real_.
+Presionar `Enter` o hacer clic en el _botón de búsqueda_ redirige a la página de resultados. Además, se puede acceder a la página de un producto específico si se selecciona desde la lista que sale al realizar la búsqueda.
+
+2. **Navegar a otras páginas**:
+
+   - _Ofertas_: Muestra productos en oferta.
+   - _Novedades_: Muestra los productos más recientes.
+   - _Carrito_: Muestra el contenido del carrito de compras.
+   - Personalización según el usuario (_Login/Logout_):
+      - Si el usuario **está autenticado** se muestra su **nombre** en la barra superior y aparece la opción `Log-Out` en lugar de `Log-In`.
+      - Si **no** se está **autenticado**, se muestra la opción `Log-In`.
+
+3. **Ver detalles de un producto**:
+
+Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la _página de detalles_ del producto.
 
 #### Páginas de Productos
 
@@ -709,6 +604,122 @@ if (searchTerm) {
 - Un **ejemplo** sería escribir `funko`. De está forma se **mostrarían** los tres productos que son Funko Pop!, como se ve en la siguiente imagen.
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejemplo_busqueda.png?raw=true)
+
+#### Flujo del servidor
+Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
+
+##### Usuario normal (no es Administrador)
+```mermaid
+graph TD
+    A[Inicio] --> B[Solicitud HTTP]
+    B --> C{¿Es admin?}
+    C -->|No| D{¿Ruta válida?}
+    C -->|Sí| E[Redirigir a /admin]
+    D -->|No| F[Mostrar error 404]
+    D -->|Sí| G{Ruta específica}
+    
+    %% Páginas principales
+    G -->|Página principal| H[Servir página principal]
+    G -->|Ofertas| I[Servir página de ofertas]
+    G -->|Novedades| J[Servir página de novedades]
+    G -->|Resultados de búsqueda| K[Servir página filtrada]
+    G -->|Página de producto| L[Servir página del producto]
+    G -->|Carrito| M{¿Está logeado?}
+    M -->|No| N[Mostrar login]
+    M -->|Sí| O{¿Carrito vacío?}
+    O -->|Sí| P[Mostrar carrito vacío]
+    O -->|No| Q[Servir página del carrito]
+    G -->|Login| N
+    G -->|Registro| R[Mostrar formulario de registro]
+
+    %% Acciones comunes
+    H --> S[Acciones comunes]
+    I --> S
+    J --> S
+    K --> S
+    L --> S
+    Q --> S
+    N --> S
+    R --> S
+    P --> S
+
+    %% Detalle de acciones comunes
+    S -->|Pinchar en inicio| H
+    S -->|Pinchar en carrito| M
+    S -->|Pinchar en login| N
+    S -->|Pinchar en logout| T[Cerrar sesión y redirigir a inicio]
+    S -->|Pinchar en producto| L
+
+    %% Página de producto
+    L --> U{Acción en producto}
+    U -->|Agregar al carrito| V{¿Está logeado?}
+    V -->|No| N
+    V -->|Sí| W[Añadir producto al carrito]
+    U -->|Volver a inicio| H
+
+    %% Página del carrito vacío
+    P --> X[Acción en carrito vacío]
+    X -->|Ir a inicio| H
+
+    %% Página del carrito lleno
+    Q --> Y{Acción en carrito lleno}
+    Y -->|Modificar cantidad| Z[Actualizar carrito]
+    Y -->|Eliminar producto| AA[Actualizar carrito]
+    Y -->|Finalizar pedido| AB{¿Carrito vacío?}
+    AB -->|Sí| AC[Mostrar error: carrito vacío]
+    AB -->|No| AD[Mostrar formulario de pedido]
+
+    %% Formulario de pedido
+    AD --> AE{Validar datos}
+    AE -->|Datos válidos| AF[Procesar pedido]
+    AE -->|Datos inválidos| AD
+
+    %% Página de éxito
+    AF --> AG[Mostrar página de éxito]
+
+    %% Login y registro
+    N --> AH{Acción en login}
+    AH -->|Iniciar sesión| AI{¿Credenciales válidas?}
+    AI -->|No| N[Mostrar error en login]
+    AI -->|Sí| AJ{¿Es root?}
+    AJ -->|No| H[Redirigir a página principal]
+    AJ -->|Sí| E[Redirigir a /admin]
+    AH -->|Ir a registro| R
+
+    R --> AK{Acción en registro}
+    AK -->|Registrarse| AL{¿Datos válidos?}
+    AL -->|No| R[Mostrar error en registro]
+    AL -->|Sí| N[Redirigir a login]
+    AK -->|Ir a login| N
+```
+
+##### Usuario Administrador
+```mermaid
+graph TD
+    A[Inicio] --> B[Solicitud HTTP]
+    B --> C{¿Es admin?}
+    C -->|No| D[Redirigir a página principal]
+    C -->|Sí| E{¿Ruta válida?}
+    E -->|No| F[Mostrar error 404]
+    E -->|Sí| G{Ruta específica}
+
+    G -->|Panel de administración| H[Servir página de administración]
+    H --> I{Acción}
+    I -->|Ver pedidos| J[Servir lista de pedidos]
+    I -->|Añadir producto| K[Mostrar formulario de nuevo producto]
+    K --> L[Procesar nuevo producto]
+    I -->|Modificar productos| M[Servir lista de productos]
+    M --> N{Acción en producto}
+    N -->|Editar producto| O[Mostrar formulario de edición]
+    O --> P[Guardar cambios en producto]
+    N -->|Eliminar producto| Q[Eliminar producto]
+
+    G -->|Pedidos pendientes| J
+    G -->|Nuevo producto| K
+    G -->|Modificar productos| M
+    G -->|Editar producto| O
+    G -->|Eliminar producto| Q
+```
 
 ---
 ## Mejoras
