@@ -670,8 +670,42 @@ Una vez que el pedido se **procesa correctamente**, se muestra una **página de 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_pedido_realizado.png?raw=true)
 
 ### Páginas de Administrador
+Las **páginas del administrador** permiten **gestionar** la tienda, incluyendo la visualización de **pedidos pendientes**, la **adición** de nuevos **productos**, la **modificación** de productos existentes y la **eliminación** de productos. Estas páginas están **restringidas** únicamente al usuario con privilegios de **Administrador**.
 
-#### Página de 
+Para **acceder** a ellas, es necesario **iniciar sesión** con las **credenciales** del **Administrador**. Estas credenciales son:
+- **Usuario**: _root_
+- **Contraseña**: _admin123_
+
+Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** para volver a la **página de inicio** de la tienda.
+
+#### Página Panel de Administración
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_panel_administracion.png?raw=true)
+
+
+
+#### Página Pedidos Pendientes 
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_pedidos_pendientes.png?raw=true)
+
+
+
+#### Página para Añadir un Nuevo Producto
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_a%C3%B1adir_producto.png?raw=true)
+
+
+
+#### Página para Modificar Productos
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_modificar_productos.png?raw=true)
+
+
+#### Página para Editar un Producto
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_editar_producto.png?raw=true)
+
+
 
 ### Posibles Flujos según las acciones tomadas
 Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
