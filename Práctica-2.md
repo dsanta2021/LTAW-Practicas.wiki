@@ -13,7 +13,7 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
   * [Servidor Web](#servidor-web)
-  * [Front-end](#Front-end-1)
+  * [Front-end](#front-end)
 
 * [Mejoras](#mejoras-1)
 * [Licencia](#Licencia)
@@ -473,7 +473,12 @@ El **front-end** de la tienda en línea **_**FrikiShop**_** está compuesto por:
 - **CSS3** con para el estilo.
 - **JavaScript** para la interactividad.
 
-#### Secciones comunes en la mayoría de las páginas.
+### Páginas de Usuario
+
+#### Secciones comunes en la mayoría de las páginas de usuario.
+
+
+
 1. **Barra Superior**:
 - _Logo_: Un enlace al inicio con el logo de la tienda.
 - _Buscador_: Un campo de entrada para buscar productos con autocompletado.
