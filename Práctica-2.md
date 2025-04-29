@@ -575,7 +575,37 @@ Ambas páginas comparten una **estructura similar**, con pequeñas diferencias e
 | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_login.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_registro.png?raw=true) |
 |----------------------------------|----------------------------------|
 
+Las **páginas de Login y Registro** se generan **dinámicamente** en el **servidor** utilizando las _funciones_ `mostrarLogin` y `mostrarRegistro`. Dichas páginas permiten a los usuarios **autenticarse** en la tienda o **crear una nueva cuenta**. La estructura de ambas páginas son similares:
 
+1.  _Encabezado_:
+
+   - _Logo_: Un enlace al inicio con el logo de la tienda.
+   - _Navegación_: **Enlaces** a la página principal y a la **página de registro** (si se está en la página de _Login_) o la de **inicio de sesión** (si 
+     se está en la página de _Registro_).
+
+2. _Formulario_:
+
+Según la página se tiene unos **campos** u otros:
+
+   - **Login**:
+      - Nombre de usuario.
+      - Contraseña.
+      - Botón para enviar el formulario.
+      - Mensajes de error: Si las _credenciales son incorrectas_, se muestra un mensaje de error.
+
+   - **Registro**:
+      - Nombre real.
+      - Nombre de usuario.
+      - Correo electrónico.
+      - Contraseña.
+      - Botón para enviar el formulario.
+      - Mensajes de error: Si el nombre de _usuario ya existe_, se muestra un mensaje de error.
+
+Las acciones que se pueden realizar desde estas páginas son:
+
+1. Volver a la **página de inicio**.
+
+2. **Iniciar sesión** o **crear una cuenta**.
 
 #### Página del Carrito
 
