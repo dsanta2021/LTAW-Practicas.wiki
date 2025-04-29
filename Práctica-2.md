@@ -531,7 +531,7 @@ El **estilo** que define el diseño general de la página está en `styless.css`
 
 #### Páginas de Productos
 
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_producto.png?raw=true)
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_producto_tienda.png?raw=true)
 
 La **página de un producto** se genera **dinámicamente** en el **servidor** utilizando la función `generarPaginaProducto`. Cada página de **producto** incluye:
 - 
@@ -542,6 +542,12 @@ La **página de un producto** se genera **dinámicamente** en el **servidor** ut
 - **Responsive**. **Compatible** con otros **dispositivos**.
 
 Además, al igual que en la **página principal**, desde la **página de un producto** se pueden realizar diversas **acciones**:
+
+#### Páginas de Ofertas y Novedades
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_ofertas_tienda.png?raw=true)
+
+Las **páginas filtradas**, las que muestran los productos en **Oferta** o **Nuevos**, se generan **dinámicamente** en el servidor utilizando la función
 
 #### Páginas de error (error.html y producto_no_encontrado.html)
 
