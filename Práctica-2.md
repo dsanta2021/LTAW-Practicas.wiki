@@ -477,7 +477,7 @@ El **front-end** de la tienda en línea **_**FrikiShop**_** está compuesto por:
 
 #### Secciones comunes en la mayoría de las páginas de usuario.
 
-
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/secciones_paginas_comunes.png?raw=true)
 
 1. **Barra Superior**:
 - _Logo_: Un enlace al inicio con el logo de la tienda.
@@ -507,6 +507,9 @@ Presionar `Enter` o hacer clic en el _botón de búsqueda_ redirige a la página
       - Si **no** se está **autenticado**, se muestra la opción `Log-In`.
 
 #### Página Principal
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_principal_tienda.png?raw=true)
+
 La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función `generarPaginaPrincipal`. Está formada por las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas) y además:
 
 - _Lista de productos_ disponibles en la tienda.
