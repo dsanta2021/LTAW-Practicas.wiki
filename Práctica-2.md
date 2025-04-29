@@ -581,6 +581,27 @@ Ambas páginas comparten una **estructura similar**, con pequeñas diferencias e
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_carrito.png?raw=true)
 
+La **página del carrito** se genera **dinámicamente** en el **servidor** utilizando la _función_ `generarPaginaCarrito`. La **página del carrito** permite a los usuarios **ver los productos** que _han añadido_ al carrito, **modificar** las _cantidades_, **eliminar** _productos_ y **proceder** al _proceso de compra_. La página del **carrito** tiene las siguientes **secciones**:
+
+1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. Sección principal (_3 variantes_):
+
+- _Carrito sin estar autenticado_: Si se accede al carrito _sin haber iniciado sesión_, se muestra en _mensaje_ de `Acceso denegado` debido a que es necesario estar autenticado para tener y ver el carrito.
+
+- _Carrito vacío_: Si el carrito está _vacío_, se muestra un _mensaje_ indicando que _no hay productos_ en el carrito y un botón para volver a la tienda.
+
+- _Carrito con productos_: Si el carrito _tiene_ productos dentro, se muestra una _lista de productos_ añadidos al carrito, con detalles como: imagen del producto, nombre del producto, cantidad, precio unitario, subtotal (cantidad × precio), botones para modificar la cantidad o eliminar productos, precio total y un botón para proceder al pedido, `Realizar Pedido`.
+
+Desde la página del carrito, los usuarios pueden realizar las siguientes acciones:
+
+1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
+
+2. Modificar la cantidad de un producto: _Aumentar_ o _disminuir_ la **cantidad** de un producto en el carrito. Si la _**cantidad** llega a 0_, el producto se **elimina automáticamente**.
+
+3. Eliminar un producto.
+
+4. Proceder al pedido: Hacer _clic_ en el botón `Realizar Pedido` para ir al _formulario de pedido_.
 
 #### Página de Finalizar Pedido y Confirmación de Compra
 
@@ -593,7 +614,7 @@ Ambas páginas comparten una **estructura similar**, con pequeñas diferencias e
 
 #### Página de 
 
-#### Flujo del servidor
+### Posibles Flujos según las acciones tomadas
 Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
 
 ##### Usuario normal (no es Administrador)
