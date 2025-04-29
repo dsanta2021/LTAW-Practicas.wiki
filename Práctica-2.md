@@ -153,13 +153,13 @@ graph TD;
     Public --> JSON
 ```
 
-El proyecto está estructurado en varias carpetas y archivos para mantener una organización clara y facilitar el mantenimiento. Esta organización permite separar de manera eficiente la lógica del servidor, los archivos de estilo, los scripts, los recursos multimedia y la base de datos.
+El proyecto está **estructurado** en varias **carpetas** y archivos para mantener una **organización clara** y facilitar el mantenimiento. Esta organización permite separar de manera eficiente la lógica del **servidor**, los archivos de _estilo_, los _scripts_, los _recursos multimedia_ y la **base de datos**.
 
 #### 🖥️ **Raíz del proyecto** (`**P2/**`)
  - Contiene el archivo **tienda.js**, que actúa como **servidor** web en **Node.js**. Este servidor gestiona las solicitudes **HTTP**, sirve los **archivos estáticos** y maneja la lógica principal de la **tienda online**.
 
 #### 🌐 **Carpeta `public/`** (Archivos estáticos)
-Contiene todos los **archivos** que el servidor debe **servir** a los **clientes**, organizados en varias **subcarpetas** según su tipo.
+ - Contiene todos los **archivos** que el servidor debe **servir** a los **clientes**, organizados en varias **subcarpetas** según su tipo.
 
 ##### 🎨 **CSS (`public/css/`)**
 Contiene las hojas de estilo que definen la apariencia visual de las diferentes páginas de la tienda:
@@ -178,12 +178,12 @@ Contiene las hojas de estilo que definen la apariencia visual de las diferentes 
 - **`styles_editar_producto.css`**: Estilos para la página de _administrador_ de _edición de un producto_ específico.
 
 🖼️ Imágenes (public/img/)
-Carpeta destinada a almacenar las **imágenes** de los productos y otros **recursos gráficos** utilizados en la tienda.
+ - Carpeta destinada a almacenar las **imágenes** de los productos y otros **recursos gráficos** utilizados en la tienda.
 
 📝 JavaScript (public/js/)
-Contiene los scripts **JavaScript** que proporcionan interactividad y funcionalidades dinámicas:
+ - Contiene los scripts **JavaScript** que proporcionan interactividad y funcionalidades dinámicas:
 
-- **`script.js`**: Archivo que gestiona **funciones específicas** de las distintas páginas de la tienda. Implementa la lógica del **buscador** utilizando **peticiones AJAX** para interactuar con el **servidor**. Esto permite que las búsquedas sean _dinámicas_ y rápidas.
+- **`script.js`**: Archivo que gestiona **funciones específicas** de las distintas páginas de la tienda. Implementa la lógica del [**buscador**](#funciones-externas-scriptjs) utilizando **peticiones AJAX** para interactuar con el **servidor**. Esto permite que las búsquedas sean _dinámicas_ y rápidas.
 
 📦 Base de datos (public/json/)
 Almacena los datos de los productos de la tienda en formato **JSON**:
@@ -192,7 +192,7 @@ Almacena los datos de los productos de la tienda en formato **JSON**:
 
 ---
 ### Servidor Web
-El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_), generar una **página de error** en caso de que un recurso no esté disponible, un producto no esté disponible, etc. y da _funcionalidad_ a las diferentes partes de la tienda, como: el **carrito**, el _Login_ o el _modo Administrador_. El **servidor**, por **especificaciones**, escuchará en el **puerto** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando diferentes **módulos**.
+El **servidor web** está desarrollado en **Node.js**, concretamente con su **versión** _v22.14.0_, para la **FrikiShop**. El **servidor** se encarga de **servir archivos estáticos** (_HTML_, _CSS_, _JavaScript_ e _imágenes_), generar una **página de error** en caso de que un recurso no esté disponible, un producto no esté disponible, etc. Además, da _funcionalidad_ a las diferentes partes de la tienda, como: el **carrito**, el _Login_ o el _modo Administrador_. El **servidor**, por **especificaciones**, escuchará en el **puerto** `8001` y permitirá **acceder** a los archivos estáticos de la tienda que hay en la la carpeta `public`. El **servidor** se implementa en el archivo `tienda.js`, utilizando diferentes **módulos**.
 
 #### Importación de módulos
 ```javascript
@@ -305,104 +305,104 @@ Las **cookies** se utilizan para:
 
 #### Funciones
 **1. Funciones de administración:**
-- `mostrarPaginaRoot`: 
+##### `mostrarPaginaRoot`: 
    - Genera y renderiza la _página principal_ del _panel de administración_.
    - Incluye _botones_ para acceder a la _lista de pedidos_, _añadir productos_ y _modificar productos_.
    - Tiene un botón para _cerrar sesión_ como _Administrador_.
-- `mostrarPedidosPendientes`:
+##### `mostrarPedidosPendientes`:
    - Genera y envía una _tabla con los pedidos pendientes_.
    - Cada pedido incluye información como el _nombre del cliente, dirección, productos, total_ y _fecha_.
-- `mostrarFormularioNuevoProducto`: 
+##### `mostrarFormularioNuevoProducto`: 
    - Genera y envía un _formulario para añadir un nuevo producto_.
    - Incluye diversos _campos_ como nombre, descripción, precio, stock e imágenes.
-- `procesarNuevoProducto`: 
+##### `procesarNuevoProducto`: 
    - Procesa los datos enviados desde el formulario de nuevo producto.
    - Incluye un _control de errores_, para que sea _obligatorio_ introducir todos los campos excepto el de _Tamaño_.
    - Guarda el producto en la _base de datos JSON_ y redirige al _panel de administración_.
-- `mostrarPaginaModificarProductos`: 
+##### `mostrarPaginaModificarProductos`: 
    - Genera y envía una _tabla con todos los productos_.
    - Incluye botones para _editar o eliminar_ cada uno de los productos.
-- `mostrarFormularioEditarProducto`:
+##### `mostrarFormularioEditarProducto`:
    - Genera y envía un _formulario para editar un producto_ específico.
    - Precarga los datos actuales del producto en los campos del formulario.
-- `guardarCambiosProducto`: 
+##### `guardarCambiosProducto`: 
    - Procesa los datos enviados desde el _formulario de edición_ de producto.
    - Actualiza el producto en la _base de datos JSON_ y redirige a la página de modificación de productos.
-- `eliminarProducto`: 
+##### `eliminarProducto`: 
    - _Elimina un producto_ identificado por su `id` de la _base de datos JSON_.
    - Devuelve una _respuesta_ indicando el éxito o el fallo de la operación.
 
 2. Funciones de usuario:
-- `generarPaginaPrincipal`: 
+##### `generarPaginaPrincipal`: 
    - Lee los datos de los productos desde el archivo JSON.
    - Genera y envía la _página principal_ de la _tienda_, iterando sobre los productos para generar un bloque **HTML** para cada uno.
    - Incluye una _lista de productos_ con opciones para ver más detalles, al igual que las opciones de _Login_ o _Carrito_ con una la barra superior 
      según el estado de autenticación del usuario.
-- `generarPaginaProducto`: 
+##### `generarPaginaProducto`: 
    - Genera y envía la _página_ de detalles de un _producto_ específico.
    - Incluye información como imágenes, descripción, precio y stock.
-- `generarPaginaFiltrada`:
+##### `generarPaginaFiltrada`:
    - Genera una página que muestra _productos filtrados_ según un criterio específico (por ejemplo, _"Oferta"_ o _"Novedad"_) y un valor asociado (por 
      ejemplo, "Sí").
    - Filtra los productos de la _base de datos JSON_ que coinciden con el criterio y valor proporcionados.
-- `mostrarLogin`:
+##### `mostrarLogin`:
    - Genera y envía el _formulario de inicio de sesión_, que permite al usuario ingresar su nombre de usuario y contraseña.
-- `handleLogin`:
+##### `handleLogin`:
    - Maneja el _inicio de sesión_ de un usuario.
    - Procesa los datos enviados desde el formulario de inicio de sesión.
    - Verifica si el usuario _existe_ en la _base de datos_ y si las credenciales son correctas. Si el usuario `es válido`, guarda una `cookie` con los 
      datos del usuario y redirige a la página correspondiente (panel de administración si es _root_, página principal si es _cliente_). Si las 
      credenciales son _incorrectas_, muestra un mensaje de _error_.
    - Si el usuario es un _cliente_, accede a la _base de datos_ para _recuperar el carrito_, en el caso de que lo haya.
-- `mostrarRegistro`:
+##### `mostrarRegistro`:
    - Genera y envía el _formulario de registro_, que permite al usuario ingresar su nombre real, nombre de usuario, correo electrónico y contraseña para 
      registrarse.
-- `handleRegister`:
+##### `handleRegister`:
    - Maneja el _registro_ de un _nuevo usuario_.
    - Procesa los datos enviados desde el formulario de registro.
    - Verifica si el nombre de usuario ya existe en la base de datos. Si el nombre de usuario _es único_, _guarda los datos_ del nuevo usuario en la base 
      de datos y redirige al formulario de inicio de sesión. Si el _nombre de usuario ya existe_, muestra un mensaje de _error_.
-- `handleLogout`:
+##### `handleLogout`:
    - Maneja el _cierre de sesión_ de un usuario.
    - _Elimina la cookie_ del usuario.
    - Si el usuario tiene un carrito, _guarda el contenido_ del carrito en la _base de datos_.
    - Redirige al usuario a la página principal.
-- `generarPaginaCarrito`: 
+##### `generarPaginaCarrito`: 
    - Genera y envía la _página del carrito_ de compras del usuario.
    - Muestra los productos en el carrito, su cantidad y el total.
-- `agregarAlCarrito`:
+##### `agregarAlCarrito`:
    - _Añade un producto al carrito_ del usuario.
    - Verifica si el usuario está _autenticado_. 
    - Si el producto _no está_ en el carrito, _lo añade_ con una cantidad inicial de 1.
    - Si el producto ya _está_ en el carrito, _incrementa su cantidad_.
    - Actualiza la _cookie_ del usuario con el contenido del carrito.
    - Responde con un _mensaje_ según si se ha añadido bien el producto o no.
-- `modificarCarrito`:
+##### `modificarCarrito`:
    - _Modifica el carrito_ del usuario según la acción (_aumentar_, _disminuir_, _eliminar_).
    - _Actualiza la cookie_ del carrito.
-- `mostrarFormularioPedido`:
+##### `mostrarFormularioPedido`:
    - Genera y envía el _formulario para finalizar un pedido_.
    - Verifica si el _usuario está autenticado_ y si el _carrito no está vacío_.
    - Calcula el _total del pedido_ y muestra los productos en el carrito.
    - Incluye _campos_ para ingresar la _dirección de envío_, _número de tarjeta_, _CVV_ y _fecha de expiración_.
    - Incluye _control de errores_, si hay errores en los datos ingresados, los muestra junto a los campos correspondientes.
-- `procesarPedido`: 
+##### `procesarPedido`: 
    - _Procesa el pedido_ del usuario.
    - _Valida los datos_ de envío y pago, _actualiza el stock de los productos_ y _guarda el pedido en la base de datos_.
-- `buscarProductos`:
+##### `buscarProductos`:
    - Devuelve una _lista de productos_ en formato JSON que coinciden con el _término de búsqueda_.
-- `generarPaginaResultados`:
+##### `generarPaginaResultados`:
    - Genera y envía una _página con los resultados de búsqueda_ de productos.
 
 3. Funciones auxiliares:
-- `error`: 
+##### `error`: 
    - Genera y envía una _página de error_ con un _mensaje personalizado_ que recibe por parámetros.
    - Incluye opciones para volver a la página principal o iniciar sesión.
-- `productoNoEncontrado`:
+##### `productoNoEncontrado`:
    - Genera una página de error personalizada cuando _no se encuentra un producto específico al hacer una búsqueda_.
    - Envía una página HTML con un mensaje indicando que no se encontraron productos que coincidan con la búsqueda cuando un producto solicitado por ID no 
      existe en la base de datos.
-- `verificarRoot`:
+##### `verificarRoot`:
    - Verifica si el usuario autenticado es el _Administrador_ (root).
    - Devuelve true si el usuario es root, de lo contrario, devuelve false.
 
