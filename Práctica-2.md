@@ -682,7 +682,10 @@ Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_panel_administracion.png?raw=true)
 
-
+Es la página principal de administración. Desde ella se puede navegar a las diferentes opciones que tiene el _root_ mediante los botones:
+- **Pedidos pendientes** --> `/admin/pedidos`.
+- **Añadir nuevo producto** --> `/admin/nuevo-producto`.
+- **Modificar productos** --> `/admin/modificar-productos`.
 
 #### Página Pedidos Pendientes 
 
@@ -707,7 +710,7 @@ Todas las páginas tienen la opción de `cerrar sesión` como **Administrador** 
 
 
 
-### Posibles Flujos según las acciones tomadas
+### Posibles Flujos según las Acciones Elegidas
 Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
 
 ##### Usuario normal (no es Administrador)
