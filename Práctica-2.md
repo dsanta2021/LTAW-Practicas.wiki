@@ -434,7 +434,8 @@ Las **cookies** se utilizan para:
 #### Funciones externas (`script.js`)
 Como se ha mencionado, implementa la lógica del **buscador** con _autocompletado_ utilizando **peticiones AJAX** para interactuar con el servidor. Las funcióones encargada son:
 
-`buscarProductos`: Antes de realizar una _nueva búsqueda_, la función **limpia las sugerencias previas** para evitar duplicados. A continuación, **valida** el _término de búsqueda_: si este tiene **menos de tres caracteres**, **no se realiza la búsqueda** y se ocultan las sugerencias para mantener una interfaz limpia. Si el **término es válido**, se realiza una **petición AJAX** utilizando `fetch`, enviando una solicitud `GET` al _endpoint_ `/buscar-autocompletado` con el término como parámetro. Al procesar la respuesta, si esta es exitosa (`response.ok`), se convierte a formato **_JSON_** y se verifica si existen productos. En caso de haber resultados, se **generan** dinámicamente elementos `<div>` para cada producto y se añaden al contenedor de sugerencias; si no hay productos disponibles, se ocultan las sugerencias.
+##### `buscarProductos`
+Antes de realizar una _nueva búsqueda_, la función **limpia las sugerencias previas** para evitar duplicados. A continuación, **valida** el _término de búsqueda_: si este tiene **menos de tres caracteres**, **no se realiza la búsqueda** y se ocultan las sugerencias para mantener una interfaz limpia. Si el **término es válido**, se realiza una **petición AJAX** utilizando `fetch`, enviando una solicitud `GET` al _endpoint_ `/buscar-autocompletado` con el término como parámetro. Al procesar la respuesta, si esta es exitosa (`response.ok`), se convierte a formato **_JSON_** y se verifica si existen productos. En caso de haber resultados, se **generan** dinámicamente elementos `<div>` para cada producto y se añaden al contenedor de sugerencias; si no hay productos disponibles, se ocultan las sugerencias.
 
 ```javascript
 const buscarProductos = async (termino) => {
@@ -469,7 +470,8 @@ const buscarProductos = async (termino) => {
 };
 ```
 
-`realizarBusqueda`: Realiza una **búsqueda** en tiempo real (_autocompletado_) desde que se introduce un **tercer carácter** (_especificaciones_) mientras el usuario escribe en el campo de búsqueda. El **flujo de ejecución** de la función de búsqueda comienza obteniendo el _valor_ introducido en el _campo de entrada_, **eliminando** cualquier _espacio en blanco_ tanto al inicio como al final del texto. A continuación, **se valida** el término de búsqueda: si el término tiene **menos de tres caracteres**, no se procede a realizar la búsqueda para garantizar resultados relevantes y evitar consultas innecesarias (_especificaciones_). En caso de que el **término sea válido**, el usuario es redirigido al _endpoint_ `/buscar`, pasando el término de búsqueda como **parámetro en la URL**.
+##### `realizarBusqueda`
+Realiza una **búsqueda** en tiempo real (_autocompletado_) desde que se introduce un **tercer carácter** (_especificaciones_) mientras el usuario escribe en el campo de búsqueda. El **flujo de ejecución** de la función de búsqueda comienza obteniendo el _valor_ introducido en el _campo de entrada_, **eliminando** cualquier _espacio en blanco_ tanto al inicio como al final del texto. A continuación, **se valida** el término de búsqueda: si el término tiene **menos de tres caracteres**, no se procede a realizar la búsqueda para garantizar resultados relevantes y evitar consultas innecesarias (_especificaciones_). En caso de que el **término sea válido**, el usuario es redirigido al _endpoint_ `/buscar`, pasando el término de búsqueda como **parámetro en la URL**.
 
 ```javascript
 const realizarBusqueda = () => {
