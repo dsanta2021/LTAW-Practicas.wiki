@@ -3,7 +3,7 @@
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/LTAW_p2.jpg?raw=true)
 
 # Índice
-* Especificaciones -> [Enunciado](https://github.com/myTeachingURJC/2024-2025-LTAW/wiki/L5:-Practica-2_1#práctica-2-especificaciones)
+* [Especificaciones](https://github.com/myTeachingURJC/2024-2025-LTAW/wiki/L5:-Practica-2_1#práctica-2-especificaciones)
 
 * [Manual de Usuario](#Manual-de-Usuario)
   * [Requerimientos](#Requerimientos)
