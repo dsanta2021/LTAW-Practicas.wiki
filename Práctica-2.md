@@ -484,11 +484,11 @@ const realizarBusqueda = () => {
 
 **Relación con las funciones del servidor**
 
-`buscarProductos`(_servidor_):
+`buscarProductos`([_servidor_](#buscarproductos)):
    - _Endpoint_: `/buscar-autocompletado`.
    - Recibe el **término de búsqueda** y devuelve una **lista de productos** que coinciden con el término.
 
-`generarPaginaResultados`:
+`generarPaginaResultados`([_servidor_](#generarpaginaresultados)):
    - _Endpoint_: /buscar.
    - Genera una **página HTML con los resultados de búsqueda** completos.
 
@@ -530,14 +530,14 @@ Con estas partes de las páginas se pueden realizar varias **acciones**:
 
 1. **Buscar productos**:
 
-Escribir en el campo de **búsqueda** activa el _autocompletado_, mostrando sugerencias en _tiempo real_.
+Escribir en el campo de [**búsqueda**](#funciones-externas-scriptjs) activa el _autocompletado_, mostrando sugerencias en _tiempo real_.
 Presionar `Enter` o hacer clic en el _botón de búsqueda_ redirige a la página de resultados. Además, se puede acceder a la página de un producto específico si se selecciona desde la lista que sale al realizar la búsqueda.
 
 2. **Navegar a otras páginas**:
 
-   - _Ofertas_: Muestra productos en oferta.
-   - _Novedades_: Muestra los productos más recientes.
-   - _Carrito_: Muestra el contenido del carrito de compras.
+   - _Ofertas_: Muestra los productos en `Oferta`.
+   - _Novedades_: Muestra los _productos más recientes_.
+   - _Carrito_: Muestra el contenido del _carrito de compra_.
    - Personalización según el usuario (_Login/Logout_):
       - Si el usuario **está autenticado** se muestra su **nombre** en la barra superior y aparece la opción `Log-Out` en lugar de `Log-In`.
       - Si **no** se está **autenticado**, se muestra la opción `Log-In`.
@@ -546,7 +546,7 @@ Presionar `Enter` o hacer clic en el _botón de búsqueda_ redirige a la página
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_principal_tienda.png?raw=true)
 
-La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función `generarPaginaPrincipal`. Está formada por las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas) y además:
+La **página principal** se genera **dinámicamente** en el _servidor_ utilizando la función [`generarPaginaPrincipal`](#generarpaginaprincipal). Está formada por las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas) y además:
 
 - _Lista de productos_ disponibles en la tienda.
 
@@ -556,7 +556,7 @@ Desde la **página principal**, los usuarios pueden realizar diferentes **accion
 
 2. **Ver detalles de un producto**:
 
-Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la _página de detalles_ del producto.
+Al hacer clic en la _imagen_ o en el botón `Ver más` de un **producto** se redirige a la [_página de detalles_](#páginas-de-productos) del producto.
 
 El **estilo** que define el diseño general de la página está en `styless.css`:
 
@@ -569,7 +569,7 @@ El **estilo** que define el diseño general de la página está en `styless.css`
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_producto_tienda.png?raw=true)
 
-La **página de un producto** se genera **dinámicamente** en el **servidor** utilizando la función `generarPaginaProducto`. Cada página de **producto** incluye:
+La **página de un producto** se genera **dinámicamente** en el **servidor** utilizando la función [`generarPaginaProducto`](#generarpaginaproducto). Cada página de **producto** incluye:
 
 - **Detalles del producto**: _Nombre_, _descripción_, _precio_, _botón de compra_  y _botón de inicio.
 - **Galería de imágenes** con distintas vistas del producto gracias a la galería de imágenes.
@@ -577,19 +577,19 @@ La **página de un producto** se genera **dinámicamente** en el **servidor** ut
 - **Interactividad** gracias a `script.js`.
 - **Responsive**. **Compatible** con otros **dispositivos**.
 
-Además, al igual que en la **página principal**, desde la **página de un producto** se pueden realizar diversas **acciones**:
+Además, al igual que en la [**página principal**](#página-principal), desde la **página de un producto** se pueden realizar diversas **acciones**:
 
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
 2. Agregar al carrito:
 
-Si el producto tiene **stock disponible**, el usuario puede hacer clic en el botón `Agregar al carrito` para añadirlo al **carrito**. En caso contrario, **sin stock**, el **botón** estará **deshabilitado**.
+Si el producto tiene **stock disponible**, el usuario puede hacer clic en el botón [`Agregar al carrito`](#agregaralcarrito) para añadirlo al **carrito**. En caso contrario, **sin stock**, el **botón** estará **deshabilitado**.
 
 #### Páginas de Ofertas y Novedades
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_ofertas_tienda.png?raw=true)
 
-Las **páginas filtradas**, muestran productos que cumplen con un criterio específico: productos en **Oferta** o productos que son **Nuevos**. Estas páginas permiten a los usuarios explorar categorías destacadas de la tienda de manera rápida y sencilla. Se generan **dinámicamente** en el **servidor** utilizando la función `generarPaginaFiltrada`. Tienen una **estructura** similar a la **página principal**, pero con un **contenido filtrado** según el criterio seleccionado.
+Las **páginas filtradas**, muestran productos que cumplen con un criterio específico: productos en **Oferta** o productos que son **Nuevos**. Estas páginas permiten a los usuarios explorar categorías destacadas de la tienda de manera rápida y sencilla. Se generan **dinámicamente** en el **servidor** utilizando la función [`generarPaginaFiltrada`](#generarpaginafiltrada). Tienen una **estructura** similar a la **página principal**, pero con un **contenido filtrado** según el criterio seleccionado.
 
 #### Páginas de error
 
@@ -598,12 +598,12 @@ Las **páginas filtradas**, muestran productos que cumplen con un criterio espec
 
 Las **páginas de error** se utilizan para informar al usuario cuando ocurre un **problema en la navegación** o en las **operaciones realizadas** en la tienda. Hay **dos tipos** principales de páginas de error:
 
-1. **Página de error genérica**: Generada **dinámicamente** por el por la función del **servidor** `error`. Se utiliza para mostrar **mensajes de error personalizados**, como el _error 404_ o problemas de acceso.
-2. **Página de producto no encontrado**: Generada **dinámicamente** por el por la función del **servidor** `productoNoEncontrado`. Se utiliza específicamente cuando un **producto solicitado** (por el **buscador**) **no existe** en la **base de datos**.
+1. **Página de error genérica**: Generada **dinámicamente** por el por la función del **servidor** [`error`](#error). Se utiliza para mostrar **mensajes de error personalizados**, como el _error 404_ o problemas de acceso.
+2. **Página de producto no encontrado**: Generada **dinámicamente** por el por la función del **servidor** [`productoNoEncontrado`](#productonoencontrado). Se utiliza específicamente cuando un **producto solicitado** (por el **buscador**) **no existe** en la **base de datos**.
 
 Ambas páginas comparten una **estructura similar**, con pequeñas diferencias en el contenido mostrado:
 
-- **Mensaje de error personalizado** con **imagen** y _opción_ para volver a la _página principal_.
+- **Mensaje de error personalizado** con **imagen** y _opción_ para volver a la [_página principal_](#página-principal).
 - **Estilos diferenciados** para destacar el error.
 
 #### Páginas de Login y Registro
@@ -611,7 +611,7 @@ Ambas páginas comparten una **estructura similar**, con pequeñas diferencias e
 | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_login.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_registro.png?raw=true) |
 |----------------------------------|----------------------------------|
 
-Las **páginas de Login y Registro** se generan **dinámicamente** en el **servidor** utilizando las _funciones_ `mostrarLogin` y `mostrarRegistro`. Dichas páginas permiten a los usuarios **autenticarse** en la tienda o **crear una nueva cuenta**. La estructura de ambas páginas son similares:
+Las **páginas de Login y Registro** se generan **dinámicamente** en el **servidor** utilizando las _funciones_ [`mostrarLogin`](#mostrarlogin) y [`mostrarRegistro`](#mostrarregistro). Dichas páginas permiten a los usuarios **autenticarse** en la tienda o **crear una nueva cuenta**. La **estructura** de ambas páginas son similares:
 
 1.  _Encabezado_:
 
@@ -641,13 +641,13 @@ Las acciones que se pueden realizar desde estas páginas son:
 
 1. Volver a la **página de inicio**.
 
-2. **Iniciar sesión** o **crear una cuenta**.
+2. **Iniciar sesión** manejado por la función [`handleLogin`](#handlelogin) o **crear una cuenta** según la función [`handleRegister`](#handleregister).
 
 #### Página del Carrito
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_carrito.png?raw=true)
 
-La **página del carrito** se genera **dinámicamente** en el **servidor** utilizando la _función_ `generarPaginaCarrito`. La **página del carrito** permite a los usuarios **ver los productos** que _han añadido_ al carrito, **modificar** las _cantidades_, **eliminar** _productos_ y **proceder** al _proceso de compra_. La página del **carrito** tiene las siguientes **secciones**:
+La **página del carrito** se genera **dinámicamente** en el **servidor** utilizando la _función_ [`generarPaginaCarrito`](#generarpaginacarrito). La **página del carrito** permite a los usuarios **ver los productos** que _han añadido_ al carrito, **modificar** las _cantidades_, **eliminar** _productos_ y **proceder** al _proceso de compra_. La página del **carrito** tiene las siguientes **secciones**:
 
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
@@ -657,23 +657,23 @@ La **página del carrito** se genera **dinámicamente** en el **servidor** utili
 
 - _Carrito vacío_: Si el carrito está _vacío_, se muestra un _mensaje_ indicando que _no hay productos_ en el carrito y un botón para volver a la tienda.
 
-- _Carrito con productos_: Si el carrito _tiene_ productos dentro, se muestra una _lista de productos_ añadidos al carrito, con detalles como: imagen del producto, nombre del producto, cantidad, precio unitario, subtotal (cantidad × precio), botones para modificar la cantidad o eliminar productos, precio total y un botón para proceder al pedido, `Realizar Pedido`.
+- _Carrito con productos_: Si el carrito _tiene_ productos dentro, se muestra una _lista de productos_ añadidos al carrito, con detalles como: imagen del producto, nombre del producto, cantidad, precio unitario, subtotal (cantidad × precio), botones para modificar la cantidad o eliminar productos, precio total y un botón para proceder al pedido, [`Realizar Pedido`](#mostrarformulariopedido).
 
 Desde la página del carrito, los usuarios pueden realizar las siguientes acciones:
 
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
-2. Modificar la cantidad de un producto: _Aumentar_ o _disminuir_ la **cantidad** de un producto en el carrito. Si la _**cantidad** llega a 0_, el producto se **elimina automáticamente**.
+2. [**Modificar la cantidad**](#modificarcarrito) de un producto: _Aumentar_ o _disminuir_ la **cantidad** de un producto en el carrito. Si la _**cantidad** llega a 0_, el producto se **elimina automáticamente**.
 
-3. Eliminar un producto.
+3. [**Eliminar**](#modificarcarrito) un producto.
 
-4. Proceder al pedido: Hacer _clic_ en el botón `Realizar Pedido` para ir al _formulario de pedido_.
+4. Proceder al pedido: Hacer _clic_ en el botón [`Realizar Pedido`](#mostrarformulariopedido) para ir al [_formulario de pedido_](#página-de-finalizar-pedido-y-confirmación-de-compra).
 
 #### Página de Finalizar Pedido y Confirmación de Compra
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_finalizar_pedido.png?raw=true)
 
-Las páginas se generan **dinámicamente** en el **servidor** utilizando las _funciones_ `mostrarFormularioPedido` y `procesarPedido`. La **página de finalizar pedido** permite a los usuarios **completar** su **compra** proporcionando _información de envío y pago_. Esta formada por:
+Las páginas se generan **dinámicamente** en el **servidor** utilizando las _funciones_ [`mostrarFormularioPedido`](#mostrarformulariopedido) y [`procesarPedido`](#procesarpedido). La **página de finalizar pedido** permite a los usuarios **completar** su **compra** proporcionando _información de envío y pago_. Esta formada por:
 
 1. El **encabezado**, que son las partes de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
@@ -698,8 +698,7 @@ En esta página se pueden realizar diferentes acciones:
 1. Las propias de las [secciones comunes](#secciones-comunes-en-la-mayoría-de-las-páginas).
 
 2. Realizar el pedido (_Completar el formulario de pedido_): Introducir la _dirección de envío_, _número_, _CVV_ y _fecha de expiración_ de la _tarjeta_.
-Una vez rellenos los campos, hacer _clic_ en `Confirmar Pedido` para procesar el pedido.
-
+Una vez rellenos los **campos**, hacer _clic_ en [`Confirmar Pedido`](#procesarpedido) para **procesar** el pedido.
 
 Una vez que el pedido se **procesa correctamente**, se muestra una **página de confirmación** de compra que informa al usuario que su _pedido ha sido realizado con éxito_.
 
