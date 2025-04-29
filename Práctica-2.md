@@ -387,10 +387,10 @@ Las **cookies** se utilizan para:
 
 3. Funciones auxiliares:
 - `error`: 
-   - Genera y envía una página de error con un mensaje personalizado.
+   - Genera y envía una _página de error_ con un _mensaje personalizado_ que recibe por parámetros.
    - Incluye opciones para volver a la página principal o iniciar sesión.
 - `productoNoEncontrado`:
-   - Genera una página de error personalizada cuando no se encuentra un producto específico.
+   - Genera una página de error personalizada cuando _no se encuentra un producto específico al hacer una búsqueda_.
    - Envía una página HTML con un mensaje indicando que no se encontraron productos que coincidan con la búsqueda cuando un producto solicitado por ID no 
      existe en la base de datos.
 - `verificarRoot`:
@@ -555,86 +555,43 @@ Si el producto tiene **stock disponible**, el usuario puede hacer clic en el bot
 
 Las **páginas filtradas**, muestran productos que cumplen con un criterio específico: productos en **Oferta** o productos que son **Nuevos**. Estas páginas permiten a los usuarios explorar categorías destacadas de la tienda de manera rápida y sencilla. Se generan **dinámicamente** en el **servidor** utilizando la función `generarPaginaFiltrada`. Tienen una **estructura** similar a la **página principal**, pero con un **contenido filtrado** según el criterio seleccionado.
 
-#### Páginas de error (error.html y producto_no_encontrado.html)
+#### Páginas de error
 
-| ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_error.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/pagina_producto_no_encontrado.png?raw=true) |
+| ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/producto_error.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/producto_no_encontrado.png?raw=true) |
 |----------------------------------|----------------------------------|
 
-- **Mensaje de error** con **imagen** y _opción_ para volver a la _página principal_.
+Las **páginas de error** se utilizan para informar al usuario cuando ocurre un **problema en la navegación** o en las **operaciones realizadas** en la tienda. Hay **dos tipos** principales de páginas de error:
+
+1. **Página de error genérica**: Generada **dinámicamente** por el por la función del **servidor** `error`. Se utiliza para mostrar **mensajes de error personalizados**, como el _error 404_ o problemas de acceso.
+2. **Página de producto no encontrado**: Generada **dinámicamente** por el por la función del **servidor** `productoNoEncontrado`. Se utiliza específicamente cuando un **producto solicitado** (por el **buscador**) **no existe** en la **base de datos**.
+
+Ambas páginas comparten una **estructura similar**, con pequeñas diferencias en el contenido mostrado:
+
+- **Mensaje de error personalizado** con **imagen** y _opción_ para volver a la _página principal_.
 - **Estilos diferenciados** para destacar el error.
-- **Interactividad** gracias a `script.js`.
-- **Responsive**. **Compatible** con otros tamaños de **pantallas**.
 
-#### script.js
-El archivo `script.js` proporciona **interactividad** a la tienda **_FrikiShop_**, gestionando eventos en la interfaz y mejorando la experiencia del usuario mediante las siguientes **funciones**:
+#### Páginas de Login y Registro
 
-- Redirección desde el logo y botón de inicio**  
-Cuando el usuario hace clic en el logo o en el botón de inicio, la página se redirige a la página principal (`index.html`).  
-```js
-document.querySelector(".logo").addEventListener("click", () => window.location.href = "/");
-document.querySelector(".acciones a[href='#']").addEventListener("click", () => window.location.href = "/");
-```
-- Se capturan los **clics** en el _logo_, _nombre_ y en el _botón de inicio_.
-- Se usa `window.location.href` para redirigir al usuario a la página principal.
+| ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_login.png?raw=true) | ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_registro.png?raw=true) |
+|----------------------------------|----------------------------------|
 
-- **Funcionalidad del buscador**:
-El buscador permite a los usuarios ingresar un término de **búsqueda** y ser redirigidos a `index.html` con el término como parámetro en la URL.  
-```js
-const searchInput = document.querySelector(".buscador input");
-const searchButton = document.querySelector(".buscador button");
 
-const realizarBusqueda = () => {
-    const searchTerm = searchInput.value.trim().toLowerCase();
-    if (searchTerm) {
-        window.location.href = `index.html?search=${encodeURIComponent(searchTerm)}`;
-    }
-};
 
-searchButton.addEventListener("click", realizarBusqueda);
-searchInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        realizarBusqueda();
-    }
-});
-```
-- Se **capturan** el _campo_ de entrada del buscador (`input`) y el _botón de búsqueda_.
-- `realizarBusqueda()` obtiene el texto ingresado, lo _convierte a minúsculas_ y _redirige_ a `index.html` con el término como parámetro en la **URL**(`?search=termino`).
-- Se activa con **dos** eventos:
-  - **Clic** en el **botón** de búsqueda.
-  - **Presionar** "Enter" en el campo de búsqueda.
+#### Página del Carrito
 
-Cuando la página carga, si hay un parámetro de búsqueda en la **URL**, se **filtran** los productos mostrados.  
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_carrito.png?raw=true)
 
-```js
-const params = new URLSearchParams(window.location.search);
-const searchTerm = params.get("search");
 
-if (searchTerm) {
-    const productos = document.querySelectorAll(".producto");
-    let found = false;
+#### Página de Finalizar Pedido y Confirmación de Compra
 
-    productos.forEach(producto => {
-        const nombre = producto.querySelector("h2").textContent.toLowerCase();
-        if (nombre.includes(searchTerm)) {
-            producto.style.display = "block";
-            found = true;
-        } else {
-            producto.style.display = "none";
-        }
-    });
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_finalizar_pedido.png?raw=true)
 
-    if (!found) {
-        window.location.href = "producto_no_encontrado.html";
-    }
-}
-```
-- Se extrae el **parámetro** `search` de la **URL** usando `URLSearchParams`.
-- Se recorren todos los **productos** (`.producto`) para verificar si el nombre coincide con la búsqueda.
-- Si el producto coincide, se _muestra_ (`display: block`); si no, se _oculta_ (`display: none`).
-- Si **no se encuentra** ningún producto, el usuario es redirigido a `producto_no_encontrado.html`.
-- Un **ejemplo** sería escribir `funko`. De está forma se **mostrarían** los tres productos que son Funko Pop!, como se ve en la siguiente imagen.
 
-![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P1/wiki/ejemplo_busqueda.png?raw=true)
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_pedido_realizado.png?raw=true)
+
+### Páginas de Administrador
+
+#### Página de 
 
 #### Flujo del servidor
 Según si se ha _iniciado sesión_ o no con la cuenta del **Administrador**, se da un **flujo de ejecución** u otro:
