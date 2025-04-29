@@ -702,11 +702,26 @@ Esta página enseña una **tabla de pedidos pendientes**. Esta lista de pedidos 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_a%C3%B1adir_producto.png?raw=true)
 
-
+Esta página está formada por un **formulario** que, al completar con los **campos** correctos y enviarlo se introducen en la **base de datos**, creando un **nuevo producto** que se mostrará en la **página principal** de la **_FrikiShop_**. Los campos requeridos son:
+- Nombre.
+- Mini descripción.
+- Oferta (_Sí/No_).
+- Novedad (_Sí/No_).
+- Descripción.
+- Tamaño (_opcional_).
+- Precio.
+- Stock.
+- Imágenes (_pueden subirse múltiples_).
 
 #### Página para Modificar Productos
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P2/wiki/pagina_root_modificar_productos.png?raw=true)
+
+Desde esta página se pueden **observar** todos los **productos** que hay en la **base de datos**, **modificar** cualquiera de los productos existentes o **eliminar** algún producto. 
+
+- Para su **eliminación** solo es necesario **pulsar** en el _icono_ ❌ y **confirmar** que se quiere eliminar el producto en cuestión.
+
+- Para **editar** cualquier producto, hay que **hacer clic** en el _icono_ ✏️. De esta forma se redirigirá a la página donde está el formulario para [editar un producto](#página-para-editar-un-producto) (`/admin/editar-producto/:id`).
 
 
 #### Página para Editar un Producto
