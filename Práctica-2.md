@@ -261,37 +261,64 @@ El **servidor HTTP** está implementado utilizando el **módulo** `http` de **No
 Las solicitudes se enrutan utilizando un `switch` que evalúa la **_URL_** y el método _**HTTP**_.
 Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la _ruta_.
 
-1. **Rutas públicas** (usuarios no autenticados o clientes):
-- `/` o `/index.html` (`GET`): Sirve la **página principal** de la tienda con una lista de productos disponibles. 
-- `/producto/:id` (`GET`): Muestra la **página de detalles de un producto** específico identificado por su **`id`**.
-- `/ofertas` (`GET`): Muestra una página con los **productos** que tienen están en **"Oferta"**.
-- `/novedades` (`GET`): Muestra una página con los **productos** que tienen la etiqueta **"Novedad"**.
-- `/login`:
+#### 1. **Rutas públicas** (usuarios no autenticados o clientes):
+##### `/` o `/index.html` (`GET`): 
+Sirve la **página principal** de la tienda con una lista de productos disponibles. 
+
+##### `/producto/:id` (`GET`): 
+Muestra la **página de detalles de un producto** específico identificado por su **`id`**.
+
+##### `/ofertas` (`GET`): 
+Muestra una página con los **productos** que tienen están en **"Oferta"**.
+
+##### `/novedades` (`GET`): Muestra una página con los **productos** que tienen la etiqueta **"Novedad"**.
+
+##### `/login`:
    - `GET`: **Muestra el formulario** de _inicio de sesión_.
    - `POST`: **Procesa el inicio de sesión** del usuario.
-- `/register`:
+
+##### `/register`:
    - GET: **Muestra el formulario** de _registro_.
    - POST: **Procesa el registro** de un nuevo usuario.
-- `/logout` (`GET`): **Cierra la sesión** del usuario.
-- `/carrito` (`GET`): Muestra la **página del carrito** de compras del usuario.
-- `/modificar-carrito/:idProducto/:accion` (`POST`): **Modifica el carrito** del usuario **según la acción** (_aumentar_, _disminuir_, _eliminar_) 
-   para el producto con el **`idProducto`**.
-- `/agregar/:idProducto` (`POST`): **Añade un producto al carrito** del usuario.
-- `/finalizar-pedido`:
+
+##### `/logout` (`GET`): 
+**Cierra la sesión** del usuario.
+
+##### `/carrito` (`GET`): 
+Muestra la **página del carrito** de compras del usuario.
+
+##### `/modificar-carrito/:idProducto/:accion` (`POST`): 
+**Modifica el carrito** del usuario **según la acción** (_aumentar_, _disminuir_, _eliminar_) para el producto con el **`idProducto`**.
+
+##### `/agregar/:idProducto` (`POST`): **Añade un producto al carrito** del usuario.
+
+##### `/finalizar-pedido`:
    - `GET`: Muestra el **formulario para finalizar el pedido**.
    - `POST`: **Procesa el pedido** del usuario.
-- `/buscar-autocompletado` (`GET`): Devuelve una **lista de productos** que coinciden con el **término de búsqueda** para autocompletado.
-- `/buscar` (`GET`): Muestra una **página con los resultados de búsqueda** de productos que _coinciden con el término ingresado_.
 
-2. **Rutas de administración** (solo para el _usuario root_)
-- `/admin` (`GET`): Muestra el **panel de administración** con opciones para _gestionar_ productos y pedidos.
-- `/admin/pedidos` (`GET`): Muestra una **lista de pedidos pendientes**.
-- `/admin/nuevo-producto`:
+##### `/buscar-autocompletado` (`GET`): 
+Devuelve una **lista de productos** que coinciden con el **término de búsqueda** para autocompletado.
+
+##### `/buscar` (`GET`): Muestra una **página con los resultados de búsqueda** de productos que _coinciden con el término ingresado_.
+
+#### 2. **Rutas de administración** (solo para el _usuario root_)
+##### `/admin` (`GET`): 
+Muestra el **panel de administración** con opciones para _gestionar_ productos y pedidos.
+
+##### `/admin/pedidos` (`GET`): 
+Muestra una **lista de pedidos pendientes**.
+
+##### `/admin/nuevo-producto`:
    - `GET`: **Muestra el formulario** para _añadir un nuevo producto_.
    - `POST`: **Procesa el formulario** para _añadir un nuevo producto_.
-- `/admin/modificar-productos` (`GET`): Muestra una **lista de productos** con opciones para **editarlos** o **eliminarlos**.
-- `/admin/eliminar-producto/:id` (`POST`): **Elimina un producto** identificado por su `id`.
-- `/admin/editar-producto/:id`:
+
+##### `/admin/modificar-productos` (`GET`): 
+Muestra una **lista de productos** con opciones para **editarlos** o **eliminarlos**.
+
+##### `/admin/eliminar-producto/:id` (`POST`): 
+**Elimina un producto** identificado por su `id`.
+
+##### `/admin/editar-producto/:id`:
    - `GET`: **Muestra el formulario** para _editar un producto_ específico.
    - `POST`: **Procesa los cambios realizados** en el producto.
 
@@ -304,7 +331,7 @@ Las **cookies** se utilizan para:
 **Parseo de cookies**: La función `parseCookies` extrae las **cookies** de la **cabecera de la solicitud** y las convierte en un **objeto clave-valor**.
 
 #### Funciones
-**1. Funciones de administración:**
+#### **1. Funciones de administración:**
 ##### `mostrarPaginaRoot`: 
    - Genera y renderiza la _página principal_ del _panel de administración_.
    - Incluye _botones_ para acceder a la _lista de pedidos_, _añadir productos_ y _modificar productos_.
@@ -332,7 +359,7 @@ Las **cookies** se utilizan para:
    - _Elimina un producto_ identificado por su `id` de la _base de datos JSON_.
    - Devuelve una _respuesta_ indicando el éxito o el fallo de la operación.
 
-2. Funciones de usuario:
+#### 2. Funciones de usuario:
 ##### `generarPaginaPrincipal`: 
    - Lee los datos de los productos desde el archivo JSON.
    - Genera y envía la _página principal_ de la _tienda_, iterando sobre los productos para generar un bloque **HTML** para cada uno.
@@ -394,7 +421,7 @@ Las **cookies** se utilizan para:
 ##### `generarPaginaResultados`:
    - Genera y envía una _página con los resultados de búsqueda_ de productos.
 
-3. Funciones auxiliares:
+#### 3. Funciones auxiliares:
 ##### `error`: 
    - Genera y envía una _página de error_ con un _mensaje personalizado_ que recibe por parámetros.
    - Incluye opciones para volver a la página principal o iniciar sesión.
