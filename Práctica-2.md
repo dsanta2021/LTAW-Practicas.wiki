@@ -12,12 +12,19 @@
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
+
   * [Servidor Web](#servidor-web)
       * [Módulos](#importación-de-módulos)
       * [Tipos MIME](#mapeo-de-tipos-mime)
       * [Servidor HTTP](#creación-del-servidor)
+      * [Cookies](#cookies)
+      * [Funciones](#funciones)
+      * [script.js](#funciones-externas-scriptjs)
+      * [Inicio del servidor](#iniciar-el-servidor)
 
   * [Front-end](#front-end)
+      * [Páginas de Usuario](#páginas-de-usuario)
+      * [Páginas de Administrador](#páginas-de-administrador)
 
 * [Mejoras](#mejoras)
 * [Licencia](#Licencia)
@@ -253,8 +260,8 @@ El **servidor HTTP** está implementado utilizando el **módulo** `http` de **No
 
 - Manejo de solicitudes:
 
-Las solicitudes se enrutan utilizando un switch que evalúa la URL y el método HTTP.
-Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la ruta.
+Las solicitudes se enrutan utilizando un `switch` que evalúa la **_URL_** y el método _**HTTP**_.
+Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCambiosProducto`) se llaman según la _ruta_.
 
 1. **Rutas públicas** (usuarios no autenticados o clientes):
 - `/` o `/index.html` (`GET`): Sirve la **página principal** de la tienda con una lista de productos disponibles. 
@@ -265,7 +272,7 @@ Las funciones específicas (como `mostrarFormularioNuevoProducto` o `guardarCamb
    - `GET`: **Muestra el formulario** de _inicio de sesión_.
    - `POST`: **Procesa el inicio de sesión** del usuario.
 - `/register`:
-   - GET:** Muestra el formulario** de _registro_.
+   - GET: **Muestra el formulario** de _registro_.
    - POST: **Procesa el registro** de un nuevo usuario.
 - `/logout` (`GET`): **Cierra la sesión** del usuario.
 - `/carrito` (`GET`): Muestra la **página del carrito** de compras del usuario.
