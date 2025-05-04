@@ -208,15 +208,55 @@ El **frontend** está construido con:
 
 ### Interfaz del Chat
 
+#### Menú Superior
+
+#### Barra Lateral
+
+#### Área Principal del Chat
+
+#### Estilos Visuales
+
 ###  Flujo de uso
+
+- **Inicio**:
+   - El usuario accede a la página principal e ingresa su nombre de usuario.
+   - Si el nombre ya está registrado, se muestra un mensaje de error.
+
+- **Conexión al Chat**:
+   - El usuario es redirigido a la página del chat.
+   - Se conecta automáticamente al chat general.
+
+- **Interacción**:
+   - El usuario puede enviar mensajes en el chat general o iniciar chats privados.
+   - Los mensajes se muestran en tiempo real, y los usuarios reciben notificaciones de nuevos mensajes.
+
+- **Cambio de Sala**:
+   - Al hacer clic en una sala de la barra lateral, se cargan los mensajes de esa sala.
+   - Los mensajes no leídos se marcan como leídos al entrar en la sala.
+
+- **Cierre de Sesión**:
+   - El usuario puede cerrar sesión haciendo clic en el botón correspondiente.
+   - Es redirigido a la página principal.
 
 ### Funcionamiento del Servidor
 
+#### Configuración del Servidor
+
+#### Rutas _HTTP_
+
+#### Gestión de _WebSocket_
+
+#### Persistencia de Datos
+
 ### Funcionamiento del Cliente
 
-### Tipos de Mensajes
+#### Conexión al Servidor
 
-### 
+#### Gestión de Mensajes
+
+#### Eventos de _WebSocket_
+
+#### Interactividad
 
 ---
 ## Mejoras
