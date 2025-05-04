@@ -9,8 +9,8 @@
   * [Requisitos](#Requisitos)
   * [¿Cómo hacer funcionar el proyecto?](#cómo-hacer-funcionar-el-proyecto)
   * [Acceso al Chat](#acceso-al-chat)
-  * [Uso del chat](#)
-  * [Cierre del servidor](#)
+  * [Uso del chat](#uso-del-chat)
+  * [Cierre del servidor](#cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
 
@@ -99,6 +99,30 @@ Una vez lanzado el **servidor** (por cualquiera de las **tres** [_formas_](#cóm
 Esto abrirá la **página de inicio** de _**GalactiChat**_.
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/pag_principal.png?raw=true)
+
+### Uso del chat
+En resumen, con esta aplicación se puede hacer:
+
+#### Inicio de sesión
+- Al abrir la **página principal**, se te pedirá que introduzcas un **nombre de usuario**. Este nombre se usará para **identificarte** en los dieferentes **chats**.
+
+#### Chat general
+- Una vez introducido el nombre de usuario, accederás automáticamente al **chat general**, donde podrás **enviar mensajes** de texto visibles para todos los **usuarios conectados**.
+
+#### Chats individuales
+- También tendrás acceso a **chats privados** con cada uno de los **usuarios conectados** en ese momento.
+
+#### Mensajería en tiempo real
+- Todos los **mensajes** se envían y reciben en **tiempo real** gracias a la tecnología **`WebSocket`** (_`Socket.IO`_).
+
+### Cierre del servidor
+- Para **detener el servidor**, sigue estas instrucciones **según el método** que hayas **utilizado**:
+
+- **Terminal**: presiona `Ctrl + C`.
+
+- **Visual Studio Code**: haz clic sobre el **botón de stop** (■) en la terminal integrada.
+
+   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/cierre_conexion_vsc.png?raw=true)
 
 ---
 ## Documentación Técnica
