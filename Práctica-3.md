@@ -7,8 +7,8 @@
 
 * [Manual de Usuario](#Manual-de-Usuario)
   * [Requisitos](#Requisitos)
-  * [¿Cómo hacer funcionar el proyecto?](#)
-  * [Acceso desde el navegador](#)
+  * [¿Cómo hacer funcionar el proyecto?](#cómo-hacer-funcionar-el-proyecto)
+  * [Acceso al Chat](#acceso-al-chat)
   * [Uso del chat](#)
   * [Cierre del servidor](#)
 
@@ -23,18 +23,83 @@
 ### Requisitos
 Para poder ejecutar _**GalactiChat**_ correctamente, es necesario cumplir con los siguientes **requisitos**:
 
-- Tener instalado _`Node.js`_. Este proyecto se ha desarrollado usando la **versión** _`v22.14.0`_. Para verificar la versión, se ejecuta en la terminal: ```node -v```
+- Tener instalado [_`Node.js`_](https://nodejs.org/es/download). Este proyecto se ha desarrollado usando la **versión** _`v22.14.0`_. Para verificar la versión, se ejecuta en la terminal: ```node -v```
 
-- Tener instalado algún **editor de código**, como _**Visual Studio Code**_.
+- Tener instalado algún **editor de código**, como [_**Visual Studio Code**_](https://code.visualstudio.com/download).
 
 - Acceder a los **ficheros** del proyecto. Se puede hacer de dos formas:
 
-   1. **Descargando** la carpeta [_`Public`_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P3/public) dentro de la carpeta **`P3`**, que 
-   contiene todos los archivos necesarios y, además, el fichero [**`server.js`**](https://github.com/dsanta2021/LTAW- 
-   Practicas/blob/main/P3/public/server.js).
+   1. **Descargando** la carpeta [_`public`_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P3/public) dentro de la carpeta **`P3`**, que 
+   contiene todos los archivos necesarios.
 
    2. **Clonando** el [_repositorio_](https://github.com/dsanta2021/LTAW-Practicas). Dentro del mismo, se trabaja con los archivos dentro de la carpeta 
    **P3**.
+
+### ¿Cómo hacer funcionar el proyecto?
+Hay **tres formas** principales de ejecutar _**GalactiChat**_:
+
+#### 1. Desde la línea de comandos (usando `node`)
+
+1. Abre una **terminal** y accede a la carpeta _**public**_ dentro de la _carpeta_ **P3**.
+
+> [!WARNING]  
+> Si es la **primera** vez **arrancando** el proyecto es **necesario instalar** todas las **dependencias**. Una forma de instalar estas **dependencias** 
+es como se menciona en el siguiente apartado: [Arrancar el proyecto mediante `npm`](#2-desde-la-línea-de-comandos-usando-npm)
+
+2. Ejecuta el siguiente comando:
+
+   ```
+   node server.js
+   ```
+
+Si todo va bien, verás en la **terminal** un mensaje indicando que el **servidor** está _corriendo_ en el **_puerto_** `8082`.
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/terminal_node.png?raw=true)
+
+#### 2. Desde la línea de comandos (usando `npm`)
+1. Asegúrate de estar dentro de la _carpeta_ **P3**.
+
+2. Ejecutar:
+
+   2.1. Si es la **primera vez corriendo el proyecto** es necesario **instalar** las **dependencias** mediante:
+   ```
+   npm install
+   ```
+
+   2.2. Con las **dependencias instaladas**, tras haberlas instalado ejecutando el paso anterior o si mediante otro método, para correr el proyecto hay 
+   que usar el siguiente **comando**:
+   ```
+   npm start
+   ```
+
+   Esto **ejecutará automáticamente** `server.js` gracias al _script_ definido en el archivo `package.json`.
+
+   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/terminal_npm.png?raw=true)
+
+#### 3. Desde Visual Studio Code
+1. Abre **_Visual Studio Code_** y accede a la _carpeta_ **public** dentro de la carpeta **P3**.
+
+2. Abre el archivo `server.js`.
+
+3. Haz clic en el **botón** `Run and Debug`.
+ 
+   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/boton_run_vsc.png?raw=true)
+   
+   Esto abrirá la terminal integrada de **VS Code** y **lanzará el servidor**.
+
+   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/ejecucion_vsc.png?raw=true)
+
+### Acceso al Chat
+Una vez lanzado el **servidor** (por cualquiera de las **tres** [_formas_](#cómo-hacer-funcionar-el-proyecto)), puedes acceder a la página principal de _**GalactiChat**_ de las siguientes maneras:
+
+1. **Pinchando** directamente sobre la _**URL**_ que aparece en la terminal.
+
+2. **Escribiendo** manualmente la **dirección** en tu _navegador_: `http://localhost:8082/`
+
+Esto abrirá la **página de inicio** de _**GalactiChat**_.
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/pag_principal.png?raw=true)
+
 ---
 ## Documentación Técnica
 
