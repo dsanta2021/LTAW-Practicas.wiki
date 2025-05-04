@@ -127,6 +127,33 @@ En resumen, con esta aplicación se puede hacer:
 ---
 ## Documentación Técnica
 
+### Tecnologías utilizadas
+El proyecto **_GalactiChat_** utiliza un conjunto de tecnologías tanto en el **backend** como en el **frontend** para proporcionar un sistema de mensajería en tiempo real.
+
+#### Backend
+El **backend** se desarrolla en `Node.js` y emplea las siguientes **librerías**:
+
+- **express**: Para gestionar las _rutas HTTP_ y servir _archivos estáticos_.
+
+- **http**: Para crear el servidor web.
+
+- **socket.io**: Para la _comunicación_ bidireccional en tiempo real entre _cliente_ y _servidor_.
+
+- **path**: Para manipular _rutas_ del sistema de archivos.
+
+- **colors**: Para mejorar la _legibilidad_ de los mensajes en consola.
+
+- **fs**: Para gestionar _archivos_, como _lectura_ y _escritura_ de datos.
+
+#### Frontend
+El **frontend** está construido con:
+
+- **HTML**: _Estructura_ de la interfaz.
+
+- **CSS**: _Estilización_ de la página.
+
+- **JavaScript**: _Lógica del cliente_, incluyendo el manejo de eventos de _Socket.io_.
+
 ---
 ## Mejoras
 
