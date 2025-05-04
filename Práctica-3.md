@@ -13,8 +13,12 @@
   * [Cierre del servidor](#cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
-  * [Tecnologías Utilizadas](#tecnologías-utilizadas)
   * [Estructura del Proyecto](#estructura-del-proyecto)
+  * [Tecnologías Utilizadas](#tecnologías-utilizadas)
+  * [Interfaz del Chat](#interfaz-del-chat)
+  * [Flujo de Uso](#flujo-de-uso)
+  * [Funcionamiento del Servidor](#funcionamiento-del-servidor)
+  * [Funcionamiento del Cliente](#funcionamiento-del-cliente)
 
 * [Mejoras](#mejoras)
 * [Licencia](#Licencia)
