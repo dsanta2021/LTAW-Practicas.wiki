@@ -13,6 +13,8 @@
   * [Cierre del servidor](#cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
+  * [Tecnologías Utilizadas](#tecnologías-utilizadas)
+  * [Estructura del Proyecto](#estructura-del-proyecto)
 
 * [Mejoras](#mejoras)
 * [Licencia](#Licencia)
@@ -127,6 +129,55 @@ En resumen, con esta aplicación se puede hacer:
 ---
 ## Documentación Técnica
 
+### Estructura del proyecto
+La **estructura del proyecto** está organizada dentro de la _carpeta_ _**P3/public**_. A continuación, se detalla la disposición de archivos y carpetas:
+
+```
+P3/
+└── public/
+    ├── server.js               # Servidor principal en Node.js
+    ├── index.html              # Página del chat (interfaz)
+    ├── package.json            # Dependencias del proyecto
+    ├── css/                    # Archivos de estilo CSS
+    ├── img/                    # Imágenes utilizadas en la interfaz
+    ├── js/                     # Scripts del JavaScript (incluye client.js)
+    ├── json/                   # Archivos de datos en formato JSON (base de datos)
+    └── audio/                  # Archivos de audio utilizados por la aplicación
+```
+
+El proyecto está **estructurado** en varias _carpetas_ y _archivos_ para mantener una organización clara y facilitar el desarrollo y mantenimiento. Esta organización permite separar de manera eficiente la lógica del **cliente** y **servidor**, los archivos de **estilo**, los _scripts_ adicionales, los **recursos multimedia** y la **base de datos**.
+
+#### 🖥️ Raíz del proyecto (`P3/public`)
+Contiene el archivo `server.js`, que actúa como **servidor web** en `Node.js`. Este servidor gestiona las conexiones _**WebSocket**_, sirve los _archivos estáticos_ y maneja la _lógica principal_ del chat en tiempo real. También contiene, la página del chat (`chat.html`) y el fichero `package.json` que contiene **información del proyecto** y las **dependencias** de este. Además, contiene todos los archivos que el servidor debe servir a los clientes, organizados en varias subcarpetas según su tipo.
+
+##### 🎨 CSS (`public/css/`)
+Contiene las **hojas de estilo** que definen la _apariencia visual_ de las diferentes páginas:
+
+- `styles_main.css`: **Estilos** para la **página de bienvenida**.
+- `styles_chat.css`: **Estilos** específicos para la **interfaz del chat**.
+
+##### 🖼️ Imágenes (`public/img/`)
+Carpeta destinada a almacenar los **recursos gráficos** utilizados en el proyecto:
+
+- `favicon.ico`: _Ícono_ del sitio web.
+- `chat.png`: _Logo_ del chat utilizado en la interfaz.
+
+##### 📝 JavaScript (`public/js/`)
+Contiene los scripts **_JavaScript_** que proporcionan funcionalidades:
+
+- `client.js`: Archivo que gestiona la **lógica del cliente**, como el _envío_ y _recepción_ de **mensajes**, la **gestión de salas**, y la **interacción** con el _servidor_ mediante _**WebSocket**_.
+
+📦 Base de datos (public/json/)
+Contiene **ficheros _JSON_**:
+
+- _users.json_: Archivo que **guarda los nombres** de usuario registrados para **evitar duplicados**.
+
+##### 🔊 Audios (`public/sounds/`)
+Carpeta destinada a almacenar los **recursos de audio** utilizados en el proyecto:
+
+- `new_message.mp3`: Notificación al **recibir un mensaje**.
+- `send_message.mp3`: Sonido de **envío de mensaje**.
+
 ### Tecnologías utilizadas
 El proyecto **_GalactiChat_** utiliza un conjunto de tecnologías tanto en el **backend** como en el **frontend** para proporcionar un sistema de mensajería en tiempo real.
 
@@ -153,6 +204,19 @@ El **frontend** está construido con:
 - **CSS**: _Estilización_ de la página.
 
 - **JavaScript**: _Lógica del cliente_, incluyendo el manejo de eventos de _Socket.io_.
+
+
+### Interfaz del Chat
+
+###  Flujo de uso
+
+### Funcionamiento del Servidor
+
+### Funcionamiento del Cliente
+
+### Tipos de Mensajes
+
+### 
 
 ---
 ## Mejoras
