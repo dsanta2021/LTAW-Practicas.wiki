@@ -224,6 +224,9 @@ La **página principal** tiene las siguientes **funciones**:
 - **Redirección** al chat: Una vez _validado_ y _registrado_, redirige al usuario a la [**página del chat**](#interfaz-del-chat) con su nombre de usuario.
 
 ### Interfaz del Chat
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/pag_chat.png?raw=true)
+
 La **interfaz del chat** está diseñada para ser _intuitiva_, _funcional_ y visualmente _atractiva_, permitiendo a los usuarios interactuar en _tiempo real_ con otros participantes. La interfaz del chat está dividida en tres secciones principales:
 
 - **Menú Superior**: Contiene el _logo_ del chat, el nombre del _usuario_ conectado y un botón para _cerrar sesión_.
@@ -267,26 +270,56 @@ Se **reproducen sonidos** para notificar al usuario sobre **mensajes enviados** 
 Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
 
 ###  Flujo de uso
+El **flujo** de uso completo de la aplicación _**GalactiChat**_, desde que el **usuario accede** a la página principal hasta el **final de la conexión**. 
 
-- **Inicio**:
-   - El usuario accede a la página principal e ingresa su nombre de usuario.
-   - Si el nombre ya está registrado, se muestra un mensaje de error.
+#### 1. Acceso a la Página Principal
+- **Acción del Usuario**:
+El usuario accede a la _URL_ principal del servidor `http://localhost:8082/`.
 
-- **Conexión al Chat**:
-   - El usuario es redirigido a la página del chat.
-   - Se conecta automáticamente al chat general.
+- **Comportamiento del Cliente**:
+El servidor responde con la [_página principal_ (/)](#página-principal), que incluye:
+   - Un **formulario** para ingresar el nombre de usuario.
+   - Un botón para enviar el formulario.
 
-- **Interacción**:
-   - El usuario puede enviar mensajes en el chat general o iniciar chats privados.
-   - Los mensajes se muestran en tiempo real, y los usuarios reciben notificaciones de nuevos mensajes.
+- **Validación del Nombre de Usuario**:
+   1. El usuario **ingresa un nombre de usuario** en el campo de texto.
+   2. Al presionar el botón `Entrar`, se ejecuta el siguiente flujo:
+      - Se envía una solicitud **POST** al _endpoint_ `/check-username` para **verificar** si el nombre de **usuario** ya está registrado.
+      - Si el nombre está **disponible**:
+         - Se envía una solicitud **POST** al _endpoint_ `/register-username` para **registrar** el nombre de **usuario**.
+         - El servidor guarda el nombre en el archivo `users.json`.
+         - El cliente es **redirigido** a `chat.html` con el **nombre de usuario** como **parámetro** de consulta (`?username=nombre`).
+      - Si el nombre **no** está **disponible**:
+         - Se muestra un **mensaje de error** al usuario.
 
-- **Cambio de Sala**:
-   - Al hacer clic en una sala de la barra lateral, se cargan los mensajes de esa sala.
-   - Los mensajes no leídos se marcan como leídos al entrar en la sala.
+- **Comportamiento del Servidor**:
+   - **Endpoint** `/check-username`:
+      - _Verifica_ si el _nombre_ de usuario ya existe en `users.json`.
+      - Responde con `{ success: true }` si está disponible o `{ success: false, message: 'El nombre de usuario ya está en uso.' }` si no lo está.
+   - **Endpoint** `/register-username`:
+      - _Registra_ el _nombre_ de usuario en `users.json`.
+      - Responde con `{ success: true, redirectUrl: '/chat.html?username=nombre' }`.
 
-- **Cierre de Sesión**:
-   - El usuario puede cerrar sesión haciendo clic en el botón correspondiente.
-   - Es redirigido a la página principal.
+#### 2. **Conexión al Chat**:
+- **Acción del Usuario**:
+El usuario es **redirigido** a `chat.html` con su nombre de usuario como **parámetro** de consulta (`?username=nombre`).
+
+- **Comportamiento del Cliente**:
+   1. _Validación del Nombre de Usuario_:
+      - El script en `chat.html` verifica si el **parámetro** `username` está presente en la _**URL**_.
+      - Si **no** está **presente**, muestra un **mensaje de error** y redirige al usuario a la página principal.
+   2. _Inicialización del Cliente_:
+      - Se establece una **conexión _WebSocket_** con el _servidor_, enviando el _nombre de usuario_ como **parámetro** de consulta.
+      - Se **inicializan** los **elementos** de la **interfaz**, como la _lista de chats_, el _área de mensajes_ y el _indicador de escritura_.
+
+- **Comportamiento del Servidor**:
+   - Conexión _WebSocket_:
+      - El **servidor** recibe el **nombre de usuario** del cliente y lo **asocia** con su `socket.id`.
+      - El usuario es **añadido** a la **sala general**.
+      - Se envía un **mensaje de bienvenida** al usuario.
+      - Se **notifica** a los demás **usuarios** de la **nueva conexión**.
+      - Se **actualiza** la **lista de usuarios** conectados.
+
 
 ### Funcionamiento del Servidor
 
