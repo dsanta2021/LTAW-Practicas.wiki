@@ -15,6 +15,7 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Estructura del Proyecto](#estructura-del-proyecto)
   * [Tecnologías Utilizadas](#tecnologías-utilizadas)
+  * [Página Principal](#página-principal)
   * [Interfaz del Chat](#interfaz-del-chat)
   * [Flujo de Uso](#flujo-de-uso)
   * [Funcionamiento del Servidor](#funcionamiento-del-servidor)
@@ -209,16 +210,61 @@ El **frontend** está construido con:
 
 - **JavaScript**: _Lógica del cliente_, incluyendo el manejo de eventos de _Socket.io_.
 
+### Página Principal
+La **página principal** de _**GalactiChat**_ sirve como **punto de entrada** para los usuarios. Su propósito es permitir que los usuarios ingresen un **nombre de usuario** único antes de acceder al chat. A continuación, se detalla su estructura, funcionalidad y diseño.
+
+#### Propósito de la Página Principal
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/pag_principal.png?raw=true)
+
+La **página principal** tiene las siguientes **funciones**:
+
+- **Validación** del nombre de **usuario**: _Verifica_ que el _nombre_ de usuario ingresado _no esté en uso_.
+- **Registro** del usuario.
+- **Redirección** al chat: Una vez _validado_ y _registrado_, redirige al usuario a la [**página del chat**](#interfaz-del-chat) con su nombre de usuario.
 
 ### Interfaz del Chat
+La **interfaz del chat** está diseñada para ser _intuitiva_, _funcional_ y visualmente _atractiva_, permitiendo a los usuarios interactuar en _tiempo real_ con otros participantes. La interfaz del chat está dividida en tres secciones principales:
+
+- **Menú Superior**: Contiene el _logo_ del chat, el nombre del _usuario_ conectado y un botón para _cerrar sesión_.
+- **Barra Lateral**: _Lista_ de _usuarios_, que a su vez son las salas de `chat privados` _disponibles_, incluyendo el _chat general_ y las _salas privadas_.
+- **Área Principal del Chat**: Zona donde se muestran los `mensajes` y se permite la _entrada de texto_.
+
+El archivo `chat.html` define la **estructura** principal de la **interfaz**. Mientras, el archivo `styles_chat.css` define el **estilo**, que en general se intenta seguir un tema _galáctico_.
+
+A continuación, se muestra un resumen de los elementos clave:
 
 #### Menú Superior
 
+El **menú superior** proporciona información básica y opciones rápidas para el usuario. Incluye:
+
+- **Logo** del chat: Representa la _identidad visual_ del proyecto.
+- Nombre del **usuario**: Muestra el **nombre** del _usuario conectado_.
+- Botón de **cierre de sesión**: Permite al usuario _salir_ del chat. El **botón** de cierre de sesión emite un **evento** al servidor para **desconectar** al usuario y **redirige** a la **página principal**.
+
 #### Barra Lateral
+La **barra lateral** muestra una **lista** de **usuarios conectados**, que a su vez son las **salas de chats privados** disponibles. Incluye:
+
+- **Chat General**: Sala predeterminada para el uso de **todos los usuarios**.
+- **Chats Privados**: Generadas dinámicamente por usuario conectado. Sirven para intercambiar **mensajes con solo un usuario** conectado en concreto.
 
 #### Área Principal del Chat
+Muestra los **mensajes** enviados y recibidos en la **sala activa** (_general_ o _privada_).
 
-#### Estilos Visuales
+Los mensajes se añaden dinámicamente al _DOM_ mediante la _función_ [_`añadirMensaje`_]().
+
+#### Zona de Entrada
+Permite al usuario **escribir** y **enviar** mensajes.
+
+Al presionar `Enter` o el **botón** `Enviar`, el mensaje se envía al servidor.
+
+#### Indicador de Escritura
+Muestra un **mensaje** cuando otros **usuarios están escribiendo** en la sala activa.
+
+#### Notificaciones de Mensajes
+Se **reproducen sonidos** para notificar al usuario sobre **mensajes enviados** y **recibidos**.
+
+Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
 
 ###  Flujo de uso
 
