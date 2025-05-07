@@ -352,6 +352,47 @@ Un **usuario** comienza a **escribir** en el campo de entrada.
    - Evento _typing_:
       - El servidor **reenvía el evento** a todos los **usuarios** en la **sala activa**, indicando **_quién_ está escribiendo**.
 
+#### 5. **Cambio de Sala**:
+- **Acción del Usuario**:
+El usuario hace **clic** en una **sala** de la [**barra lateral**](#barra-lateral).
+
+- **Comportamiento del Cliente**:
+   1. Evento _click_:
+      - El cliente **cambia** la **sala activa** y actualiza la interfaz:
+         - **Limpia** el [_área de mensajes_](#área-principal-del-chat).
+         - **Muestra** los **mensajes** de la **nueva sala** desde el historial.
+         - **Reinicia** el **contador de mensajes no leídos** para la sala.
+      - Emite un **evento** al servidor si la sala seleccionada es privada.
+
+- **Comportamiento del Servidor**:
+   - Evento _startPrivateChat_:
+      - El servidor **crea** una **sala privada** entre los **dos usuarios**.
+      - **Notifica** al **usuario** que se ha entrado en la **sala privada**.
+
+#### 6. **Desconexión**:
+- **Acción del Usuario**:
+El usuario **cierra la pestaña** o hace clic en el **botón** `Cerrar sesión`.
+
+- **Comportamiento del Cliente**:
+   1. Cierre de Sesión:
+      - El cliente emite un **evento** _logout_ al servidor.
+      - **Redirige** al usuario a la [**página principal**](#página-principal).
+
+- **Comportamiento del Servidor**:
+   - Evento _disconnect_:
+      - El servidor **elimina al usuario** de las **listas** de usuarios conectados.
+      - **Libera** el **nombre** de usuario en `users.json`.
+      - **Notifica** a los **demás usuarios** de la **desconexión**.
+      - **Actualiza** la **lista de _usuarios conectados_**.
+
+#### 7. Resumen del Flujo
+   1. **Inicio**:
+      - El usuario accede a la [**página principal**](#página-principal), ingresa un **nombre de usuario** y es **redirigido** al [**chat**](#interfaz-del-chat).
+   2. **Interacción**:
+      - El usuario **envía/recibe** mensajes, **cambia de sala**, y ve quién está **escribiendo** y **conectado**.
+   3. **Desconexión**:
+      - El usuario **cierra sesión** o se **desconecta**, y el servidor actualiza el estado global.
+
 ### Funcionamiento del Servidor
 
 #### Configuración del Servidor
