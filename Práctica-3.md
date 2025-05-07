@@ -270,7 +270,36 @@ Se **reproducen sonidos** para notificar al usuario sobre **mensajes enviados** 
 Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
 
 ###  Flujo de uso
-El **flujo** de uso completo de la aplicación _**GalactiChat**_, desde que el **usuario accede** a la página principal hasta el **final de la conexión**. 
+El **flujo** de uso completo de la aplicación _**GalactiChat**_, desde que el **usuario accede** a la página principal hasta el **final de la conexión**.
+
+```mermaid
+graph TD
+ A[Inicio] --> B[Acceso a la página principal]
+    B --> C{¿Nombre de usuario ingresado?}
+    C -->|No| D[Mostrar mensaje de error]
+    C -->|Sí| E[Enviar solicitud POST a /check-username]
+    E --> F{¿Nombre de usuario disponible?}
+    F -->|No| G[Mostrar mensaje de error]
+    F -->|Sí| H[Registrar usuario en /register-username]
+    H --> I[Redirigir a chat.html]
+
+    I --> J[Conexión WebSocket con el servidor]
+    J --> K[Unir al usuario a la sala general]
+    K --> L[Mostrar mensaje de bienvenida]
+    K --> M[Actualizar lista de usuarios conectados]
+
+    M --> N{¿Acción del usuario?}
+    N -->|Enviar mensaje| O[Emitir evento 'message' al servidor]
+    N -->|Escribir mensaje| P[Emitir evento 'typing' al servidor]
+    N -->|Cambiar de sala| Q[Emitir evento 'startPrivateChat']
+    N -->|Cerrar sesión| R[Emitir evento 'logout' al servidor]
+
+    O --> S[Reenviar mensaje a la sala correspondiente]
+    P --> T[Notificar a los usuarios de la sala activa]
+    Q --> U[Crear sala privada y notificar a los usuarios]
+    R --> V[Eliminar usuario de las listas conectadas]
+    V --> W[Actualizar lista de usuarios conectados]
+```
 
 #### 1. Acceso a la Página Principal
 - **Acción del Usuario**:
@@ -394,6 +423,7 @@ El usuario **cierra la pestaña** o hace clic en el **botón** `Cerrar sesión`.
       - El usuario **cierra sesión** o se **desconecta**, y el servidor actualiza el estado global.
 
 ### Funcionamiento del Servidor
+El **servidor** de _**GalactiChat**_ está diseñado para **gestionar** las **conexiones** de los usuarios, **manejar** la **lógica** del chat en tiempo real y **servir** los **archivos estáticos** necesarios para la interfaz del cliente. El servidor está definido en el archivo [`server.js`](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/public/server.js).
 
 #### Configuración del Servidor
 
