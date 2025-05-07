@@ -253,12 +253,12 @@ La **barra lateral** muestra una **lista** de **usuarios conectados**, que a su 
 #### Área Principal del Chat
 Muestra los **mensajes** enviados y recibidos en la **sala activa** (_general_ o _privada_).
 
-Los mensajes se añaden dinámicamente al _DOM_ mediante la _función_ [_`añadirMensaje`_]().
+- Los mensajes se añaden dinámicamente al _DOM_ mediante la _función_ `añadirMensaje`.
 
 #### Zona de Entrada
 Permite al usuario **escribir** y **enviar** mensajes.
 
-Al presionar `Enter` o el **botón** `Enviar`, el mensaje se envía al servidor.
+- Al presionar `Enter` o el **botón** `Enviar`, el mensaje se envía al servidor.
 
 #### Indicador de Escritura
 Muestra un **mensaje** cuando otros **usuarios están escribiendo** en la sala activa.
@@ -266,7 +266,7 @@ Muestra un **mensaje** cuando otros **usuarios están escribiendo** en la sala a
 #### Notificaciones de Mensajes
 Se **reproducen sonidos** para notificar al usuario sobre **mensajes enviados** y **recibidos**.
 
-Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
+- Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
 
 ###  Flujo de uso
 El **flujo** de uso completo de la aplicación _**GalactiChat**_, desde que el **usuario accede** a la página principal hasta el **final de la conexión**.
@@ -353,31 +353,27 @@ El usuario es **redirigido** a `chat.html` con su nombre de usuario como **pará
 El usuario **escribe** un **mensaje** en el campo de entrada y lo envía presionando `Enter` o haciendo clic en el _botón_ `Enviar`.
 
 - **Comportamiento del Cliente**:
-   1. Evento _keypress_ o _click_:
-      - El **cliente** emite un evento _message_ al servidor con el contenido del **mensaje** y la **sala activa**.
-      - Si el **usuario** estaba **escribiendo**, también emite un evento _typing_ con `isTyping: false`.
+   1. Evento `keypress` o `click`:
+      - El **cliente** emite un _evento_ `message` al servidor con el contenido del **mensaje** y la **sala activa**.
+      - Si el **usuario** estaba **escribiendo**, también emite un _evento_ `typing` con `isTyping: false`.
 
 - **Comportamiento del Servidor**:
-   - Evento _message_:
-      - El servidor **recibe el mensaje** y lo **reenvía** a todos los **usuarios** en la **sala correspondiente**.
-      - Si el **mensaje** comienza con `/`, se interpreta como un **comando** y se procesa en consecuencia:
-         - `/help`: Lista de **comandos disponibles**.
-         - `/list`: **Número** de **usuarios conectados**.
-         - `/hello`: **Saludo** del **servidor**.
-         - `/date`: **Fecha** y **hora** actual.
-         - **Otros** comandos no reconocidos generan un **mensaje de error**.
+   - Evento `message`:
+      - **Maneja** los **mensajes enviados** por los usuarios.
+      - Si el mensaje comienza con `/`, se interpreta como un **comando**.
+      - Si no, **reenvía el mensaje** a todos los usuarios en la **sala correspondiente**.
 
 #### 4. **Indicador de Escritura**:
 - **Acción del Usuario**:
 Un **usuario** comienza a **escribir** en el campo de entrada.
 
 - **Comportamiento del Cliente**:
-   1. Evento _input_:
-      - El cliente emite un **evento** _typing_ al servidor con `isTyping: true`.
+   1. Evento `input`:
+      - El cliente emite un **evento** `typing` al servidor con `isTyping: true`.
       - Si el usuario **elimina** o **envía** el mensaje, emite `isTyping: false`.
 
 - **Comportamiento del Servidor**:
-   - Evento _typing_:
+   - Evento `typing`:
       - El servidor **reenvía el evento** a todos los **usuarios** en la **sala activa**, indicando **_quién_ está escribiendo**.
 
 #### 5. **Cambio de Sala**:
@@ -385,7 +381,7 @@ Un **usuario** comienza a **escribir** en el campo de entrada.
 El usuario hace **clic** en una **sala** de la [**barra lateral**](#barra-lateral).
 
 - **Comportamiento del Cliente**:
-   1. Evento _click_:
+   1. Evento `click`:
       - El cliente **cambia** la **sala activa** y actualiza la interfaz:
          - **Limpia** el [_área de mensajes_](#área-principal-del-chat).
          - **Muestra** los **mensajes** de la **nueva sala** desde el historial.
@@ -393,7 +389,7 @@ El usuario hace **clic** en una **sala** de la [**barra lateral**](#barra-latera
       - Emite un **evento** al servidor si la sala seleccionada es privada.
 
 - **Comportamiento del Servidor**:
-   - Evento _startPrivateChat_:
+   - Evento `startPrivateChat`:
       - El servidor **crea** una **sala privada** entre los **dos usuarios**.
       - **Notifica** al **usuario** que se ha entrado en la **sala privada**.
 
@@ -403,11 +399,11 @@ El usuario **cierra la pestaña** o hace clic en el **botón** `Cerrar sesión`.
 
 - **Comportamiento del Cliente**:
    1. Cierre de Sesión:
-      - El cliente emite un **evento** _logout_ al servidor.
+      - El cliente emite un **evento** `logout` al servidor.
       - **Redirige** al usuario a la [**página principal**](#página-principal).
 
 - **Comportamiento del Servidor**:
-   - Evento _disconnect_:
+   - Evento `disconnect`:
       - El servidor **elimina al usuario** de las **listas** de usuarios conectados.
       - **Libera** el **nombre** de usuario en `users.json`.
       - **Notifica** a los **demás usuarios** de la **desconexión**.
@@ -470,9 +466,13 @@ El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo 
 - **Libera** el **nombre** de usuario en `users.json`.
 
 ###### Enviar Mensajes (`message`)
-- **Maneja** los **mensajes enviados** por los usuarios.
-- Si el mensaje comienza con `/`, se interpreta como un **comando**.
-- Si no, **reenvía el mensaje** a todos los usuarios en la **sala correspondiente**.
+- El servidor **recibe el mensaje** y lo **reenvía** a todos los **usuarios** en la **sala correspondiente**.
+- Si el **mensaje** comienza con `/`, se interpreta como un **comando** y se procesa en consecuencia:
+   - `/help`: Lista de **comandos disponibles**.
+   - `/list`: **Número** de **usuarios conectados**.
+   - `/hello`: **Saludo** del **servidor**.
+   - `/date`: **Fecha** y **hora** actual.
+   - **Otros** comandos no reconocidos generan un **mensaje de error**.
 
 ###### Indicador de Escritura (`typing`)
 - **Notifica** a los **usuarios** de una **sala** cuando alguien **está escribiendo**.
