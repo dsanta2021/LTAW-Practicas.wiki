@@ -458,11 +458,29 @@ El servidor utiliza `Express` para manejar las siguientes **rutas**:
 ##### Gestión de _WebSocket_
 El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo real. Los eventos principales son:
 
-###### Conexión (connect)
+###### Conexión (`connect`)
 - Se ejecuta cuando un **cliente se conecta al servidor**.
 - **Asocia** el **nombre** de usuario con el `socket.id`.
 - **Une** al usuario a la **sala general**.
 - Envía un **mensaje de bienvenida** al usuario y **notifica** a los **demás usuarios** de la **nueva conexión**.
+
+###### Desconexión (`disconnect`)
+- Se ejecuta cuando un **cliente** se **desconecta**.
+- **Elimina** al **usuario** de las **listas** de usuarios **conectados**.
+- **Notifica** a los demás **usuarios** y **actualiza** la **lista** de usuarios conectados.
+- **Libera** el **nombre** de usuario en `users.json`.
+
+###### Enviar Mensajes (`message`)
+- **Maneja** los **mensajes enviados** por los usuarios.
+- Si el mensaje comienza con `/`, se interpreta como un **comando**.
+- Si no, **reenvía el mensaje** a todos los usuarios en la **sala correspondiente**.
+
+###### Indicador de Escritura (`typing`)
+- **Notifica** a los **usuarios** de una **sala** cuando alguien **está escribiendo**.
+
+###### Chats Privados (`startPrivateChat`)
+- Crea una **sala privada** entre dos usuarios.
+- Se notifica que se ha **creado la sala**.
 
 #### Persistencia de Datos
 
