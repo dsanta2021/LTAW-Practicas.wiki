@@ -50,8 +50,7 @@ Hay **tres formas** principales de ejecutar _**GalactiChat**_:
 1. Abre una **terminal** y accede a la carpeta _**public**_ dentro de la _carpeta_ **P3**.
 
 > [!WARNING]  
-> Si es la **primera** vez **arrancando** el proyecto es **necesario instalar** todas las **dependencias**. Una forma de instalar estas **dependencias** 
-es como se menciona en el siguiente apartado: [Arrancar el proyecto mediante `npm`](#2-desde-la-línea-de-comandos-usando-npm)
+> Si es la **primera** vez **arrancando** el proyecto es **necesario instalar** todas las [**dependencias**](#dependencias). Una forma de instalar estas **dependencias** es como se menciona en el siguiente apartado: [Arrancar el proyecto mediante `npm`](#2-desde-la-línea-de-comandos-usando-npm)
 
 2. Ejecuta el siguiente comando:
 
@@ -68,7 +67,7 @@ Si todo va bien, verás en la **terminal** un mensaje indicando que el **servido
 
 2. Ejecutar:
 
-   2.1. Si es la **primera vez corriendo el proyecto** es necesario **instalar** las **dependencias** mediante:
+   2.1. Si es la **primera vez corriendo el proyecto** es necesario **instalar** las [**dependencias**](#dependencias) mediante:
    ```
    npm install
    ```
