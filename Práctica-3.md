@@ -441,7 +441,7 @@ El servidor utiliza las siguientes **dependencias**:
 - **Puerto**: El servidor escucha en el **puerto** `8082`.
 - **Archivo de Usuarios**: Los **usuarios registrados** se **almacenan** en un archivo _JSON_ `users.json`. Si no existe, se **crea automáticamente**.
 
-##### Rutas _HTTP_
+#### Rutas _HTTP_
 El servidor utiliza `Express` para manejar las siguientes **rutas**:
 
 - **Página Principal** (`GET /`)
@@ -455,7 +455,7 @@ El servidor utiliza `Express` para manejar las siguientes **rutas**:
    - **Registra** el **nombre** de usuario en el archivo `users.json`.
    - **Responde** con `{ success: true, redirectUrl: '/chat.html?username=nombre' }`.
 
-##### Gestión de _WebSocket_
+#### Gestión de _WebSocket_
 El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo real. Los eventos principales son:
 
 ###### Conexión (`connect`)
@@ -483,16 +483,53 @@ El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo 
 - Se notifica que se ha **creado la sala**.
 
 #### Persistencia de Datos
+El **servidor** utiliza un archivo _JSON_ (`users.json`) para **almacenar** los nombres de **usuario registrados**. Este archivo se **actualiza** cada vez que un **usuario **se **registra** o se **desconecta**.
 
 ### Funcionamiento del Cliente
+El **cliente** de _**GalactiChat**_ es responsable de la **interacción** del usuario con el **chat**, incluyendo la **conexión al servidor**, la **gestión** de **mensajes**, la interacción en tiempo real mediante _WebSocket_ y la **actualización** dinámica de la **interfaz**. 
 
 #### Conexión al Servidor
+##### Inicialización
+El **cliente** _establece_ una **conexión** con el **servidor** mediante `Socket.IO` al cargar la página del chat. El **nombre** de usuario se pasa como **parámetro** de consulta en la conexión.
+
+##### Validación del Nombre de Usuario
+Antes de establecer la conexión, el cliente **verifica** que el **nombre** de usuario **esté** presente en la `URL`. Si **no** lo está, **redirige** al usuario a la _página principal_.
 
 #### Gestión de Mensajes
+##### Envío de Mensajes
+El cliente permite **enviar mensajes** al servidor **mediante dos _acciones_**:
+1. Presionando la **tecla** `Enter` en el campo de entrada.
+2. Haciendo clic en el **botón** `Enviar`.
+
+##### Recepción de Mensajes
+El cliente escucha el **evento** `message` emitido por el servidor y **actualiza** la _interfaz_ con el mensaje recibido.
 
 #### Eventos de _WebSocket_
+El **cliente** _interactúa_ con el **servidor** mediante varios **eventos** de _WebSocket_:
+
+- **Eventos Emitidos**
+   - `message`: **Envía** un **mensaje** al **servidor**.
+   - `typing`: **Notifica** al **servidor** cuando el **usuario** está **escribiendo** o ha dejado de escribir.
+   - `startPrivateChat`: **Solicita** al servidor **iniciar un chat privado** con otro usuario.
+   - `logout`: **Notifica** al servidor que el _usuario_ ha **cerrado sesión**.
+
+- **Eventos Escuchados**
+   - `message`: **Recibe mensajes** de otros usuarios en la **sala activa**.
+   - `serverMessage`: **Recibe mensajes del servidor** (notificaciones, comandos, etc.).
+   - `userTyping`: **Actualiza** el _indicador_ de **escritura** cuando otros usuarios están escribiendo.
+   - `privateRoomCreated`: **Notifica** al _cliente_ que se ha creado una **sala privada**.
+   - `updateUserList`: **Actualiza** la _lista_ de **usuarios conectados**.
+   - `errorMessage`: **Maneja errores** enviados por el servidor.
 
 #### Interactividad
+##### Cambio de Sala
+El **cliente** permite **cambiar de sala** al hacer _clic_ en un **chat** de la **barra lateral**. Esto _actualiza_ la **sala activa**, _muestra_ los **mensajes** de la **nueva sala** y _reinicia_ el **contador de mensajes no leídos**.
+
+##### Indicador de Escritura
+El **cliente** muestra un **indicador** cuando _otros usuarios_ están **escribiendo** en la **sala activa**.
+
+##### Cierre de Sesión
+El **cliente** permite al usuario **cerrar sesión** mediante un **botón**, _notificando_ al **servidor** y **redirigiendo** a la _página principal_.
 
 ---
 ## Mejoras
