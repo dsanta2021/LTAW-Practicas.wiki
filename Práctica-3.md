@@ -533,6 +533,43 @@ El **cliente** permite al usuario **cerrar sesión** mediante un **botón**, _no
 
 ---
 ## Mejoras
+### 📂 _**Organización**_ del proyecto en carpetas  
+Se ha [**estructurado**](#estructura-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos. 
+
+### 🔊 Sonidos de notificación
+Se han añadido **sonidos** para mejorar la experiencia del usuario:
+
+- Sonido de **mensaje recibido**: Se reproduce un sonido cuando el usuario recibe un mensaje de otro participante.
+- Sonido de **mensaje enviado**: Se reproduce un sonido al enviar un mensaje, confirmando la acción.
+
+### 🧑‍💻 _Nicknames_ para los usuarios
+Ahora los usuarios pueden ingresar un _nickname_ único al acceder al chat. Este nombre se utiliza para **identificarlos** en las _salas_ y en los _mensajes_ enviados.
+
+- Se **valida** que el _nickname_ no esté en uso antes de permitir el acceso.
+- Los _nicknames_ se muestran en la **lista** de **usuarios conectados** y en los **mensajes**.
+
+### ✍️ Indicador de escritura
+Se ha implementado la funcionalidad de "_El usuario X está escribiendo..._", que permite a los usuarios saber cuándo alguien está escribiendo un mensaje en la sala activa.
+
+- El _indicador_ se **actualiza** en **tiempo real** y desaparece cuando el usuario _elimina_ o _manda_ el mensaje.
+
+### 👥 Lista de usuarios conectados
+Se muestra una **lista** dinámica de los **usuarios conectados** en la _barra lateral_.
+
+- Los usuarios pueden ver quién está **conectado**.
+- La **lista** se _actualiza_ automáticamente cuando un _usuario_ se **conecta** o **desconecta**.
+
+### 📩 Mensajes directos entre usuarios
+Se ha añadido la funcionalidad de **mensajes privados**:
+
+- Los usuarios pueden iniciar un **chat privado** con cualquier participante de la _**lista** de usuarios conectados_.
+- Se crea una **sala privada** única para cada conversación, asegurando la privacidad de los mensajes.
+
+### 🔢 Contador de mensajes no leídos
+Se ha incorporado un **contador de mensajes no leídos** para cada sala:
+
+- Si el usuario **recibe** _mensajes_ en una _sala_ que **no** está **activa**, se muestra un **contador** junto al **nombre de la sala**.
+- El **contador** se _reinicia_ automáticamente al _entrar_ en la **sala correspondiente**.
 
 ---
 ## Licencia
