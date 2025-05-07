@@ -427,9 +427,42 @@ El **servidor** de _**GalactiChat**_ está diseñado para **gestionar** las **co
 
 #### Configuración del Servidor
 
-#### Rutas _HTTP_
+##### Dependencias
+El servidor utiliza las siguientes **dependencias**:
 
-#### Gestión de _WebSocket_
+- `Express`: Para manejar **rutas HTTP** y servir **archivos estáticos**.
+- `Socket.IO`: Para gestionar la **comunicación** en tiempo real mediante **WebSockets**.
+- `HTTP`: Para crear el **servidor HTTP** base.
+- `FS`: Para manejar el **sistema de archivos** (**lectura** y **escritura** de datos).
+- `Path`: Para manejar **rutas de archivos**.
+- `Colors`: Para mejorar la **visualización de logs** en la consola.
+
+##### Configuración Inicial
+- **Puerto**: El servidor escucha en el **puerto** `8082`.
+- **Archivo de Usuarios**: Los **usuarios registrados** se **almacenan** en un archivo _JSON_ `users.json`. Si no existe, se **crea automáticamente**.
+
+##### Rutas _HTTP_
+El servidor utiliza `Express` para manejar las siguientes **rutas**:
+
+- **Página Principal** (`GET /`)
+   - Sirve la **página principal** de bienvenida, que incluye un **formulario** para ingresar el **nombre** de usuario.
+
+- **Verificar Nombre de Usuario** (`POST /check-username`)
+   - Comprueba si el **nombre de usuario** ingresado ya está **registrado**.
+   - Responde con `{ success: true }` si está **disponible** o `{ success: false, message: 'El nombre de usuario ya está en uso.' }` si **no** lo está.
+
+- **Registrar Nombre de Usuario** (`POST /register-username`)
+   - **Registra** el **nombre** de usuario en el archivo `users.json`.
+   - **Responde** con `{ success: true, redirectUrl: '/chat.html?username=nombre' }`.
+
+##### Gestión de _WebSocket_
+El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo real. Los eventos principales son:
+
+###### Conexión (connect)
+- Se ejecuta cuando un **cliente se conecta al servidor**.
+- **Asocia** el **nombre** de usuario con el `socket.id`.
+- **Une** al usuario a la **sala general**.
+- Envía un **mensaje de bienvenida** al usuario y **notifica** a los **demás usuarios** de la **nueva conexión**.
 
 #### Persistencia de Datos
 
