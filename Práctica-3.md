@@ -320,6 +320,37 @@ El usuario es **redirigido** a `chat.html` con su nombre de usuario como **pará
       - Se **notifica** a los demás **usuarios** de la **nueva conexión**.
       - Se **actualiza** la **lista de usuarios** conectados.
 
+#### 3. **Envío de Mensajes**:
+- **Acción del Usuario**:
+El usuario **escribe** un **mensaje** en el campo de entrada y lo envía presionando `Enter` o haciendo clic en el _botón_ `Enviar`.
+
+- **Comportamiento del Cliente**:
+   1. Evento _keypress_ o _click_:
+      - El **cliente** emite un evento _message_ al servidor con el contenido del **mensaje** y la **sala activa**.
+      - Si el **usuario** estaba **escribiendo**, también emite un evento _typing_ con `isTyping: false`.
+
+- **Comportamiento del Servidor**:
+   - Evento _message_:
+      - El servidor **recibe el mensaje** y lo **reenvía** a todos los **usuarios** en la **sala correspondiente**.
+      - Si el **mensaje** comienza con `/`, se interpreta como un **comando** y se procesa en consecuencia:
+         - `/help`: Lista de **comandos disponibles**.
+         - `/list`: **Número** de **usuarios conectados**.
+         - `/hello`: **Saludo** del **servidor**.
+         - `/date`: **Fecha** y **hora** actual.
+         - **Otros** comandos no reconocidos generan un **mensaje de error**.
+
+#### 4. **Indicador de Escritura**:
+- **Acción del Usuario**:
+Un **usuario** comienza a **escribir** en el campo de entrada.
+
+- **Comportamiento del Cliente**:
+   1. Evento _input_:
+      - El cliente emite un **evento** _typing_ al servidor con `isTyping: true`.
+      - Si el usuario **elimina** o **envía** el mensaje, emite `isTyping: false`.
+
+- **Comportamiento del Servidor**:
+   - Evento _typing_:
+      - El servidor **reenvía el evento** a todos los **usuarios** en la **sala activa**, indicando **_quién_ está escribiendo**.
 
 ### Funcionamiento del Servidor
 
