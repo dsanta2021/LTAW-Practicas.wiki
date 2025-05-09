@@ -12,10 +12,10 @@
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Organización del Proyecto](#organización-del-proyecto)
-  * [Servidor Web](#Servidor-Web-1)
-  * [Front-end](#Front-end-1)
+  * [Servidor Web](#servidor-web)
+  * [Front-end](#front-end)
 
-* [Mejoras](#mejoras-1)
+* [Mejoras](#mejoras)
 * [Licencia](#Licencia)
 
 ---
