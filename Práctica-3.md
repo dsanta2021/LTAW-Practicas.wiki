@@ -535,6 +535,9 @@ El **cliente** permite al usuario **cerrar sesión** mediante un **botón**, _no
 ### 📂 _**Organización**_ del proyecto en carpetas  
 Se ha [**estructurado**](#estructura-del-proyecto) el proyecto en distintas **carpetas** para mejorar la organización y facilitar la gestión de archivos. 
 
+###📱 Implementación para otros dispositivos (responsive)
+Se ha adaptado toda la tienda para que sea completamente responsive y se vea bien en distintos tamaños de pantalla, desde ordenadores hasta móviles.
+
 ### 🔊 Sonidos de notificación
 Se han añadido **sonidos** para mejorar la experiencia del usuario:
 
