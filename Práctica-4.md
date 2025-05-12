@@ -315,6 +315,22 @@ _Electron_ permite crear **ficheros ejecutables** para las diferentes _plataform
       }
       ```
 
+---
+## Mejoras
+### 📂 _**Estructuración**_ del proyecto
+Se ha [**organizado**](#estructura-del-proyecto) el proyecto en distintas **carpetas** y archivos bien diferenciados, separando la lógica del servidor, la interfaz gráfica y el uso de _Electron_, los recursos estáticos (CSS, imágenes, audio) y los scripts de cliente. Esto facilita el mantenimiento, la escalabilidad y la comprensión del código.
+
+### 🎨 Mejora de la estructura y el estilo de la interfaz
+La **interfaz gráfica** del servidor ha sido diseñada para ofrecer una experiencia moderna, clara y atractiva. Se han aplicado estilos **_CSS_** personalizados, _paneles informativos_, _modales_ y una _disposición visual_ que mejora la usabilidad y la administración del chat siguiendo un **tema galáctico**.
+
+### 📦 Empaquetado de la aplicación para _Linux_ y _Windows_
+Gracias a la integración con _Electron_ y `electron-builder`, la aplicación puede ser empaquetada y distribuida como instalador para _Windows_ (`.exe`) y como `AppImage` para _Linux_.
+
+### 📱 Mostrar la _URL_ de conexión mediante código QR
+La **interfaz gráfica** genera y muestra automáticamente un código **QR** con la _**URL**_ de conexión al chat. Así, los usuarios pueden escanear el **QR** desde sus dispositivos móviles y _acceder al chat_ de forma rápida.
+
+### 🖥️ Mostrar más información del sistema
+Se ha añadido una funcionalidad avanzada que permite **visualizar información** detallada del **sistema** desde la interfaz gráfica, incluyendo _arquitectura_, modelo de _CPU_, _memoria_, _usuario_, y _rutas de directorios_ relevantes. Esta información se muestra en un **modal**, permitiendo al administrador monitorizar el entorno de ejecución de forma cómoda y centralizada.
 
 ---
 ## Licencia
