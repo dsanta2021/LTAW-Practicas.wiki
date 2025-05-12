@@ -216,11 +216,14 @@ Ha sido necesario _modificar_ mínimamente el **servidor** del chat para poder u
 - **Soporte para proceso hijo**:
 El **servidor** ahora _puede ejecutarse_ como **proceso hijo** de _Electron_, _enviando mensajes_ al **proceso principal** mediante la función `sendToElectron`, que no es más que una _función_ que usa `process.send` para enviar el mensaje correspondiente al _proceso principal_.
 
-- **Comunicación con Electron**:
-Se han añadido **eventos** para informar al proceso principal de **cambios relevantes** (usuarios conectados, mensajes, etc.).
+- **Envío de eventos relevantes**:
+El **servidor** envía _eventos_ como nuevos mensajes, cambios en el _número de usuarios conectados_ y _mensajes de usuarios_ al proceso principal.
+
+- **Recepción de comandos desde Electron**:
+El **servidor** puede recibir comandos desde _Electron_ (por ejemplo, para enviar _mensajes de prueba_) mediante el _evento_ `process.on('message', ...)`.
 
 - **Sincronización de estado**:
-El servidor puede recibir comandos desde _Electron_ (por ejemplo, para enviar _mensajes de prueba_).
+El **servidor** mantiene _sincronizado_ el estado de usuarios conectados y mensajes con la **interfaz gráfica**, permitiendo una monitorización en tiempo real.
 
 ### Empaquetado
 _Electron_ permite crear **ficheros ejecutables** para las diferentes _plataformas_ (_Linux_, _Mac_, _Windows_) de manera sencilla. Para ello, es necesario usar el **paquete** [`electron-builder`](https://www.electron.build/).
@@ -235,7 +238,7 @@ _Electron_ permite crear **ficheros ejecutables** para las diferentes _plataform
 
    2. En el apartado `scripts` hay que añadir **tres nuevos campos**, que son los necesarios para ejecutar `electron-builder` y generar el paquete.
 
-      ```
+      ```json
       "pack": "electron-builder --dir",
       "dist": "electron-builder",
       "postinstall": "electron-builder install-app-deps"
@@ -246,19 +249,19 @@ _Electron_ permite crear **ficheros ejecutables** para las diferentes _plataform
    - Al empaquetar para **_Windows_**, se genera un instalador `.exe` en la carpeta `dist/`.
    - Al empaquetar para **_Linux_**, se genera un archivo `.AppImage` en la carpeta `dist/`.
 
-   ```
-   "build": {
-     "appId": "galactichat-electron-app",
-     "productName": "GalactiChat",
-     "linux": {
-       "target": ["AppImage"],
-       "category": "Utility"
-     },
-     "win": {
-       "target": ["nsis"]
-     }
-   }
-   ```
+      ```json
+      "build": {
+        "appId": "galactichat-electron-app",
+        "productName": "GalactiChat",
+        "linux": {
+          "target": ["AppImage"],
+          "category": "Utility"
+        },
+        "win": {
+          "target": ["nsis"]
+        }
+      }
+      ```
 
 
 ---
