@@ -178,6 +178,18 @@ La **interfaz** se actualiza dinámicamente mediante eventos _**IPC**_.
 - **Envío de mensajes de prueba**:
    Permite comprobar el funcionamiento del **servidor** y la **comunicación** en tiempo real.
 
+### server.js
+Ha sido necesario _modificar_ mínimamente el **servidor** del chat para poder usar _Electron_.
+
+- **Soporte para proceso hijo**:
+El **servidor** ahora _puede ejecutarse_ como **proceso hijo** de _Electron_, _enviando mensajes_ al **proceso principal** mediante la función `sendToElectron`, que no es más que una _función_ que usa `process.send` para enviar el mensaje correspondiente al _proceso principal_.
+
+- **Comunicación con Electron**:
+Se han añadido **eventos** para informar al proceso principal de **cambios relevantes** (usuarios conectados, mensajes, etc.).
+
+- **Sincronización de estado**:
+El servidor puede recibir comandos desde _Electron_ (por ejemplo, para enviar _mensajes de prueba_).
+
 ### Empaquetado
 
 
