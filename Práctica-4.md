@@ -88,6 +88,7 @@ Da igual la forma de poner en marcha el proyecto, el resultado es el mismo: ver 
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/interfaz_principal.png?raw=true)
 
+Se puede **acceder al chat** como usuario introduciendo la _**URL**_ en  un navegador o escaneando el código **QR**. De cualquiera de estas maneras se llevará al usuario a la [**página de inicio**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/_edit#página-principal) del chat. 
 
 ### Uso de la interfaz
 La **interfaz gráfica** del **servidor** de _**GalactiChat**_ permite al _administrador_ o _usuario_ **ver** y **controlar** el estado del servidor de chat de forma visual y sencilla. Desde esta interfaz se puede:
