@@ -103,6 +103,57 @@ La **interfaz gráfica** del **servidor** de _**GalactiChat**_ permite al _admin
 ## Documentación Técnica
 
 ### Estructura del Proyecto
+La **estructura** del proyecto está organizada dentro de la **carpeta P4**. A continuación, se detalla la disposición de archivos y carpetas:
+
+```
+P4/
+├── main.js                    # Proceso principal de Electron (lógica de arranque y ventana)
+├── index.html                 # Interfaz gráfica del servidor (ventana Electron)
+├── render.js                  # Lógica de la interfaz gráfica (renderizado y eventos)
+├── package.json               # Configuración, scripts y dependencias del proyecto
+├── public/
+│   ├── server.js              # Servidor principal Node.js (Express + Socket.io)
+│   ├── css/
+│   │   └── styles_index.css   # Estilos CSS para la interfaz gráfica
+│   ├── img/                   # Imágenes utilizadas en la interfaz (iconos, fondo, etc.)
+│   ├── js/
+│   │   └── client.js          # Lógica del cliente web del chat
+│   ├── json/
+│   │   └── users.json         # Base de datos de usuarios (formato JSON)
+│   └── audio/                 # Archivos de audio para notificaciones
+```
+
+El proyecto está **estructurado** en varias _carpetas_ y _archivos_ para mantener una organización clara y facilitar el desarrollo y mantenimiento. Esta organización permite separar de manera eficiente la parte de _Electron_, la lógica del **cliente** y **servidor**, los archivos de **estilo**, los _scripts_ adicionales, los **recursos multimedia** y la **base de datos**. Parte de la estructura de proyecto de la [**práctica 3**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3#estructura-del-proyecto). Las novedades de esta estructura son:
+
+#### 🖥️ Raíz del proyecto (`P4/`)
+Contiene:
+- `main.js`: **Proceso principal** de _Electron_. Lanza el servidor _Node.js_ como **proceso hijo**, crea la _ventana principal_, gestiona la _comunicación_ entre procesos y la integración con la **interfaz gráfica**.
+
+- `index.html`: Página **_HTML_** que define la **interfaz gráfica** del servidor de chat, renderizada en la ventana de _Electron_.
+
+- `render.js`: Script que gestiona la **lógica de la interfaz gráfica**: recibe _eventos_, actualiza la _UI_, muestra _información del sistema_ y gestiona la _interacción_ con el usuario.
+
+- `package.json`: Archivo de **configuración del proyecto**. Define las _dependencias_, scripts de `npm`, configuración de `electron-builder` y metadatos del proyecto.
+
+#### 📂​ Carpeta public (`P4/public`)
+Carpeta que contiene el **servidor** y el **cliente**, así como **todos su recursos** usados en la aplicación web del chat.
+
+##### 🎨 CSS (`/public/css/`)
+Contiene las **hojas de estilo** que definen la _apariencia visual_ de las diferentes páginas. como novedad, se ha creado
+
+- `styles_index.css`: **Estilos** para la **interfaz gráfica** del servidor.
+
+##### 🖼️ Imágenes (`public/img/`)
+Carpeta destinada a almacenar los **recursos gráficos** utilizados en el proyecto:
+
+##### 📝 JavaScript (`public/js/`)
+Contiene los scripts **_JavaScript_** que proporcionan funcionalidades:
+
+📦 Base de datos (public/json/)
+Contiene **ficheros _JSON_**:
+
+##### 🔊 Audios (`public/sounds/`)
+Carpeta destinada a almacenar los **recursos de audio** utilizados en el proyecto:
 
 ### Resumen del funcionamiento general
 _**GalactiChat**_ usando _Electron_ es una **evolución** del _proyecto original_ [**GalactiChat**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), que **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
@@ -126,7 +177,7 @@ La **principal novedad** es la integración de _Electron_ para proporcionar una 
 - `main.js`: Proceso principal de _Electron_. Lanza el servidor _Node.js_ como **proceso hijo**, crea la **ventana principal** y **gestiona** la _comunicación_ entre procesos.
 - `index.html`: **Estructura** de la **interfaz gráfica** del servidor, renderizada en la ventana de _Electron_.
 - `render.js`: Script de **renderizado** que gestiona la **lógica de la interfaz**, la _**comunicación** con el proceso principal_ y la _**actualización** dinámica de la UI_.
-- `public/`: **Carpeta** con los **recursos** del servidor (servidor Express/Socket.io, archivos estáticos, imágenes, etc.).
+- `server.js`: Servidor web del chat _modificado_ para poder usar _Electron_.
 
 #### Proceso de arranque
 
