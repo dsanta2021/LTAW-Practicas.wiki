@@ -8,7 +8,7 @@
 * [Manual de Usuario](#Manual-de-Usuario)
   * [Requisitos](#Requisitos)
   * [Dependencias](#dependencias)
-  * [¿Cómo hacer funcionar el proyecto?](#cómo-hacer-funcionar-el-proyecto)
+  * [Puesta en marcha](#puesta-en-marcha)
   * [Cierre del servidor](#cierre-del-servidor)
 
 * [Documentación Técnica](#Documentación-Técnica)
@@ -29,8 +29,8 @@ Para poder ejecutar el **servidor** de _**GalactiChat**_ de forma **nativa** cor
 
 - Acceder a los **ficheros** del proyecto. Se puede hacer de dos formas:
 
-   1. **Descargando** la carpeta [_`public`_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P4/public) dentro de la carpeta **`P4`**, que 
-   contiene todos los archivos necesarios.
+   1. **Descargando** la carpeta [_`P4`_](https://github.com/dsanta2021/LTAW-Practicas/tree/main/P4) que contiene todos los archivos necesarios, como el 
+   fichero principal, `main.js` o la carpeta `public`, donde están los archivos que le dan lógica al chat.
 
    2. **Clonando** el [_repositorio_](https://github.com/dsanta2021/LTAW-Practicas). Dentro del mismo, se trabaja con los archivos dentro de la carpeta 
    **P4**.
@@ -46,6 +46,39 @@ Este proyecto depende directamente de varias **dependencias**:
 - `electron-builder`: _Empaquetado_ de la _app_.
 
 > [!NOTE]  
-> Si es la **primera** vez **arrancando** el proyecto es **necesario instalar** todas las **dependencias**. Una forma de instalar estas **dependencias** es mediante el comando `npm install`, desde la carpeta del proyecto.
+> Si es la **primera** vez **arrancando** el proyecto es **necesario instalar** todas las **dependencias**. Una forma de instalar estas **dependencias** es mediante el comando `npm install`, desde la carpeta del proyecto. Este comandando accederá al _fichero_ `package.json` e instalará las dependencias especificadas ahí.
 
-### ¿Cómo hacer funcionar el proyecto?
+### Puesta en marcha
+
+Para hacer _funcionar_ el proyecto y ver la **interfaz** del **servidor** hay dos formas:
+
+#### 1. Ejecutar en modo desarrollo (`npm start`)
+
+   1. Desde una **terminal**, ya sea la de _Linux_, _Windows_ o _Visual Studio Code_, accede a la carpeta del proyecto, la **carpeta P4**.
+
+   2. Si es la **primera** vez que se **arranca** el proyecto hay que **instalar** todas las **dependencias** mediante el comando `npm install`.
+
+   3. Tras tener las [**dependencias**](#dependencias) _instaladas_, ejecutar el comando `npm start`
+
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/start_nmp.png?raw=true)
+
+#### 2. Empaquetar la aplicación
+
+   1. Desde una **terminal**, ejecutar el comando `npm run dist`. Por ejemplo, para _Linux_ se vería algo como esto:
+
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/npm_run_dist.png?raw=true)
+
+   2. Una vez haya acabado el proceso anterior, se habrá creado un **ficheros ejecutable** para las tu _sistema operativo_ (solo válido para _Linux_ y _Windows_). 
+
+      ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/app_local_linux.png?raw=true)
+
+   3. Por último, solo es necesario **abrir** este archivo haciendo _click_ en él. 
+
+   > [!Important]  
+   > Este paso solo es necesario hacerlo **una vez**. Una vez se haya creado el **archivo ejecutable**, se puede **abrir** la _interfaz_ del _servidor_ haciendo _click_ en este _ficheros ejecutable_.
+
+
+Da igual la forma de poner en marcha el proyecto, el resultado es el mismo: ver la **interfaz gráfica** del **servidor** de _**GalactiChat**_ de forma **nativa**.
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/interfaz_principal.png?raw=true)
+
