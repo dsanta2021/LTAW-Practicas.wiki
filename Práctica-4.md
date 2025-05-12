@@ -13,6 +13,10 @@
 
 * [Documentación Técnica](#Documentación-Técnica)
   * [Estructura del Proyecto](#estructura-del-proyecto)
+  * [Resumen del funcionamiento general](#resumen-del-funcionamiento-general)
+  * [Integración de _Electron_](#integración-de-electron)
+  * [Interfaz gráfica del servidor](#interfaz-gráfica-del-servidor)
+  * [Empaquetado](#empaquetado)
 
 * [Mejoras](#mejoras)
 * [Licencia](#Licencia)
@@ -92,6 +96,46 @@ La **interfaz gráfica** del **servidor** de _**GalactiChat**_ permite al _admin
 - **Enviar** _mensajes de prueba_ al chat.
 - **Ver** los **mensajes** de los diferentes **chats**.
 - Mostrar **información** detallada del **sistema** (memoria, directorios, usuario, etc.) en una ventana emergente.
+
+---
+## Documentación Técnica
+
+### Estructura del Proyecto
+
+### Resumen del funcionamiento general
+_**GalactiChat**_ usando _Electron_ es una **evolución** del _proyecto original_ [**GalactiChat**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), que **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
+El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basada en _Node.js_, _Express_ y _Socket.io_, permitiendo la comunicación en tiempo real entre múltiples usuarios conectados desde diferentes dispositivos.
+
+### Integración de _Electron_
+
+#### Estructura de la aplicación _Electron_
+
+- `main.js`: Proceso principal de _Electron_. Lanza el servidor _Node.js_ como **proceso hijo**, crea la **ventana principal** y **gestiona** la _comunicación_ entre procesos.
+- `index.html`: **Estructura** de la **interfaz gráfica** del servidor, renderizada en la ventana de _Electron_.
+- `render.js`: Script de **renderizado** que gestiona la **lógica de la interfaz**, la _**comunicación** con el proceso principal_ y la _**actualización** dinámica de la UI_.
+- `public/`: **Carpeta** con los **recursos** del servidor (servidor Express/Socket.io, archivos estáticos, imágenes, etc.).
+
+#### Proceso de arranque
+
+##### 1. Lanzamiento de Electron:
+- Al **ejecutar** `npm start` o **abrir** la _app empaquetada_, _Electron_ ejecuta `main.js`.
+
+##### 2. Creación de la ventana:
+- Se crea una **ventana** de _900x600_ píxeles, **sin barra de menú**, que carga `index.html`.
+
+##### 3. Lanzamiento del servidor:
+- El **servidor** de chat (`public/server.js`) se lanza como **proceso hijo** mediante `child_process.fork`, funcionando de manera independiente pero comunicándose con _Electron_.
+
+##### 4. Comunicación entre procesos:
+- El **servidor** envía **mensajes** al **proceso principal** de _Electron_ usando `process.send`.
+- _Electron_ **reenvía** estos mensajes a la **interfaz gráfica** mediante **_IPC_** (`win.webContents.send`).
+- La **interfaz** puede **enviar comandos** al servidor (por ejemplo, enviar mensajes de prueba) usando _**IPC**_ (`ipcRenderer.send`).
+
+#### 
+
+### Interfaz gráfica del servidor
+
+### Empaquetado
 
 
 ---
