@@ -1,4 +1,4 @@
-# Práctica 4: Chat:Home
+# Práctica 4: Chat Home
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/LTAW_p4.jpg?raw=true)
 
