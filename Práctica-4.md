@@ -147,6 +147,37 @@ El **proceso principal** _reenvía mensajes_ del servidor a la **interfaz gráfi
 
 ### Interfaz gráfica del servidor
 
+#### Componentes principales de la UI
+
+![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/interfaz_principal_partes.png?raw=true)
+
+##### Panel de información
+- Muestra **versiones** de _Node_, _Electron_ y _Chrome_, **número** de _usuarios conectados_, dirección **IP**, _**URL**_ y _**QR**_ para acceso al chat y botón para mostrar **información del sistema**.
+
+##### Panel de pruebas:
+- Permite **enviar** _mensajes de prueba_ al chat y _visualizar_ los _mensajes_ de los _usuarios_.
+
+##### Modal de información del sistema:
+- Ventana emergente que muestra detalles del sistema (usuario, plataforma, CPU, memoria, almacenamiento, etc.).
+
+  ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/info_sistema.png?raw=true)
+
+#### Actualización en tiempo real
+La **interfaz** se actualiza dinámicamente mediante eventos _**IPC**_.
+- _Ejemplo_:
+   - Cuando cambia el número de usuarios conectados, el servidor envía el dato y la UI lo actualiza al instante.
+   - El QR se genera y muestra automáticamente al cargar la interfaz.
+
+#### Funcionalidades exclusivas de la interfaz gráfica
+- **Visualización de información del sistema**:
+   Al pulsar el botón correspondiente, se muestra un modal con **información detallada del sistema**, obtenida mediante _Node.js_.
+
+- **Generación y visualización de QR**:
+   Se genera un **QR** con la _**URL**_ de _acceso al chat_, **permitiendo** a otros dispositivos **conectarse** fácilmente.
+
+- **Envío de mensajes de prueba**:
+   Permite comprobar el funcionamiento del **servidor** y la **comunicación** en tiempo real.
+
 ### Empaquetado
 
 
