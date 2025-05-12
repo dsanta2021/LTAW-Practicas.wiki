@@ -14,8 +14,10 @@
 * [Documentación Técnica](#Documentación-Técnica)
   * [Estructura del Proyecto](#estructura-del-proyecto)
   * [Resumen del funcionamiento general](#resumen-del-funcionamiento-general)
+  * [Seguridad](#consideraciones-de-seguridad)
   * [Integración de _Electron_](#integración-de-electron)
   * [Interfaz gráfica del servidor](#interfaz-gráfica-del-servidor)
+  * [Modificación de `server.js`](#serverjs)
   * [Empaquetado](#empaquetado)
 
 * [Mejoras](#mejoras)
@@ -105,6 +107,17 @@ La **interfaz gráfica** del **servidor** de _**GalactiChat**_ permite al _admin
 ### Resumen del funcionamiento general
 _**GalactiChat**_ usando _Electron_ es una **evolución** del _proyecto original_ [**GalactiChat**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), que **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
 El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basada en _Node.js_, _Express_ y _Socket.io_, permitiendo la comunicación en tiempo real entre múltiples usuarios conectados desde diferentes dispositivos.
+La **principal novedad** es la integración de _Electron_ para proporcionar una experiencia de escritorio y una interfaz visual para la gestión y monitorización del servidor.
+
+### Consideraciones de seguridad
+- **Política CSP**:
+
+   Se aplica una política de _**Content Security Policy**_ estricta para _evitar la ejecución_ de scripts o estilos no autorizados y _restringir_ la 
+   carga de imágenes a recursos locales y data `_URLs_`.
+
+- **Recursos locales**:
+
+   Todas las _imágenes_ y _scripts_ **deben estar** en el _propio proyecto_ o ser generados como data URLs.
 
 ### Integración de _Electron_
 
@@ -117,33 +130,51 @@ El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basad
 
 #### Proceso de arranque
 
-##### 1. Lanzamiento de Electron:
+##### 1. Lanzamiento de Electron
 - Al **ejecutar** `npm start` o **abrir** la _app empaquetada_, _Electron_ ejecuta `main.js`.
 
-##### 2. Creación de la ventana:
-- Se crea una **ventana** de _900x600_ píxeles, **sin barra de menú**, que carga `index.html`.
+##### 2. Creación de la ventana
+- Se crea una _instancia_ de `BrowserWindow` con un tamaño fijo y **sin barra de menú**, cargando `index.html` como **interfaz**.
 
-##### 3. Lanzamiento del servidor:
+##### 3. Lanzamiento del servidor
 - El **servidor** de chat (`public/server.js`) se lanza como **proceso hijo** mediante `child_process.fork`, funcionando de manera independiente pero comunicándose con _Electron_.
 
-##### 4. Comunicación entre procesos:
+##### 4. Comunicación entre procesos
 - El **servidor** envía **mensajes** al **proceso principal** de _Electron_ usando `process.send`.
-- _Electron_ **reenvía** estos mensajes a la **interfaz gráfica** mediante **_IPC_** (`win.webContents.send`).
+- _Electron_ (_**proceso principal**_) **reenvía** estos mensajes a la **interfaz gráfica** mediante **_IPC_** (`win.webContents.send`).
 - La **interfaz** puede **enviar comandos** al servidor (por ejemplo, enviar mensajes de prueba) usando _**IPC**_ (`ipcRenderer.send`).
+
+##### 4. Cierre de la aplicación
+Al **cerrar la ventana**, el **proceso principal** _mata_ el **proceso hijo** del servidor mediante el evento `window-all-closed` y _termina_ la aplicación limpiamente.
+
 
 #### Comunicación entre procesos
 
-##### IPC Principal ↔ Render
-`ipcMain` y `ipcRenderer` **permiten** la _comunicación_ entre el **proceso principal** y la **ventana**.
-- _Ejemplo_:
-   - El render solicita información del sistema (`get-sys-info`).
-   - El principal responde con los datos (`sys-info`).
+##### _Electron_ Main ↔ Servidor (proceso hijo)
+- **Envío de mensajes del servidor a _Electron_**
 
-##### Principal ↔ Servidor
-El **proceso principal** _reenvía mensajes_ del servidor a la **interfaz gráfica**.
-- _Ejemplo_:
-   - El servidor informa de un nuevo usuario conectado.
-   - El principal reenvía el evento a la UI para actualizar el contador.
+   El **servidor** utiliza `process.send(data)` para enviar **eventos** (por ejemplo, nuevos mensajes, cambios en el número de usuarios conectados) al 
+   proceso principal de Electron.
+
+- **Recepción y reenvío a la interfaz gráfica**
+
+   El **proceso principal** escucha estos mensajes con `serverProcess.on('message', ...)` y los reenvía a la _ventana_ mediante 
+   `win.webContents.send('server-data', data)`.
+
+##### _Electron_ Main ↔ Render (interfaz gráfica)
+- **IPC para acciones de usuario**
+
+   La **interfaz gráfica** utiliza `ipcRenderer.send('evento', datos)` para **solicitar acciones** al proceso principal (por ejemplo, mostrar información 
+   del sistema, enviar mensajes de prueba).
+
+- **IPC para actualización de datos**
+   El **proceso principal** responde con `win.webContents.send('evento', datos)`, permitiendo la **actualización** dinámica de la _interfaz_.
+
+##### Ejemplo de flujo de datos
+1. El usuario pulsa `Mostrar información del sistema` en la **interfaz**.
+2. `render.js` envía `ipcRenderer.send('get-sys-info')` al _proceso principal_.
+3. `main.js` recopila la **información del sistema** (memoria, usuario, etc.) y responde con `event.sender.send('sys-info', sysInfo)`.
+4. `render.js` recibe el _evento_ `sys-info` y muestra los datos en el modal.
 
 ### Interfaz gráfica del servidor
 
@@ -163,22 +194,23 @@ El **proceso principal** _reenvía mensajes_ del servidor a la **interfaz gráfi
   ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/info_sistema.png?raw=true)
 
 #### Actualización en tiempo real
-La **interfaz** se actualiza dinámicamente mediante eventos _**IPC**_.
-- _Ejemplo_:
-   - Cuando cambia el número de usuarios conectados, el servidor envía el dato y la UI lo actualiza al instante.
-   - El QR se genera y muestra automáticamente al cargar la interfaz.
+- Los **datos de usuarios conectados**, **mensajes** y **QR** se actualizan dinámicamente mediante eventos _**IPC**_.
+- Al igual que con la _**URL**_, el **QR** se genera automáticamente al cargar la interfaz, usando la **IP** local y el **puerto** del servidor.
 
 #### Funcionalidades exclusivas de la interfaz gráfica
 - **Visualización de información del sistema**:
-   Al pulsar el botón correspondiente, se muestra un modal con **información detallada del sistema**, obtenida mediante _Node.js_.
+   Al pulsar el botón correspondiente, se muestra un modal con **información detallada del sistema**, obtenida mediante _Node.js_ (paquete `os`).
 
 - **Generación y visualización de QR**:
-   Se genera un **QR** con la _**URL**_ de _acceso al chat_, **permitiendo** a otros dispositivos **conectarse** fácilmente.
+   Mediante el módulo `qrcode`, se genera un **QR** con la _**URL**_ de _acceso al chat_, **permitiendo** a otros dispositivos **conectarse** fácilmente.
 
 - **Envío de mensajes de prueba**:
    Permite comprobar el funcionamiento del **servidor** y la **comunicación** en tiempo real.
 
-### server.js
+- **Modal para información avanzada**:
+El **modal** se muestra sobre la interfaz principal, **bloqueando la interacción** hasta que se cierra, mejorando la experiencia de usuario y evitando cambios de tamaño en el panel principal.
+
+### `server.js`
 Ha sido necesario _modificar_ mínimamente el **servidor** del chat para poder usar _Electron_.
 
 - **Soporte para proceso hijo**:
@@ -191,6 +223,42 @@ Se han añadido **eventos** para informar al proceso principal de **cambios rele
 El servidor puede recibir comandos desde _Electron_ (por ejemplo, para enviar _mensajes de prueba_).
 
 ### Empaquetado
+_Electron_ permite crear **ficheros ejecutables** para las diferentes _plataformas_ (_Linux_, _Mac_, _Windows_) de manera sencilla. Para ello, es necesario usar el **paquete** [`electron-builder`](https://www.electron.build/).
+
+- Lo único que hay que hacer es completar el fichero `package.json` añadiendo más información: 
+
+   1. En el `devDependencies` hay que añadir el paquete `electron-builder`.
+
+      ```
+      "electron-builder": "^26.0.12"
+      ```
+
+   2. En el apartado `scripts` hay que añadir **tres nuevos campos**, que son los necesarios para ejecutar `electron-builder` y generar el paquete.
+
+      ```
+      "pack": "electron-builder --dir",
+      "dist": "electron-builder",
+      "postinstall": "electron-builder install-app-deps"
+      ```
+
+- Con estas dos modificaciones ya se puede hacer el **empaquetado**. Según se ha configurado en este proyecto se permite crear el empaquetado para _Linux_ como para _Windows_:
+
+   - Al empaquetar para **_Windows_**, se genera un instalador `.exe` en la carpeta `dist/`.
+   - Al empaquetar para **_Linux_**, se genera un archivo `.AppImage` en la carpeta `dist/`.
+
+   ```
+   "build": {
+     "appId": "galactichat-electron-app",
+     "productName": "GalactiChat",
+     "linux": {
+       "target": ["AppImage"],
+       "category": "Utility"
+     },
+     "win": {
+       "target": ["nsis"]
+     }
+   }
+   ```
 
 
 ---
