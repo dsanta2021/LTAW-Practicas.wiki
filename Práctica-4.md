@@ -113,12 +113,12 @@ P4/
 ├── package.json               # Configuración, scripts y dependencias del proyecto
 ├── public/
 │   ├── server.js              # Servidor principal Node.js (Express + Socket.io)
-│   ├── css/
+│   ├── css/                   # Archivos de estilo CSS
 │   │   └── styles_index.css   # Estilos CSS para la interfaz gráfica
 │   ├── img/                   # Imágenes utilizadas en la interfaz (iconos, fondo, etc.)
-│   ├── js/
+│   ├── js/                    # Scripts del JavaScript
 │   │   └── client.js          # Lógica del cliente web del chat
-│   ├── json/
+│   ├── json/                  # Archivos de datos en formato JSON
 │   │   └── users.json         # Base de datos de usuarios (formato JSON)
 │   └── audio/                 # Archivos de audio para notificaciones
 ```
