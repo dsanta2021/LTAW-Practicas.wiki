@@ -86,9 +86,14 @@ Da igual la forma de poner en marcha el proyecto, el resultado es el mismo: ver 
 ### Uso de la interfaz
 La **interfaz gráfica** del **servidor** de _**GalactiChat**_ permite al _administrador_ o _usuario_ **ver** y **controlar** el estado del servidor de chat de forma visual y sencilla. Desde esta interfaz se puede:
 
-- Consultar las versiones de _Node.js_, _Electron_ y _Chrome_ utilizadas por la aplicación.
+- **Consultar** las versiones de _Node.js_, _Electron_ y _Chrome_ utilizadas por la aplicación.
 - Ver el **número de usuarios conectados** en tiempo real.
 - Visualizar la **dirección IP local** y el **código QR** para que otros dispositivos puedan **conectarse** fácilmente al chat desde la red local.
 - **Enviar** _mensajes de prueba_ al chat.
 - **Ver** los **mensajes** de los diferentes **chats**.
 - Mostrar **información** detallada del **sistema** (memoria, directorios, usuario, etc.) en una ventana emergente.
+
+
+---
+## Licencia
+[![](https://raw.githubusercontent.com/dsanta2021/LTAW-Practicas/c350bc1d51084cee6a1cf4d64beeffb8600e0e4b/P0/P0-2/Logo-cc-by-sa.svg)](https://creativecommons.org/licenses/by-sa/4.0/deed.en)
