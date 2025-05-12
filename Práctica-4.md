@@ -131,7 +131,19 @@ El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basad
 - _Electron_ **reenvía** estos mensajes a la **interfaz gráfica** mediante **_IPC_** (`win.webContents.send`).
 - La **interfaz** puede **enviar comandos** al servidor (por ejemplo, enviar mensajes de prueba) usando _**IPC**_ (`ipcRenderer.send`).
 
-#### 
+#### Comunicación entre procesos
+
+##### IPC Principal ↔ Render
+`ipcMain` y `ipcRenderer` **permiten** la _comunicación_ entre el **proceso principal** y la **ventana**.
+- _Ejemplo_:
+   - El render solicita información del sistema (`get-sys-info`).
+   - El principal responde con los datos (`sys-info`).
+
+##### Principal ↔ Servidor
+El **proceso principal** _reenvía mensajes_ del servidor a la **interfaz gráfica**.
+- _Ejemplo_:
+   - El servidor informa de un nuevo usuario conectado.
+   - El principal reenvía el evento a la UI para actualizar el contador.
 
 ### Interfaz gráfica del servidor
 
