@@ -74,7 +74,7 @@ Para hacer _funcionar_ el proyecto y ver la **interfaz** del **servidor** hay do
 
       ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/npm_run_dist.png?raw=true)
 
-   2. Una vez haya acabado el proceso anterior, se habrá creado un **ficheros ejecutable** para las tu _sistema operativo_ (solo válido para _Linux_ y _Windows_). 
+   2. Una vez haya acabado el proceso anterior, se habrá creado un **ficheros ejecutable** para tu _sistema operativo_ (solo válido para _Linux_ y _Windows_). 
 
       ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P4/wiki/app_local_linux.png?raw=true)
 
