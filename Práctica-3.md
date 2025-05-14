@@ -182,6 +182,7 @@ Carpeta destinada a almacenar los **recursos de audio** utilizados en el proyect
 - `new_message.mp3`: Notificación al **recibir un mensaje**.
 - `send_message.mp3`: Sonido de **envío de mensaje**.
 
+---
 ### Tecnologías utilizadas
 El proyecto **_GalactiChat_** utiliza un conjunto de tecnologías tanto en el **backend** como en el **frontend** para proporcionar un sistema de mensajería en tiempo real.
 
@@ -209,6 +210,7 @@ El **frontend** está construido con:
 
 - **JavaScript**: _Lógica del cliente_, incluyendo el manejo de eventos de _Socket.io_.
 
+---
 ### Página Principal
 La **página principal** de _**GalactiChat**_ sirve como **punto de entrada** para los usuarios. Su propósito es permitir que los usuarios ingresen un **nombre de usuario** único antes de acceder al chat. A continuación, se detalla su estructura, funcionalidad y diseño.
 
@@ -222,6 +224,7 @@ La **página principal** tiene las siguientes **funciones**:
 - **Registro** del usuario.
 - **Redirección** al chat: Una vez _validado_ y _registrado_, redirige al usuario a la [**página del chat**](#interfaz-del-chat) con su nombre de usuario.
 
+---
 ### Interfaz del Chat
 
 ![](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/wiki/pag_chat.png?raw=true)
@@ -268,6 +271,7 @@ Se **reproducen sonidos** para notificar al usuario sobre **mensajes enviados** 
 
 - Los **sonidos** se cargan al inicio y se **reproducen** según el tipo de mensaje: un tipo para cuando se **envía un mensaje** y otro tipo cuando se **recibe un mensaje**.
 
+---
 ###  Flujo de uso
 El **flujo** de uso completo de la aplicación _**GalactiChat**_, desde que el **usuario accede** a la página principal hasta el **final de la conexión**.
 
@@ -417,6 +421,7 @@ El usuario **cierra la pestaña** o hace clic en el **botón** `Cerrar sesión`.
    3. **Desconexión**:
       - El usuario **cierra sesión** o se **desconecta**, y el servidor actualiza el estado global.
 
+---
 ### Funcionamiento del Servidor
 El **servidor** de _**GalactiChat**_ está diseñado para **gestionar** las **conexiones** de los usuarios, **manejar** la **lógica** del chat en tiempo real y **servir** los **archivos estáticos** necesarios para la interfaz del cliente. El servidor está definido en el archivo [`server.js`](https://github.com/dsanta2021/LTAW-Practicas/blob/main/P3/public/server.js).
 
@@ -484,6 +489,7 @@ El **servidor** utiliza `Socket.IO` para **manejar la comunicación** en tiempo 
 #### Persistencia de Datos
 El **servidor** utiliza un archivo _JSON_ (`users.json`) para **almacenar** los nombres de **usuario registrados**. Este archivo se **actualiza** cada vez que un **usuario **se **registra** o se **desconecta**.
 
+---
 ### Funcionamiento del Cliente
 El **cliente** de _**GalactiChat**_ es responsable de la **interacción** del usuario con el **chat**, incluyendo la **conexión al servidor**, la **gestión** de **mensajes**, la interacción en tiempo real mediante _WebSocket_ y la **actualización** dinámica de la **interfaz**. 
 
