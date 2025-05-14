@@ -156,11 +156,13 @@ Contiene **ficheros _JSON_**:
 ##### 🔊 Audios (`public/sounds/`)
 Carpeta destinada a almacenar los **recursos de audio** utilizados en el proyecto:
 
+---
 ### Resumen del funcionamiento general
 _**GalactiChat**_ usando _Electron_ es una **evolución** del _proyecto original_ [**GalactiChat**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), que **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
 El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basada en _Node.js_, _Express_ y _Socket.io_, permitiendo la comunicación en tiempo real entre múltiples usuarios conectados desde diferentes dispositivos.
 La **principal novedad** es la integración de _Electron_ para proporcionar una experiencia de escritorio y una interfaz visual para la gestión y monitorización del servidor.
 
+---
 ### Consideraciones de seguridad
 - **Política CSP**:
 
@@ -171,6 +173,7 @@ La **principal novedad** es la integración de _Electron_ para proporcionar una 
 
    Todas las _imágenes_ y _scripts_ **deben estar** en el _propio proyecto_ o ser generados como data URLs.
 
+---
 ### Integración de _Electron_
 
 #### Estructura de la aplicación _Electron_
@@ -228,6 +231,7 @@ Al **cerrar la ventana**, el **proceso principal** _mata_ el **proceso hijo** de
 3. `main.js` recopila la **información del sistema** (memoria, usuario, etc.) y responde con `event.sender.send('sys-info', sysInfo)`.
 4. `render.js` recibe el _evento_ `sys-info` y muestra los datos en el modal.
 
+---
 ### Interfaz gráfica del servidor
 
 #### Componentes principales de la UI
@@ -262,6 +266,7 @@ Al **cerrar la ventana**, el **proceso principal** _mata_ el **proceso hijo** de
 - **Modal para información avanzada**:
 El **modal** se muestra sobre la interfaz principal, **bloqueando la interacción** hasta que se cierra, mejorando la experiencia de usuario y evitando cambios de tamaño en el panel principal.
 
+---
 ### `server.js`
 Ha sido necesario _modificar_ mínimamente el **servidor** del chat para poder usar _Electron_.
 
@@ -277,6 +282,7 @@ El **servidor** puede recibir comandos desde _Electron_ (por ejemplo, para envia
 - **Sincronización de estado**:
 El **servidor** mantiene _sincronizado_ el estado de usuarios conectados y mensajes con la **interfaz gráfica**, permitiendo una monitorización en tiempo real.
 
+---
 ### Empaquetado
 _Electron_ permite crear **ficheros ejecutables** para las diferentes _plataformas_ (_Linux_, _Mac_, _Windows_) de manera sencilla. Para ello, es necesario usar el **paquete** [`electron-builder`](https://www.electron.build/).
 
