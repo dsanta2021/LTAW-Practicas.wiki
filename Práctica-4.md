@@ -158,9 +158,9 @@ Carpeta destinada a almacenar los **recursos de audio** utilizados en el proyect
 
 ---
 ### Resumen del funcionamiento general
-_**GalactiChat**_ usando _Electron_ es una **evolución** del _proyecto original_ [**GalactiChat**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), que **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
+_**GalactiChat**_ usando **_Electron_ **es una **evolución** del _proyecto original_ [**_GalactiChat_**](https://github.com/dsanta2021/LTAW-Practicas/wiki/Práctica-3/), donde se **añade** una _interfaz gráfica_ de administración y monitorización del _servidor_ de chat gracias a _Electron_.
 El **chat** sigue _funcionando_ bajo una arquitectura **cliente-servidor** basada en _Node.js_, _Express_ y _Socket.io_, permitiendo la comunicación en tiempo real entre múltiples usuarios conectados desde diferentes dispositivos.
-La **principal novedad** es la integración de _Electron_ para proporcionar una experiencia de escritorio y una interfaz visual para la gestión y monitorización del servidor.
+La **principal novedad** es la integración de _Electron_ para proporcionar una experiencia de **escritorio** y una **interfaz** visual para la gestión y monitorización del servidor.
 
 ---
 ### Consideraciones de seguridad
