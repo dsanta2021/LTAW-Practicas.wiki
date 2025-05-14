@@ -81,7 +81,7 @@ Para hacer _funcionar_ el proyecto y ver la **interfaz** del **servidor** hay do
    3. Por último, solo es necesario **abrir** este archivo haciendo _click_ en él. 
 
    > [!Important]  
-   > Este paso solo es necesario hacerlo **una vez**. Una vez se haya creado el **archivo ejecutable**, se puede **abrir** la _interfaz_ del _servidor_ haciendo _click_ en este _ficheros ejecutable_.
+   > Este paso solo es necesario hacerlo **una vez**. Una vez se haya creado el **archivo ejecutable**, se puede **abrir** la _interfaz_ del _servidor_ haciendo _click_ en este _fichero ejecutable_ siempre que se quiera.
 
 
 Da igual la forma de poner en marcha el proyecto, el resultado es el mismo: ver la **interfaz gráfica** del **servidor** de _**GalactiChat**_ de forma **nativa**.
